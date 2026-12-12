@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="gm-build" content="202612122217">
+<meta name="gm-build" content="202612122259">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F9FA">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
@@ -10,7 +10,7 @@
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Günün Menüsü</title>
-<script>(function(){var p=null;try{p=localStorage.getItem("gm-lang")}catch(e){}var nl=(navigator.languages&&navigator.languages[0])||navigator.language||"";var want=p||(/^tr/i.test(nl)?"tr":"en");if(want!=="tr"){document.documentElement.style.visibility="hidden";location.replace("en.html")}})();</script>
+<script>try{localStorage.removeItem("gm-lang")}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 :root{
@@ -350,7 +350,6 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 :root[data-theme=dark] .cats button[aria-pressed=true]{color:var(--ink)}
 :root[data-theme=dark] #modal.on{background:rgba(0,0,0,.62)}
 :root[data-theme=dark] .card:hover{border-color:var(--mute)}
-html.langout body{opacity:0;transition:opacity .17s ease}
 html.oblock,html.oblock body{overflow:hidden}
 
 /* shared bits */
@@ -637,10 +636,6 @@ body:has(#offer:not([hidden])) .fab{display:none}
 .obcta.hold.holding .hf{width:100%;transition:width .95s linear}
 .obcta.hold .hl{position:relative}
 .obcta.hold.held{background:var(--accent)}
-.wl-lang{display:flex;justify-content:center;gap:8px;margin:2px 0 8px}
-.wl-lang button{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 15px;font:700 14px Inter,sans-serif;color:var(--ink);min-height:42px}
-.wl-lang button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-.wl-lang span{font-size:18px}
 .wl-hero{display:grid;place-items:center;padding:10px 0 4px}
 .wl-h{text-align:center;font-size:30px}
 .ob-welcome .obs{text-align:center}
@@ -1597,7 +1592,7 @@ function settingsHTML(){
    (hap?'<div class="srow"><div class="sl"><b>'+T2("Titreşim","Haptics")+'</b><small>'+T2("Dokunuşlarda hafif titreşim.","A light tap you can feel.")+'</small></div>'+sw("haptics",SET.haptics,T2("Titreşim","Haptics"))+'</div>':'')+
   '</div>'+
   remRows+
-  '<h4>Dil · Language</h4><div class="chips" role="group" aria-label="Dil"><button data-setlang="tr" aria-pressed="'+(LANG==="tr")+'">Türkçe</button><button data-setlang="en" aria-pressed="'+(LANG==="en")+'">English</button></div>'+
+
   adFreeHTML()+
   '<h4>Durumun</h4><p class="desc">'+favs.length+' tarif favoride · '+done.length+' tarif yapıldı · '+remaining()+' malzeme listede.</p>'+
   '<div class="set">'+
@@ -1771,7 +1766,7 @@ document.addEventListener("click",function(e){
  if((el=t.closest("[data-lview]"))){listView=el.dataset.lview;render();return}
  if((el=t.closest("[data-done]"))){toggleDone(+el.dataset.done);return}
  if(t.closest("[data-settings]")){openSettings();return}
- if((el=t.closest("[data-setlang]"))){var nl2=el.dataset.setlang;try{localStorage.setItem("gm-lang",nl2)}catch(x){}if(nl2!==LANG)location.replace(nl2==="en"?"en.html":"index.html");return}
+
  if(t.closest("[data-onboard]")){closeRecipe();obOpen("tour",{from:"howto"});return}
  if(t.closest("[data-onboard-done]")){LS.set("gl2-onboarded",true);closeRecipe();return}
  if(t.closest("[data-reset]")){confirmReset=true;refreshSettings();return}
@@ -1804,8 +1799,8 @@ window.gmBack=function(){
  if(cur!=="menu"){navTo("menu");return true}
  return false};
 /* ===================== Phase 6: welcome, personal plan, calorie diary, AI scans, Premium ===================== */
-// i18n dictionary for every new screen. To add a language, add a block with the same keys;
-// tx() falls back to English for anything missing. {name} placeholders are filled from tx(key,{name:..}).
+// Texts for every new screen. The app is Turkish only (English was removed in 1.2).
+// A missing key shows the key itself. {name} placeholders are filled from tx(key,{name:..}).
 var I18N={
  tr:{
   close:"Kapat",back:"Geri",next:"Devam",skip:"Geç",retry:"Tekrar dene",add:"Ekle",save:"Kaydet",cancel:"Vazgeç",del:"Sil",del_sure:"Silinsin mi? Tekrar dokun",
@@ -1897,100 +1892,9 @@ var I18N={
   per_day:"günde {p}",per_day_cmp:"Günde sadece {p}",per_mo_cmp:"☕ Ayda bir kahve parasına derdinden kurtul",anc:"aylık planla yılda",diff_line_m:"Plus'tan ayda sadece {p} fazlasına hiç reklam görme",
   mc_title:"Bugünün öğünleri",mc_add:"ekle",
   ai_off:"Bu özellik şu an kullanılamıyor"
- },
- en:{
-  close:"Close",back:"Back",next:"Continue",skip:"Skip",retry:"Try again",add:"Add",save:"Save",cancel:"Cancel",del:"Delete",del_sure:"Delete? Tap again",
-  reload:"Reload",oops:"Something went wrong",oops_sub:"Your data is safe. Reload the page to continue.",oops_toast:"Something went wrong, please try again",
-  wl_h:"What to cook and what you ate, in one app",wl_s:"A menu made for you every day. Snap a photo, know your calories in seconds.",wl_cta:"Get started",wl_skip:"Not now, just show me recipes",
-  t0_h:"Your daily menu, ready every morning",t0_s:"Breakfast, lunch and dinner picked for you, with recipes, a shopping list and calories.",
-  t1_h:"Use it in 3 steps",t1_s:"Know what to tap in the first 5 seconds:",
-  s1_h:"Snap a photo",s1_s:"Of your plate or your fridge. The ＋ button is always one tap away.",
-  s2_h:"Let AI do the math",s2_s:"Calories, macros, or recipes you can make with what you have.",
-  s3_h:"Watch your progress",s3_s:"Your daily ring shows what’s left for today; your weight chart shows how far you’ve come.",
-  t2_h:"Let’s tailor it to you in 1 minute",t2_s:"Tell us your goal, how you eat and what to avoid. Your menus, calorie target and reminders become yours.",
-  t2_cta:"Personalize",t2_skip:"Not now",tour_done:"Got it",
-  q_goal:"What’s your goal?",q_goal_s:"We’ll build your plan around it.",
-  g_lose:"Lose weight",g_lose_s:"A healthy calorie deficit",g_keep:"Maintain my weight",g_keep_s:"Eat balanced and consistent",g_gain:"Gain weight",g_gain_s:"A healthy calorie surplus",g_rec:"Just easy recipes",g_rec_s:"No calorie tracking for me",
-  q_sex:"Your sex",q_sex_s:"Used to calculate your daily calorie needs.",sex_f:"Female",sex_m:"Male",sex_o:"Prefer not to say",
-  q_age:"How old are you?",q_age_s:"Your metabolism changes with age.",age_l:"Age",minor_note:"We don’t suggest weight-loss plans under 18. Your plan will support balanced, healthy growth.",
-  q_body:"Your height and weight",q_body_s:"We use these to set your calorie and macro targets.",u_met:"Metric",u_imp:"Imperial",height:"Height",weight:"Weight",
-  q_act:"How active are you?",q_act_s:"Workouts plus everyday movement.",a0:"Sedentary",a0_s:"Mostly sitting",a1:"Lightly active",a1_s:"Workouts 1–2 days a week",a2:"Active",a2_s:"Workouts 3–5 days a week",a3:"Very active",a3_s:"6+ days a week or a physical job",
-  q_target:"What’s your goal weight?",q_target_s:"Pick a realistic target. You can change it any time.",target:"Goal",bmi_range:"Healthy range: {a} – {b}",
-  tg_lose_ok:"Losing {d} is a realistic goal. Let’s do it!",tg_gain_ok:"Gaining {d} is a realistic goal.",tg_low:"That goal is below the healthy range.",tg_dir_lose:"Your goal should be lower than your current weight.",tg_dir_gain:"Your goal should be higher than your current weight.",
-  q_pace:"How fast do you want to go?",q_pace_s:"Your weekly target pace.",per_week:"per week",p_slow:"🐢 Slow and easy",p_rec:"🐇 Recommended",p_fast:"🐆 Fast",p_fast_warn:"A fast pace can leave you tired. Check with your doctor if you have a health condition.",p_eta:"Estimated goal date: {d}",
-  q_diet:"How do you eat?",q_diet_s:"We’ll pick your menus to match.",d_all:"Everything",d_all_s:"Meat, chicken, fish, all of it",d_veg:"Vegetarian",d_veg_s:"No meat or fish",d_vegan:"Vegan",d_vegan_s:"No animal products",d_pesc:"Pescatarian",d_pesc_s:"Fish yes, meat no",
-  q_avoid:"Anything you avoid?",q_avoid_s:"Allergies or foods you don’t like. Pick as many as you need.",av_gluten:"Gluten",av_dairy:"Dairy",av_egg:"Eggs",av_nuts:"Nuts and peanuts",av_fish:"Fish and seafood",av_spicy:"Spicy food",av_none:"None",av_note:"We filter recipes by their ingredient lists. If you have a serious allergy, always check product labels.",
-  q_time:"How much time do you have to cook?",q_time_s:"We swap out dishes that take longer in your daily menu.",tm15:"15 minutes",tm15_s:"Quick and easy",tm30:"30 minutes",tm30_s:"Enough for most nights",tm60:"Up to an hour",tm60_s:"I like spending time in the kitchen",tm0:"It depends",tm0_s:"Changes day to day",
-  q_block:"What makes it hardest?",q_block_s:"We’ll tailor your tips to it.",b_ideas:"Deciding what to cook",b_time:"Finding the time",b_snack:"Snacking and junk food",b_cons:"Staying consistent",b_shop:"Grocery shopping",
-  q_rem:"When should we remind you?",q_rem_s:"We’ll send that day’s menu as a notification. You can change it in Settings.",r_m:"Morning",r_n:"Noon",r_e:"Evening",r_none:"No reminders",
-  prep_h:"Building your plan",prep_1:"Calculating your calorie needs",prep_2:"Balancing your macros",prep_3:"Picking recipes that fit you",prep_4:"Preparing your weekly menu",
-  res_h:"Your plan is ready! 🎉",res_s:"Your daily target",res_rec_h:"Your menus are ready! 🎉",res_rec_s:"Tailored to your preferences.",kcal_day:"kcal / day",res_eta:"Reach {w} around {d}",res_fit:"{n} recipes fit you",res_cta:"Let’s go",res_edit:"You can change your targets in Settings any time.",res_minor:"Because of your age, we didn’t apply a calorie deficit.",
-  tip_ideas:"A ready menu waits for you every morning. Don’t like it? Tap “Suggest another menu”.",tip_time:"Quick recipes come first, and the weekly list gets you to the store just once.",tip_snack:"Log snacks too. You’ll see what trips you up.",tip_cons:"Log what you eat each day; your ring shows how much is left for your goal.",tip_shop:"Turn your weekly plan into a shopping list in one tap.",tip_scan:"Snap your meal. Its calories land in your diary in seconds.",
-  dash_aria:"Today’s summary",week_aria:"Pick a day",kcal_left:"kcal left",kcal_over:"kcal over",kcal_eaten:"kcal eaten",goal:"Goal",eaten:"Eaten",progress:"Progress",set_goal:"Set a goal",
-  protein:"Protein",carbs:"Carbs",fat:"Fat",c_short:"C",f_short:"F",left:"left",over:"over",eaten_l:"eaten",add_food:"＋ Add",scan_short:"Scan",
-  today_log:"What you ate today",log_empty:"Nothing logged yet. Tap ＋ or snap a photo of your meal.",log_empty_past:"Nothing logged that day.",scan_first:"Do your first scan",
-  meal_s:"Breakfast",meal_o:"Lunch",meal_a:"Dinner",meal_x:"Snack",meal:"Meal",
-  plan_cta_h:"Build your plan",plan_cta_s:"Set your goal, eating style and calorie needs in 1 minute.",plan_cta_b:"Start",
-  pr_scan_h:"Scan your meal",pr_scan_s:"Calories from a photo",pr_fridge_h:"Scan your fridge",pr_fridge_s:"Recipes from what you have",
-  na_first_h:"Your first scan is free",na_first_s:"Snap your meal and see its calories and macros in seconds.",na_log_h:"Log today’s first meal",na_log_s:"Add it and see what’s left for today’s goal.",na_wt_h:"Update your weight",na_wt_s:"Keep your chart current and see your progress.",na_fridge_h:"What’s in your fridge?",na_fridge_s:"Snap your fridge and we’ll find recipes you can make with it.",na_pro_h:"Try Premium free for {n} days",na_pro_h2:"Go Premium",na_pro_s:"Unlimited AI scans, no ads.",go:"Open",
-  fridge_cta:"📷 Snap your fridge, we’ll tell you what to cook",
-  menu_total:"This menu ≈ {k} kcal",of_goal:"{p}% of your goal",ate_menu:"I ate this menu",ate:"🍽 I ate this",logged:"Logged · {k} kcal",logged_menu:"Menu logged · {k} kcal",
-  per_serving:"per serving, approx. · serves {n}",kcal_est:"🔥 Estimate calories",kcal_est_busy:"Estimating…",pref_warn:"Doesn’t match your preferences",
-  fit_only:"Fits me",fit_hidden:"{n} recipes hidden by your preferences",
-  add_kick:"Add",add_title:"What do you want to add?",t_plate:"Scan a meal",t_plate_s:"Calories from a photo",t_fridge:"Scan your fridge",t_fridge_s:"Recipes from ingredients",t_label:"Nutrition label",t_label_s:"Read the back of the pack",t_text:"Describe it",t_text_s:"“2 eggs, 1 slice of toast”",t_bc:"Scan a barcode",t_bc_s:"Packaged foods",t_manual:"Add manually",t_manual_s:"Type the calories",t_weight:"Log weight",t_weight_s:"Update your chart",t_recipe:"From a recipe",t_recipe_s:"Open a recipe, tap “I ate this”",recipe_hint:"Open a recipe and tap “🍽 I ate this”",
-  q_pro:"👑 Premium: unlimited scans",q_free:"Free scans left: {n}",q_try:"Try Premium",
-  ai_kick:"AI",src_title_plate:"Snap your meal",src_title_fridge:"Snap your fridge",src_title_label:"Snap the nutrition label",
-  tip_p1:"Fit the whole plate in the frame",tip_p2:"Shoot from above in good light",tip_p3:"A fork or hand helps us judge the portion",tip_f1:"Make the shelves as visible as you can",tip_f2:"Doors open, good light",tip_f3:"Take a second photo later if you need to",tip_l1:"Keep the nutrition table sharp and flat",tip_l2:"Avoid glare, shoot up close",
-  take_photo:"Take a photo",from_gallery:"Choose from gallery",
-  an_plate_1:"Recognizing your food…",an_plate_2:"Estimating the portion…",an_plate_3:"Calculating calories and macros…",an_fridge_1:"Spotting ingredients…",an_fridge_2:"Matching recipes…",an_fridge_3:"Preparing ideas for you…",an_label_1:"Reading the label…",an_label_2:"Pulling out the numbers…",an_text_1:"Reading your description…",an_text_2:"Calculating calories…",
-  health:"Health",meal_name:"Meal name",items:"What’s in it",portion:"Portion",less:"Less",more:"More",tip:"Tip",
-  fix_open:"Fix the result",fix_q:"What’s wrong?",fix_ph:"e.g. it’s quinoa, not rice; the portion is smaller",fix_run:"Recalculate",
-  log_add:"Add to diary",estimate_note:"Values are AI estimates and vary with recipe and portion. Not medical advice.",
-  no_food_h:"We couldn’t find food in that photo",no_food_s:"Shoot the whole plate from above in good light and try again.",no_ing_h:"We couldn’t spot any ingredients",no_ing_s:"Shoot the shelves closer and brighter, then try again.",no_label_h:"We couldn’t read the label",no_label_s:"Shoot the nutrition table flat and sharp, then try again.",
-  err_net:"Check your internet connection and try again.",err_busy:"It’s very busy right now. Try again in a few seconds.",err_auth:"Scanning isn’t available right now. Try again a bit later.",err_h:"That didn’t work",photo_fail:"Couldn’t get the photo",
-  ai_web_h:"AI scanning lives in the app",ai_web_s:"Calories from photos and recipes from your fridge work in the Android app.",ai_old_h:"Update the app",ai_old_s:"Get the latest version from Google Play to use this feature.",ai_minor_h:"For ages 18 and up",ai_minor_s:"AI scanning is off for users under 18.",open_play:"Open in Google Play",
-  quota_h:"You’ve used your free scans",quota_s:"Scan without limits with Premium, or watch a short video for 1 more scan.",quota_pro:"👑 Try Premium",quota_ad:"🎬 Watch a video for 1 scan",quota_ad_left:"{n} videos left today",ai_bonus:"+1 scan unlocked 🎉",
-  fr_found:"We found {n} ingredients. Tap any you don’t have to remove it.",fr_add_ph:"Add an ingredient (e.g. cheese)",fr_match:"What you can make with these",fr_have:"you have {h}/{n}",fr_miss:"missing:",fr_nomatch:"No recipe matched these ingredients. Check out the AI ideas.",fr_ideas:"AI ideas",fr_ing:"Ingredients",fr_steps:"Steps",fr_list:"🛒 Add missing items to my list",fr_listed:"Missing items added to your list",fr_saved:"Saved to My recipes",fr_save:"♡ Save to My recipes",ai_recipe_desc:"An AI recipe idea made from what was in your fridge.",other_type:"Other",min:"min",
-  lb_per100:"Per 100 g",lb_serv:"Per serving",lb_amount:"How much did you eat?",grams:"grams",lb_title:"Label",
-  bc_kick:"Barcode",bc_title:"Type the barcode number",bc_ph:"e.g. 0123456789012",bc_find:"Find product",bc_loading:"Looking up the product…",bc_nf_h:"Product not found",bc_nf_s:"This barcode isn’t in the food database. Scan the label or add it manually.",bc_scan_label:"🏷️ Scan the label",bc_src:"Source: Open Food Facts",
-  man_title:"Add manually",man_name:"What did you eat?",man_ph:"e.g. Homemade lasagna",man_k:"Calories (kcal)",man_opt:"Macros (optional)",err_name:"Add a name.",err_kcal:"Add the calories.",
-  txt_title:"Describe what you ate",txt_ph:"e.g. 2 scrambled eggs, 1 slice of toast, black coffee",txt_go:"Calculate",err_txt:"Tell us a bit more.",
-  wt_title:"Your weight today",wt_saved:"Weight saved",err_wt:"Enter a valid weight.",
-  entry_title:"Entry",entry_saved:"Updated",entry_del:"Entry deleted",
-  prog_title:"Your diary",prog_sub:"What you ate today and how it’s going, all in one place.",prog_sec:"Progress",cs_left:"left",cs_over:"over",cs_eaten:"eaten",cs_sub:"Eaten {e} · Goal {g}",cs_sub2:"Open diary",cur_w:"Now",start_w:"Start",goal_w:"Goal",wt_chart_empty:"Log your weight on at least two days to see your chart.",wt_chart_aria:"Weight chart",to_goal:"{d} to go",goal_done:"You reached your goal! 🎉",
-  bmi:"Body mass index (BMI)",bmi_u:"Underweight",bmi_n:"Healthy",bmi_o:"Overweight",bmi_ob:"Obese",bmi_note:"BMI is a rough guide and doesn’t account for muscle.",
-  wk_cal:"Last 7 days",avg:"Average",
-  share_win:"Share your win",share_txt2:"I’ve lost {d} with Today’s Menu! 💪",share_title:"Today’s Menu",
-  ms_first:"First entry done! 🎉",
-  pw_h_trial:"Try Premium free for {n} days",pw_h:"Today’s Menu Premium",pw_s:"Turn your fridge into recipes and snap your plate to know its calories in seconds. No ads.",
-  pw_tl1:"Today",pw_tl1_s:"Unlock every Premium feature.",pw_tl2:"Day {n}",pw_tl2_s:"We’ll remind you before your trial ends.",pw_tl3:"Day {n}",pw_tl3_s:"Your subscription starts. Cancel before then and you won’t be charged.",
-  plan_y:"Yearly",plan_m:"Monthly",plan_w:"Weekly",per_y:"/ year",per_m:"/ month",per_w:"/ week",mo_eq:"{p} / month",save_pct:"Save {p}%",badge_trial:"{n} DAYS FREE",badge_disc:"{p}% OFF",best_v:"Best value",
-  pw_cta_trial:"Start my free trial",pw_cta:"Go Premium",pw_cta_disc:"Claim my discount",
-  pw_fine_trial:"{n} days free, then {p}{per}. Nothing to pay now. Cancel in Google Play › Subscriptions before the trial ends and you won’t be charged.",pw_fine:"{p}{per}, renews automatically. Cancel any time in Google Play › Subscriptions.",pw_fine_intro:"{i} for the first month, then {p}{per}. Cancel any time in Google Play › Subscriptions.",pw_fair:"Unlimited scans are subject to a fair-use limit of {n} a day.",terms:"Terms of use",aic_h:"Where does your photo go?",aic_s:"For an AI scan, the photo you pick or the text you type is sent to Google’s Gemini AI to be analyzed.",aic_1:"Only the photo or text for that scan is sent, never your name, age or weight.",aic_2:"For fridge ideas, your diet (e.g. vegetarian) and the foods you avoid are sent too.",aic_3:"We don’t store your photos. Results are estimates, not medical advice.",aic_ok:"I agree, continue",aic_no:"Not now",aic_off:"Withdraw my AI consent",aic_off_done:"Consent withdrawn. You’ll be asked again on your next scan.",
-  pw_trust1:"🔒 Secure payment with Google Play",pw_trust2:"Cancel any time",pw_restore:"Restore purchases",pw_privacy:"Privacy",
-  pw_cmp:"Feature",pw_free:"Free",pw_pro:"Premium",f_menu:"Daily menu and recipes",f_diary:"Calorie diary and progress",f_scan:"Calories from photos",f_fridge:"Recipes from your fridge",f_label:"Label reading",f_reroll:"Menu swaps",f_ads:"Ads",f_scan_free:"3 tries",unlimited:"Unlimited",f_reroll_free:"2 a day",f_ads_free:"Yes",f_ads_pro:"None",
-  pw_loading:"Loading prices…",pw_unavail:"Couldn’t load prices right now. Check your internet connection.",
-  disc_h:"Before you go: a special discount",disc_s:"Your first month of Premium, discounted. This offer is shown only now.",
-  pw_done_h:"Welcome to Premium! 👑",pw_done_s:"Unlimited scans, no ads and unlimited menu swaps are on.",pw_done_cta:"Let’s go",pw_pending:"Your payment is pending. Premium turns on as soon as it’s approved.",pw_err:"The purchase didn’t go through. Please try again.",pw_web_h:"Premium lives in the Android app",pw_web_s:"Start your subscription from the app through Google Play.",
-  restoring:"Checking your purchases…",restored:"Premium restored 👑",restore_none:"No active subscription found on this account.",
-  set_pro_on:"👑 Premium is active",set_pro_trial:"Free trial · {n} days left",set_pro_plan:"Plan: {p}",set_manage:"Manage subscription",set_pro_off:"👑 Go Premium",set_pro_off_s:"Unlimited AI scans, no ads, unlimited menu swaps.",set_pro_see:"See Premium",
-  set_plan:"Profile and goal",set_plan_none:"Build your plan",set_plan_none_s:"Your calorie target, eating style and menu preferences.",set_goal_line:"{g} · {k} kcal/day",set_redo:"Rebuild my plan",set_macros:"Daily targets",set_macros_s:"Set them yourself if you like.",set_units:"Units",set_prefs:"Eating preferences",set_prefs_none:"No restrictions",
-  theme:"Theme",th_sys:"Match phone",th_light:"Light",th_dark:"Dark",
-  set_howto:"How to use it? Show again",set_resetob:"Restart the welcome",set_dev:"🛠 Developer",set_devpro:"Simulate Premium",set_devpro_s:"Only in the test build. Ads and limits behave like Premium.",set_devai:"Reset free scans",set_devai_ok:"Free scans reset",set_appcheck:"App Check debug token",set_appcheck_s:"Add it in Firebase › App Check › Manage debug tokens.",copied:"Copied",
-  ai_priv:"Photo scans and meal descriptions you type are sent to Google’s AI service (Firebase AI Logic) to produce the result; we don’t store them on our servers. Your calorie diary, weight and goals stay on this device. Subscriptions are managed by Google Play.",
-  kcal:"kcal",g:"g",ok:"OK",
-  plan_plus:"Plus",plan_prem:"Premium",tier_rec:"Recommended",plus_ads:"Ads stay on",prem_noads:"No ads",plus_feat:"All AI features",prem_feat:"Everything, with no ads",diff_line:"Just {p} more than Plus for no ads",period_y:"Yearly",period_m:"Monthly",period_w:"Weekly",upgrade_h:"Upgrade to Premium",upgrade_s:"Your Plus subscription switches to Premium. Remaining time is credited, so you never pay twice.",pw_cta_up:"Upgrade to Premium",set_tier_plus:"⭐ Plus is active",set_upgrade:"Upgrade to Premium (no ads)",
-  
-  sur_h:"Today’s surprise",sur_cta:"🎁 Open today’s surprise",sur_s:"A recipe picked just for you, every day",
-  
-  hold_cta:"Hold to commit to my goal",hold_hint:"Keep holding 👆",
-  q_name:"Let’s get acquainted 👋",q_name_s:"What should we call you? You can leave it blank.",name_ph:"Your name",q_goal_n:"{n}, what’s your goal?",res_h_n:"Your plan is ready, {n}! 🎉",
-  per_day:"{p} a day",per_day_cmp:"{p} a day",per_mo_cmp:"☕ About two coffees a month",anc:"monthly for a year",diff_line_m:"Just {p}/month more than Plus for zero ads",
-  mc_title:"Today’s meals",mc_add:"add",
-  ai_off:"This feature isn’t available right now"
  }
 };
-function tx(k,v){var d=I18N[LANG]||{},s=d[k];if(s==null)s=I18N.en[k];if(s==null)return k;return v?String(s).replace(/\{(\w+)\}/g,function(m,n){return v[n]!=null?v[n]:m}):s}
+function tx(k,v){var s=I18N.tr[k];if(s==null)return k;return v?String(s).replace(/\{(\w+)\}/g,function(m,n){return v[n]!=null?v[n]:m}):s}
 
 /* ---------- small helpers ---------- */
 var LOC=LANG==="en"?"en-US":"tr-TR";
@@ -2214,13 +2118,13 @@ function dietLine(){
  if(PROF.avoid.length)a.push("Never use: "+PROF.avoid.map(function(x){return{gluten:"gluten",dairy:"dairy",egg:"eggs",nuts:"nuts or peanuts",fish:"fish or seafood",spicy:"spicy ingredients"}[x]}).join(", ")+".");
  return a.join(" ")}
 function aiPrompt(kind,extra){
- var L=LANG==="en"?"US English":"Turkish",MEAL='{"food":true,"name":"short dish name in '+L+'","items":[{"n":"item in '+L+'","g":grams,"k":kcal}],"kcal":total_kcal,"p":protein_g,"c":carbs_g,"f":fat_g,"hs":health_score_1_to_10,"tip":"one short practical tip in '+L+'"}';
+ var L="Turkish",MEAL='{"food":true,"name":"short dish name in '+L+'","items":[{"n":"item in '+L+'","g":grams,"k":kcal}],"kcal":total_kcal,"p":protein_g,"c":carbs_g,"f":fat_g,"hs":health_score_1_to_10,"tip":"one short practical tip in '+L+'"}';
  var HS=' hs is a 1-10 health score: 10 = minimally processed, balanced, high in fiber and protein, low in added sugar and fried fat.';
  if(kind==="plate")return'You are a registered dietitian. Identify the food in this photo and estimate the nutrition of the portion that is visible. Use the plate, cutlery and hands as scale cues and be realistic, not optimistic. Reply with JSON only, exactly in this shape: '+MEAL+'. Use whole numbers.'+HS+' If there is no food in the photo, reply {"food":false}.';
  if(kind==="text")return'You are a registered dietitian. The user describes what they ate: "'+extra+'". Use the amounts they give, otherwise typical home portions. Reply with JSON only, exactly in this shape: '+MEAL+'. Use whole numbers.'+HS+' If the text is not about food, reply {"food":false}.';
  if(kind==="fix")return'You are a registered dietitian. Your previous estimate for this meal was: '+extra.prev+'. The user corrected it: "'+extra.note+'". Apply the correction and reply with the full corrected estimate as JSON only, in the same shape: '+MEAL+'. Use whole numbers.'+HS;
  if(kind==="label")return'Read the nutrition facts label in this photo. Reply with JSON only: {"ok":true,"name":"product name in '+L+' if printed, else empty","per100":{"kcal":n,"p":n,"c":n,"f":n},"serving":{"g":grams_or_ml,"kcal":n,"p":n,"c":n,"f":n}}. Use null for any value that is not printed. If you cannot read a nutrition label, reply {"ok":false}.';
- if(kind==="fridge")return'List the food ingredients you can clearly see in this photo of a fridge, pantry or countertop; skip anything you are not sure about. Then suggest 3 simple home recipes that use mostly these ingredients ('+(LANG==="en"?"American home cooking":"Turkish home cooking first")+'). '+dietLine()+' Reply with JSON only: {"ing":["ingredient in '+L+', lowercase, singular"],"ideas":[{"n":"recipe name in '+L+'","t":minutes,"k":kcal_per_serving,"il":["ingredient with amount in '+L+'"],"st":["short step in '+L+'"],"miss":["ingredient the user still needs, in '+L+'"]}]}. At most 25 ingredients and 3 ideas with 4-7 steps each. If there is no food, reply {"ing":[],"ideas":[]}.';
+ if(kind==="fridge")return'List the food ingredients you can clearly see in this photo of a fridge, pantry or countertop; skip anything you are not sure about. Then suggest 3 simple home recipes that use mostly these ingredients ('+"Turkish home cooking first"+'). '+dietLine()+' Reply with JSON only: {"ing":["ingredient in '+L+', lowercase, singular"],"ideas":[{"n":"recipe name in '+L+'","t":minutes,"k":kcal_per_serving,"il":["ingredient with amount in '+L+'"],"st":["short step in '+L+'"],"miss":["ingredient the user still needs, in '+L+'"]}]}. At most 25 ingredients and 3 ideas with 4-7 steps each. If there is no food, reply {"ing":[],"ideas":[]}.';
  if(kind==="recipe")return'Estimate the nutrition per serving of this home recipe. Name: "'+extra.n+'". Ingredients: '+extra.il+'. Reply with JSON only: {"sv":servings,"kcal":n,"p":protein_g,"c":carbs_g,"f":fat_g}. Use whole numbers.';
  return""}
 function cleanUser(s,n){return String(s||"").replace(/["\\\n\r]/g," ").replace(/\s+/g," ").trim().slice(0,n||300)}
@@ -2578,7 +2482,6 @@ function shareWin(){var l=wtLast(),lost=PROF.sw&&l?PROF.sw-l.w:0;if(lost>=.5)sha
 
 /* ---------- full-screen overlay: welcome · tour · questions · plan · paywall ---------- */
 var OB={mode:"",i:0,d:null,from:"",busy:false,tier:"premium",per:"m",disc:false,src:"",t:0,pct:0,plReq:0,dir:1};
-var LANGS=[["tr","Türkçe","🇹🇷"],["en","English","🇺🇸"]];
 function obEl(){var o=$("ob");if(!o){o=document.createElement("div");o.id="ob";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","obt");o.hidden=true;document.body.appendChild(o)}return o}
 function obOpen(mode,opt){
  opt=opt||{};OB.from=opt.from||OB.from||"";OB.dir=1;OB.busy=false;
@@ -2606,7 +2509,7 @@ function phoneMock(){
   '<div class="pres"><b>'+esc(name)+'</b><span>🔥 '+nf(kc)+' kcal</span><span class="pm"><i class="dp"></i>P <i class="dcb"></i>'+tx("c_short")+' <i class="df"></i>'+tx("f_short")+'</span></div>'+
   '<div class="pring">'+ringSVG(.62,false,64,7)+'</div></div></div>'}
 function obWelcome(){
- return'<div class="obbody obin"><div class="wl-lang" role="group" aria-label="Language / Dil">'+LANGS.map(function(l){return'<button data-oblang="'+l[0]+'" aria-pressed="'+(LANG===l[0])+'"><span aria-hidden="true">'+l[2]+'</span>'+esc(l[1])+'</button>'}).join("")+'</div>'+
+ return'<div class="obbody obin">'+
   '<div class="wl-hero" aria-hidden="true">'+phoneMock()+'</div><h1 class="obq wl-h" id="obt">'+tx("wl_h")+'</h1><p class="obs">'+tx("wl_s")+'</p></div>'+
   '<div class="obfoot"><button class="obcta" data-obgo="tour">'+tx("wl_cta")+'</button><button class="oblink" data-obskipall>'+tx("wl_skip")+'</button></div>'}
 function obTour(){
@@ -2852,10 +2755,6 @@ var errAt=0;
 window.addEventListener("error",function(ev){if(ev&&ev.filename&&ev.filename.indexOf(location.host)<0)return;var n=Date.now();if(n-errAt>10000){errAt=n;try{toast(tx("oops_toast"))}catch(x){}}});
 window.addEventListener("unhandledrejection",function(ev){try{ev.preventDefault()}catch(x){}});
 function ensureFab(){if($("fab"))return;var b=document.createElement("button");b.id="fab";b.className="fab";b.setAttribute("data-add","");b.setAttribute("aria-label",tx("add_title"));b.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';document.body.appendChild(b)}
-function switchLang(l){
- if(l===LANG)return;try{localStorage.setItem("gm-lang",l)}catch(e){}
- document.documentElement.classList.add("langout");fx("tap");
- setTimeout(function(){location.replace(l==="en"?"en.html":"index.html")},reducedMotion()?0:170)}
 
 /* ---------- events ---------- */
 document.addEventListener("click",function(e){
@@ -2912,7 +2811,6 @@ document.addEventListener("click",function(e){
  if(t.closest("[data-devai]")){LS.set("gl2-aiq",{u:0,b:0,d:DAY,a:0,pd:0});LS.set("gl2-firstscan",false);LS.set("gl2-fridgeused",false);toast(tx("set_devai_ok"));refreshSettings();return}
  if((el=t.closest("[data-copydbg]"))){copy(el.dataset.copydbg,tx("copied"));return}
  // overlay
- if((el=t.closest("[data-oblang]"))){switchLang(el.dataset.oblang);return}
  if(t.closest("[data-obgo]")){obGo("tour",0,1);OB.from="welcome";obRender();return}
  if(t.closest("[data-obskipall]")){LS.set("gl2-onboarded",true);obClose();render();return}
  if((el=t.closest("[data-obtour]"))){obGo("tour",+el.dataset.obtour,1);return}

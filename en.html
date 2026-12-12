@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="gm-build" content="202612122137">
+<meta name="gm-build" content="202612122217">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F9FA">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
@@ -783,6 +783,18 @@ body:has(#offer:not([hidden])) .fab{display:none}
 /* people who track calories: a slimmer Today band so the daily ring is in view */
 body.trk .hero .lead,body.trk .heronote{display:none}
 body.trk .hero h1{font-size:24px}
+
+/* Today: one-line calorie strip above the menu (the full diary is on its own page) */
+.cstrip{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 8px 8px 10px;margin:16px 0 0;box-shadow:var(--sh1)}
+.csm{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:2px 0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.csr{flex:none;display:grid;place-items:center}
+.cst{min-width:0;display:flex;flex-direction:column}
+.cst b{font:800 16px/1.2 Inter,sans-serif;letter-spacing:-.01em}
+.cst small{font:500 12px/1.3 Inter,sans-serif;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csm>i{font-style:normal;color:var(--mute);font-size:20px;padding:0 4px}
+.csb{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:700 18px/1 Inter,sans-serif;color:inherit;cursor:pointer}
+.csb.pri{background:var(--accent);border-color:transparent;color:#fff;font-size:22px}
+.csb:active,.csm:active{transform:scale(.97)}
 </style>
 
 <div class="app">
@@ -1068,10 +1080,11 @@ function viewMenu(){
   '<p class="lead">A ready menu for breakfast, lunch and dinner every day: a main, a side, a drink and a dessert. All with everyday ingredients.</p>'+
   '<div class="note heronote"><b>Today’s note</b>'+esc(todaysNote())+'</div>'+
   '<div class="row">'+rerollBtn("btn dark")+'<button class="btn line" data-shareapp>Send to a friend</button></div></section>';
- h+=homeTop();
+ h+=homeLead();
  h+='<h2 class="sec">Today’s menu <small>Picked for a '+SEASONL+' '+PART+'</small></h2>';
  h+='<div class="list slots">'+pk.map(function(x){return slot(x.role,x.r)}).join("")+'</div>';h+=menuKcal(pk);
 h+='<div class="row mt"><button class="btn pri k-teal" data-menulist>Add ingredients to my list</button>'+rerollBtn("btn")+'</div>';
+ h+=homeAfter();
  h+='<h2 class="sec">What’s in your fridge? <small>tap to see recipes</small></h2><div class="qs">'+
   ["egg","potato","chicken","bacon","banana","cheese","pasta","beans","rice","chocolate"].map(function(w){return'<button data-sq="'+esc(w)+'">'+esc(w)+'</button>'}).join("")+'</div>'+fridgeCTA();
  return h}
@@ -1747,12 +1760,12 @@ var I18N={
   txt_title:"Ne yediğini anlat",txt_ph:"Örn. 2 yumurtalı menemen, 1 dilim ekmek, şekersiz çay",txt_go:"Hesapla",err_txt:"Biraz daha anlat.",
   wt_title:"Bugünkü kilon",wt_saved:"Kilon kaydedildi",err_wt:"Geçerli bir kilo yaz.",
   entry_title:"Kayıt",entry_saved:"Güncellendi",entry_del:"Kayıt silindi",
-  prog_title:"İlerlemen",prog_sub:"Küçük adımlar, büyük değişim.",cur_w:"Şu an",start_w:"Başlangıç",goal_w:"Hedef",wt_chart_empty:"Grafiğin için en az iki gün kilonu gir.",wt_chart_aria:"Kilo grafiği",to_goal:"Hedefine {d} kaldı",goal_done:"Hedefine ulaştın! 🎉",
+  prog_title:"Günlüğün",prog_sub:"Bugün ne yedin, nasıl gidiyor? Hepsi burada.",prog_sec:"İlerleme",cs_left:"kaldı",cs_over:"fazla",cs_eaten:"yendi",cs_sub:"Yenen {e} · Hedef {g}",cs_sub2:"Günlüğü aç",cur_w:"Şu an",start_w:"Başlangıç",goal_w:"Hedef",wt_chart_empty:"Grafiğin için en az iki gün kilonu gir.",wt_chart_aria:"Kilo grafiği",to_goal:"Hedefine {d} kaldı",goal_done:"Hedefine ulaştın! 🎉",
   bmi:"Vücut kitle indeksi (BMI)",bmi_u:"Zayıf",bmi_n:"Normal",bmi_o:"Fazla kilolu",bmi_ob:"Obez",bmi_note:"BMI kabaca bir göstergedir; kas oranını hesaba katmaz.",
   wk_cal:"Son 7 gün",avg:"Ortalama",
   share_win:"Başarını paylaş",share_txt2:"Günün Menüsü ile {d} verdim! 💪",share_title:"Günün Menüsü",
   ms_first:"İlk kaydın tamam! 🎉",
-  pw_h_trial:"Premium'u {n} gün ücretsiz dene",pw_h:"Günün Menüsü Premium",pw_s:"Fotoğrafını çek, kalorini saniyede öğren; buzdolabındakilerden tarif çıkar. Reklamsız.",
+  pw_h_trial:"Premium'u {n} gün ücretsiz dene",pw_h:"Günün Menüsü Premium",pw_s:"Buzdolabındakilerden tarif çıkar, yemeğinin fotoğrafıyla kalorisini saniyede öğren. Reklamsız.",
   pw_tl1:"Bugün",pw_tl1_s:"Tüm Premium özellikler açılır.",pw_tl2:"{n}. gün",pw_tl2_s:"Deneme bitmeden sana hatırlatırız.",pw_tl3:"{n}. gün",pw_tl3_s:"Abonelik başlar. Öncesinde iptal edersen ücret alınmaz.",
   plan_y:"Yıllık",plan_m:"Aylık",plan_w:"Haftalık",per_y:"/ yıl",per_m:"/ ay",per_w:"/ hafta",mo_eq:"ayda {p}",save_pct:"%{p} tasarruf",badge_trial:"{n} GÜN ÜCRETSİZ",badge_disc:"%{p} İNDİRİM",best_v:"En avantajlı",
   pw_cta_trial:"Ücretsiz denemeyi başlat",pw_cta:"Premium'a geç",pw_cta_disc:"İndirimli fiyatla başla",
@@ -1838,12 +1851,12 @@ var I18N={
   txt_title:"Describe what you ate",txt_ph:"e.g. 2 scrambled eggs, 1 slice of toast, black coffee",txt_go:"Calculate",err_txt:"Tell us a bit more.",
   wt_title:"Your weight today",wt_saved:"Weight saved",err_wt:"Enter a valid weight.",
   entry_title:"Entry",entry_saved:"Updated",entry_del:"Entry deleted",
-  prog_title:"Your progress",prog_sub:"Small steps, big change.",cur_w:"Now",start_w:"Start",goal_w:"Goal",wt_chart_empty:"Log your weight on at least two days to see your chart.",wt_chart_aria:"Weight chart",to_goal:"{d} to go",goal_done:"You reached your goal! 🎉",
+  prog_title:"Your diary",prog_sub:"What you ate today and how it’s going, all in one place.",prog_sec:"Progress",cs_left:"left",cs_over:"over",cs_eaten:"eaten",cs_sub:"Eaten {e} · Goal {g}",cs_sub2:"Open diary",cur_w:"Now",start_w:"Start",goal_w:"Goal",wt_chart_empty:"Log your weight on at least two days to see your chart.",wt_chart_aria:"Weight chart",to_goal:"{d} to go",goal_done:"You reached your goal! 🎉",
   bmi:"Body mass index (BMI)",bmi_u:"Underweight",bmi_n:"Healthy",bmi_o:"Overweight",bmi_ob:"Obese",bmi_note:"BMI is a rough guide and doesn’t account for muscle.",
   wk_cal:"Last 7 days",avg:"Average",
   share_win:"Share your win",share_txt2:"I’ve lost {d} with Today’s Menu! 💪",share_title:"Today’s Menu",
   ms_first:"First entry done! 🎉",
-  pw_h_trial:"Try Premium free for {n} days",pw_h:"Today’s Menu Premium",pw_s:"Snap a photo, know your calories in seconds, and turn your fridge into recipes. No ads.",
+  pw_h_trial:"Try Premium free for {n} days",pw_h:"Today’s Menu Premium",pw_s:"Turn your fridge into recipes and snap your plate to know its calories in seconds. No ads.",
   pw_tl1:"Today",pw_tl1_s:"Unlock every Premium feature.",pw_tl2:"Day {n}",pw_tl2_s:"We’ll remind you before your trial ends.",pw_tl3:"Day {n}",pw_tl3_s:"Your subscription starts. Cancel before then and you won’t be charged.",
   plan_y:"Yearly",plan_m:"Monthly",plan_w:"Weekly",per_y:"/ year",per_m:"/ month",per_w:"/ week",mo_eq:"{p} / month",save_pct:"Save {p}%",badge_trial:"{n} DAYS FREE",badge_disc:"{p}% OFF",best_v:"Best value",
   pw_cta_trial:"Start my free trial",pw_cta:"Go Premium",pw_cta_disc:"Claim my discount",
@@ -2165,11 +2178,16 @@ function selDay(){return lgSel&&lgSel<=todayK()?lgSel:todayK()}
 function ringSVG(frac,over,size,stroke){
  var r=(size-stroke)/2,c=2*Math.PI*r,off=c*(1-clampN(frac,0,1)),m=size/2;
  return'<svg class="rg'+(over?' over':'')+'" viewBox="0 0 '+size+' '+size+'" width="'+size+'" height="'+size+'" aria-hidden="true"><circle class="t" cx="'+m+'" cy="'+m+'" r="'+r+'" stroke-width="'+stroke+'"/><circle class="v" cx="'+m+'" cy="'+m+'" r="'+r+'" stroke-width="'+stroke+'" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+c.toFixed(1)+'" data-off="'+off.toFixed(1)+'" transform="rotate(-90 '+m+' '+m+')"/></svg>'}
-function homeTop(){
+function homeLead(){return tracking()||lgDay(todayK()).length?calStrip():""}
+// One-line calorie summary above the menu; the full diary lives on its own page (viewProg).
+function calStrip(){
+ var t=lgTot(todayK()),tg=PROF.kcal||0,left=tg-t.k,big=tg?nf(Math.abs(left))+' kcal '+(left>=0?tx("cs_left"):tx("cs_over")):nf(t.k)+' kcal '+tx("cs_eaten");
+ return'<section class="cstrip" aria-label="'+esc(tx("dash_aria"))+'"><button class="csm" data-prog><span class="csr">'+ringSVG(tg?t.k/tg:0,tg&&t.k>tg,44,6)+'</span><span class="cst"><b>'+big+'</b><small>'+(tg?tx("cs_sub",{e:nf(t.k),g:nf(tg)}):tx("cs_sub2"))+'</small></span><i aria-hidden="true">›</i></button>'+
+  '<button class="csb pri" data-add aria-label="'+esc(tx("add_food"))+'">+</button><button class="csb" data-ai="plate" aria-label="'+esc(tx("scan_short"))+'">📷</button></section>'}
+function homeAfter(){
  var h="";
  if(!PROF.done&&!LS.get("gl2en-planskip",false))h+='<section class="plancta"><div><b>🎯 '+tx("plan_cta_h")+'</b><p>'+tx("plan_cta_s")+'</p></div><div class="row"><button class="btn pri k-green" data-plan>'+tx("plan_cta_b")+'</button><button class="x" data-planskip aria-label="'+esc(tx("close"))+'">✕</button></div></section>';
- if(tracking()||lgDay(todayK()).length)h+=dashHTML();
- else h+='<div class="aipro"><button class="aip" data-ai="plate"><span aria-hidden="true">📷</span><b>'+tx("pr_scan_h")+'</b><small>'+tx("pr_scan_s")+'</small></button><button class="aip" data-ai="fridge"><span aria-hidden="true">🧊</span><b>'+tx("pr_fridge_h")+'</b><small>'+tx("pr_fridge_s")+'</small></button></div>';
+ if(!(tracking()||lgDay(todayK()).length))h+='<div class="aipro"><button class="aip" data-ai="plate"><span aria-hidden="true">📷</span><b>'+tx("pr_scan_h")+'</b><small>'+tx("pr_scan_s")+'</small></button><button class="aip" data-ai="fridge"><span aria-hidden="true">🧊</span><b>'+tx("pr_fridge_h")+'</b><small>'+tx("pr_fridge_s")+'</small></button></div>';
  return h+nextAction()+surpriseHTML()}
 // Variable reward: one hand-picked recipe a day that fits the user's preferences, revealed with a tap.
 function surprise(){var pool=D.filter(function(r){return!r.cm&&!r.mine&&r.g!=="İçecekler"&&fits(r)&&done.indexOf(r.n)<0});if(!pool.length)pool=D.filter(function(r){return!r.cm&&!r.mine&&r.g!=="İçecekler"});return pool.length?pool[Math.floor(rnd(DAY*977+3)*pool.length)]:null}
@@ -2178,13 +2196,13 @@ function surpriseHTML(){
  return'<section class="sur'+(op?' open':'')+'">'+(op?'<button class="surb" data-open="'+r.id+'"><span class="se" aria-hidden="true">'+dishEmoji(r)+'</span><span class="st"><small>🎁 '+tx("sur_h")+'</small><b>'+esc(r.n)+'</b><small>⏱ '+esc(r.x)+(r.kc?' · '+nf(r.kc)+' kcal':'')+'</small></span><span class="sgo" aria-hidden="true">›</span></button>':
   '<button class="surb" data-sur><span class="sgift" aria-hidden="true">🎁</span><span class="st"><b>'+tx("sur_cta")+'</b><small>'+tx("sur_s")+'</small></span><span class="sgo" aria-hidden="true">›</span></button>')+'</section>'}
 function helloName(){return PROF.name?", "+esc(PROF.name):""}
-function dashHTML(){
+function dashHTML(inDiary){
  var k=selDay(),t=lgTot(k),tg=PROF.kcal||0,left=tg-t.k;
  var h='<section class="dash" aria-label="'+esc(tx("dash_aria"))+'">'+weekStrip(k)+
   '<div class="dmain"><div class="dring">'+ringSVG(tg?t.k/tg:0,tg&&t.k>tg,148,13)+'<div class="dc"><b data-count="'+Math.round(tg?Math.abs(left):t.k)+'">'+nf(tg?Math.abs(left):t.k)+'</b><small>'+(tg?(left>=0?tx("kcal_left"):tx("kcal_over")):tx("kcal_eaten"))+'</small></div></div>'+
   '<div class="dside">'+(tg?'<div class="dst"><span>'+tx("goal")+'</span><b>'+nf(tg)+'</b></div>':'<button class="dlink" data-plan>🎯 '+tx("set_goal")+'</button>')+
   '<div class="dst"><span>'+tx("eaten")+'</span><b>'+nf(t.k)+'</b></div>'+
-  '<button class="dlink" data-prog>'+tx("progress")+' ›</button></div></div>'+macroRow(t)+mealChips(k)+
+  (inDiary?'':'<button class="dlink" data-prog>'+tx("progress")+' ›</button>')+'</div></div>'+macroRow(t)+mealChips(k)+
   '<div class="dact"><button class="btn pri k-green" data-add>'+tx("add_food")+'</button><button class="btn" data-ai="plate">📷 '+tx("scan_short")+'</button></div></section>';
  return h+logList(k)}
 function mealChips(k){
@@ -2421,7 +2439,7 @@ function estimateRecipe(id){
 
 /* ---------- progress view ---------- */
 function viewProg(){
- var h='<h1 class="ptitle">'+tx("prog_title")+'</h1><p class="psub">'+tx("prog_sub")+'</p>',l=wtLast(),cw=l?l.w:PROF.w;
+ var h='<h1 class="ptitle">'+tx("prog_title")+'</h1><p class="psub">'+tx("prog_sub")+'</p>'+dashHTML(true)+'<h2 class="sec">'+tx("prog_sec")+'</h2>',l=wtLast(),cw=l?l.w:PROF.w;
  if(PROF.done&&cw){
   var sw=PROF.sw||cw,tw=PROF.tw,goalW=(PROF.goal==="lose"||PROF.goal==="gain")&&tw>0,pct=goalW&&sw!==tw?clampN((sw-cw)/(sw-tw),0,1):0,left=goalW?Math.abs(cw-tw):0;
   h+='<section class="pcard"><div class="w3"><div><span>'+tx("start_w")+'</span><b>'+kgOut(sw)+'</b></div><div class="wnow"><span>'+tx("cur_w")+'</span><b>'+kgOut(cw)+'</b></div><div><span>'+tx("goal_w")+'</span><b>'+(goalW?kgOut(tw):"–")+'</b></div></div>'+

@@ -37,7 +37,7 @@ header{padding:32px 0 20px;border-bottom:1px solid var(--line)}
 h1{font-weight:800;font-size:clamp(24px,5.5vw,30px);margin:0 0 8px;color:var(--ink);text-wrap:balance}
 .updated{color:var(--mute);font-size:13px;font-weight:600}
 section{margin:28px 0}
-h2{font-weight:700;font-size:17px;color:var(--ink);margin:0 0 10px}
+h2{font-weight:700;font-size:17px;color:var(--ink);margin:0 0 10px;text-wrap:balance}
 p{margin:0 0 12px;max-width:65ch}
 ul{margin:0 0 12px;padding-left:20px;max-width:65ch}
 li{margin-bottom:8px}
@@ -61,7 +61,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;let
   <header>
     <div class="mark"><span><span class="dot"></span>Günün Menüsü</span><a href="#en">English ↓</a></div>
     <h1>Gizlilik Politikası</h1>
-    <div class="updated">Son güncelleme: 12 Aralık 2026</div>
+    <div class="updated">Son güncelleme: 12 Aralık 2026 · Sürüm 1.2</div>
   </header>
 
   <section>
@@ -69,21 +69,57 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;let
   </section>
 
   <div class="callout">
-    <p style="margin:0"><b>Kısaca:</b> Günün Menüsü'nün kendi hesap sistemi yoktur; adını, e-postanı, telefonunu, konumunu veya kişilerini istemez; kamerana ya da mikrofonuna erişmez. Uygulama <strong>Google AdMob</strong> aracılığıyla reklam gösterir. "Tariflerim" bölümünden paylaştığın tarifler <strong>herkese açık</strong> olur ve Google Firebase sunucularında saklanır. Günlük hatırlatma ve yedekleme tamamen isteğe bağlıdır ve telefonunda çalışır.</p>
+    <p style="margin:0"><b>Kısaca:</b> Günün Menüsü'nün kendi hesap sistemi ve verilerini saklayan kendi sunucusu yoktur. Profilin (hedefin, boyun, kilon gibi), kalori günlüğün ve kilo kayıtların <strong>yalnızca telefonunda</strong> saklanır. Yapay zekâ özelliklerini kullandığında seçtiğin fotoğraf ya da yazdığın metin analiz için <strong>Google'ın Gemini</strong> yapay zekâsına gönderilir; biz bu fotoğrafları saklamayız ve göremeyiz. Abonelikler <strong>Google Play</strong> üzerinden işlenir. Ücretsiz sürümde ve Plus'ta <strong>Google AdMob</strong> reklamları gösterilir; Premium'da reklam yoktur. "Tariflerim"den paylaştığın tarifler <strong>herkese açık</strong> olur.</p>
   </div>
 
   <section>
     <h2>Cihazında saklanan veriler</h2>
-    <p>Uygulamayı kullanırken aşağıdaki bilgiler <strong>yalnızca kendi telefonunda</strong> saklanır:</p>
+    <p>Aşağıdaki bilgiler <strong>yalnızca kendi telefonunda</strong> saklanır:</p>
     <ul>
-      <li>Favori olarak işaretlediğin tarifler</li>
-      <li>Alışveriş listen ve işaretlediğin malzemeler</li>
-      <li>"Yaptım" olarak işaretlediğin tarifler ve tamamladığın adımlar</li>
-      <li>Uygulama ayarların (yazı boyutu, animasyon, ses ve titreşim, dil, hatırlatma saati)</li>
+      <li><strong>Profilin:</strong> adın (isteğe bağlı), hedefin, cinsiyetin, doğum yılın, boyun, kilon, hedef kilon, hedef hızın, aktivite düzeyin, beslenme tercihin, kaçındığın besinler, yemeğe ayırabildiğin süre ve ölçü birimin. Bunlar günlük kalori ve besin hedefini hesaplamak ve sana uyan tarifleri seçmek için kullanılır.</li>
+      <li><strong>Kalori günlüğün:</strong> eklediğin öğünler, kalori ve makro (protein, karbonhidrat, yağ) değerleri ve fotoğrafla eklediğin kayıtların küçük önizlemeleri. Önizlemeler 14 gün sonra kendiliğinden silinir.</li>
+      <li>Kilo kayıtların</li>
+      <li>Favori tariflerin, alışveriş listen, "Yaptım" işaretlerin ve tamamladığın adımlar</li>
+      <li>Yapay zekânın senin için önerdiği ve kaydettiğin tarifler</li>
+      <li>Uygulama ayarların (tema, yazı boyutu, animasyon, ses ve titreşim, dil, hatırlatma saati) ve tanıtım ekranlarını görüp görmediğin</li>
+      <li>Günlük yapay zekâ kullanım hakkın ve Google Play'den okunan abonelik durumun</li>
       <li>Hatırlatmayı açtıysan, bildirimde gösterilmek üzere önümüzdeki günlerin menü adları</li>
-      <li>Tanıtım ekranını görüp görmediğin bilgisi</li>
     </ul>
-    <p>Bu veriler telefonundan bize gönderilmez (yalnızca kendi isteğinle paylaştığın tarifler hariç, aşağıya bak). Uygulamayı sildiğinde, ya da Ayarlar içindeki <em>"Favori ve listeyi sıfırla"</em> seçeneğini kullandığında bu veriler cihazından silinir.</p>
+    <p>Bu veriler bize gönderilmez ve reklam ağıyla paylaşılmaz. Telefonundan yalnızca aşağıda anlatılan, senin başlattığın işlemler için gereken parça çıkar.</p>
+  </section>
+
+  <section>
+    <h2>Kamera ve galeri</h2>
+    <p>Uygulama kamera ya da galeri izni istemez. Fotoğraf çekmek istediğinde telefonunun kendi kamera uygulaması, fotoğraf seçmek istediğinde Android'in fotoğraf seçicisi açılır. Uygulama yalnızca o an çektiğin ya da seçtiğin tek fotoğrafı alır; galerinin geri kalanını göremez.</p>
+  </section>
+
+  <section>
+    <h2>Yapay zekâ ile fotoğraf ve metin analizi</h2>
+    <p>Bir öğünün fotoğrafını çektiğinde ya da seçtiğinde, buzdolabını veya bir besin etiketini taradığında, ne yediğini yazdığında ya da bir tarifin kalorisini hesaplattığında, ilgili fotoğraf veya metin şifreli bağlantıyla <strong>Google Firebase AI Logic</strong> üzerinden Google'ın <strong>Gemini</strong> yapay zekâ modeline gönderilir ve sonuç telefonuna geri döner.</p>
+    <ul>
+      <li><strong>Ne gönderilir:</strong> Yalnızca o işlem için seçtiğin fotoğrafın küçültülmüş hâli ya da yazdığın metin ve uygulamanın dili. Buzdolabı tarif önerilerinde, tariflerin sana uyması için beslenme tercihin (örneğin vejetaryen) ve kaçındığın besinler (örneğin gluten) de gönderilir. Adın, yaşın, kilon, boyun ya da seni tanıtan başka bir bilgi gönderilmez.</li>
+      <li><strong>Kim işler:</strong> Fotoğraf ve metinler Google tarafından, isteğini yanıtlamak için, <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API koşullarına</a> göre işlenir. Uygulama ücretli Gemini API ile çalışır. Bu koşullara göre Google, gönderilen içerikleri kendi ürünlerini geliştirmek için kullanmaz; yalnızca kötüye kullanımı tespit etmek için sınırlı bir süre saklayabilir.</li>
+      <li><strong>Bizde ne kalır:</strong> Hiçbir şey. Fotoğrafları ya da metinleri saklayan bir sunucumuz yoktur; bunları göremeyiz. Sonuç ve fotoğrafın küçük önizlemesi yalnızca telefonundaki günlüğe kaydedilir.</li>
+      <li><strong>Yaş sınırı:</strong> Yapay zekâ özellikleri, girdiğin doğum yılına göre 18 yaşından küçük kullanıcılara kapalıdır.</li>
+      <li><strong>Kötüye kullanıma karşı koruma:</strong> Bu hizmeti korumak için uygulama <strong>Firebase App Check</strong> ve <strong>Google Play Integrity</strong> kullanır. Bunlar, isteğin telefonundaki gerçek uygulamadan geldiğini doğrular. Bu sırada Google; uygulama sürümü, cihaz modeli ve cihaz bütünlüğü sinyalleri gibi teknik bilgileri yalnızca bu doğrulama için işler.</li>
+    </ul>
+    <p>Yapay zekânın verdiği kalori ve besin değerleri tahmindir ve yanlış olabilir.</p>
+  </section>
+
+  <section>
+    <h2>Barkod tarama ve ürün bilgisi</h2>
+    <p>Barkod tarama, Google Play hizmetlerinin barkod tarayıcısıyla telefonunda yapılır. Uygulama kameraya erişmez, yalnızca okunan barkod numarasını alır. Google'ın <strong>ML Kit</strong> altyapısı, tarayıcının çalışmasını ölçmek ve hataları gidermek için cihaz modeli, işletim sistemi sürümü ve performans ölçümleri gibi teknik bilgileri Google'a gönderebilir.</p>
+    <p>Ürünün besin değerlerini bulmak için barkod numarası, açık bir gıda veritabanı olan <strong>Open Food Facts</strong>'a (openfoodfacts.org) gönderilir. Bu istekte seninle ilgili bir bilgi yer almaz; Open Food Facts standart sunucu kayıtları (IP adresi gibi) tutabilir. Ürün bilgileri Open Food Facts gönüllülerinin katkısıdır ve uygulamada kaynak olarak belirtilir.</p>
+  </section>
+
+  <section>
+    <h2>Abonelikler (Premium ve Plus)</h2>
+    <p>Premium ve Plus abonelikleri <strong>Google Play</strong> üzerinden satın alınır. Ödeme bilgilerin yalnızca Google'a gider, bize ulaşmaz. Uygulama abonelik durumunu telefonundaki Google Play'den okur; satın alma bilgilerini saklayan bir sunucumuz yoktur.</p>
+    <ul>
+      <li>Premium'da reklam gösterilmez. Plus'ta yapay zekâ özellikleri açılır, reklamlar devam eder.</li>
+      <li>Ücretsiz deneme başlatırsan, deneme bitmeden bir gün önce telefonunda bir hatırlatma bildirimi gösterilir.</li>
+      <li>Aboneliğini istediğin an Google Play › Ödemeler ve abonelikler › Abonelikler bölümünden iptal edebilirsin. Deneme süresi bitmeden iptal edersen ücret alınmaz.</li>
+    </ul>
   </section>
 
   <section>
@@ -93,50 +129,66 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;let
       <li>Paylaştığın tarifi, tarifin içindeki <em>"Tarifi sil"</em> butonuyla istediğin an silebilirsin.</li>
       <li>Uygunsuz içerik (hakaret, reklam, yemekle ilgisi olmayan paylaşımlar) yasaktır. Kullanıcılar bir tarifi <em>"Bildir"</em> butonuyla bildirebilir; yeterince bildirilen tarifler gizlenir ve kaldırılabilir. Bir kişinin aynı tarifi birden fazla bildirmesini önlemek için, bildirim yaptığında anonim kimliğin o tarife bağlı, <strong>kimseye gösterilmeyen</strong> bir kayıt olarak saklanır.</li>
       <li>Bir kişinin tariflerini <em>"Bu kişiyi engelle"</em> ile kendi telefonunda tamamen gizleyebilirsin.</li>
+      <li>Yapay zekânın senin için önerdiği tarifler yalnızca telefonunda saklanır ve paylaşılmaz.</li>
       <li>Paylaşılan tarife kişisel bilgi (telefon, adres vb.) yazmamanı rica ederiz.</li>
     </ul>
   </section>
 
   <section>
     <h2>Bildirimler (isteğe bağlı)</h2>
-    <p>Ayarlar'dan <em>"Günlük menü hatırlatması"</em>nı açarsan, uygulama seçtiğin saatte o günün menüsünü gösteren bir bildirim gönderir. Android 13 ve sonrasında bunun için önce iznini ister. Hatırlatma tamamen telefonunda planlanır; bunun için hiçbir veri bize ya da başka bir sunucuya gönderilmez. Hatırlatmayı Ayarlar'dan veya telefonunun bildirim ayarlarından istediğin an kapatabilirsin.</p>
+    <p>Ayarlar'dan <em>"Günlük menü hatırlatması"</em>nı açarsan, uygulama seçtiğin saatte o günün menüsünü gösteren bir bildirim gönderir. Ücretsiz deneme başlattıysan, denemenin bitmesine bir gün kala bir hatırlatma gösterilir. Android 13 ve sonrasında bildirimler için önce iznin istenir. Hatırlatmalar tamamen telefonunda planlanır; bunun için hiçbir veri bize ya da başka bir sunucuya gönderilmez. Bildirimleri Ayarlar'dan veya telefonunun bildirim ayarlarından istediğin an kapatabilirsin.</p>
   </section>
 
   <section>
     <h2>Yedekleme</h2>
-    <p>Ayarlar'daki <em>"Yedekle"</em> seçeneği favorilerini, listeni, tariflerini ve ayarlarını tek bir metne dönüştürür. Bu metin yalnızca sen istediğinde oluşturulur ve sadece senin seçtiğin yere (ör. notların veya bir mesaj) paylaşılır; bize ulaşmaz.</p>
+    <p>Ayarlar'daki <em>"Yedekle"</em> seçeneği favorilerini, listeni, tariflerini, ayarlarını, profilini, kalori günlüğünü (fotoğraflar hariç) ve kilo kayıtlarını tek bir metne dönüştürür. Bu metin yalnızca sen istediğinde oluşturulur ve sadece senin seçtiğin yere (ör. notların veya bir mesaj) paylaşılır; bize ulaşmaz. Sağlıkla ilgili bilgilerini de içerdiği için onu güvendiğin bir yerde sakla.</p>
   </section>
 
   <section>
     <h2>Reklamlar</h2>
-    <p>Günün Menüsü, uygulamayı ücretsiz tutabilmek için <strong>Google AdMob</strong> reklam ağını kullanır. AdMob, reklam göstermek ve ölçmek için cihazındaki reklam kimliğini (advertising ID) ve yaklaşık teknik bilgileri (cihaz modeli, işletim sistemi sürümü, genel bölge gibi) işleyebilir. Bu veriler bizim tarafımızdan değil, doğrudan Google tarafından, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google'ın kendi gizlilik politikasına</a> tabi olarak işlenir. Reklam kimliğini telefonunun ayarlarından sıfırlayabilir veya kişiselleştirilmiş reklamları kapatabilirsin. İstersen kısa bir ödüllü video izleyerek 30 dakika boyunca hiç reklam görmeden de kullanabilirsin.</p>
+    <p>Günün Menüsü, uygulamayı ücretsiz tutabilmek için ücretsiz sürümde ve Plus'ta <strong>Google AdMob</strong> reklam ağını kullanır; Premium üyelere reklam gösterilmez. AdMob, reklam göstermek ve ölçmek için cihazındaki reklam kimliğini (advertising ID) ve yaklaşık teknik bilgileri (cihaz modeli, işletim sistemi sürümü, genel bölge gibi) işleyebilir. Bu veriler bizim tarafımızdan değil, doğrudan Google tarafından, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google'ın kendi gizlilik politikasına</a> tabi olarak işlenir. Profilin, günlüğün ve kilo kayıtların reklam ağına gönderilmez. Reklam kimliğini telefonunun ayarlarından sıfırlayabilir veya kişiselleştirilmiş reklamları kapatabilirsin. İstersen kısa bir ödüllü video izleyerek 30 dakika boyunca reklamsız kullanabilir ya da ek bir yapay zekâ taraması kazanabilirsin.</p>
+  </section>
+
+  <section>
+    <h2>Telefonundan çıkan veriler (özet)</h2>
     <div class="tbl"><table>
-      <tr><th>Veri türü</th><th>Amaç</th><th>Kiminle</th></tr>
-      <tr><td>Reklam kimliği</td><td>Reklam gösterimi ve ölçümü</td><td>Google AdMob</td></tr>
-      <tr><td>Yaklaşık cihaz/teknik bilgi</td><td>Reklam gösterimi, kötüye kullanım önleme</td><td>Google AdMob</td></tr>
+      <tr><th>Veri</th><th>Amaç</th><th>Kiminle</th></tr>
+      <tr><td>Reklam kimliği ve yaklaşık cihaz/teknik bilgi</td><td>Reklam gösterimi ve ölçümü, kötüye kullanımı önleme</td><td>Google AdMob</td></tr>
+      <tr><td>Seçtiğin fotoğraf, yazdığın öğün metni; buzdolabı önerilerinde beslenme tercihin ve kaçındığın besinler</td><td>Yapay zekâ ile kalori, etiket ve tarif analizi</td><td>Google (Firebase AI Logic, Gemini)</td></tr>
+      <tr><td>Uygulama ve cihaz bütünlüğü bilgisi</td><td>Yapay zekâ hizmetini kötüye kullanıma karşı korumak</td><td>Google (Firebase App Check, Play Integrity)</td></tr>
+      <tr><td>Barkod numarası</td><td>Ürünün besin değerlerini bulmak</td><td>Open Food Facts</td></tr>
+      <tr><td>Barkod tarayıcının teknik tanılama bilgileri</td><td>Tarayıcının çalışmasını ölçmek, hataları gidermek</td><td>Google (ML Kit)</td></tr>
+      <tr><td>Satın alma ve abonelik bilgisi</td><td>Aboneliği işlemek ve doğrulamak</td><td>Google Play</td></tr>
       <tr><td>Paylaştığın tarif ve anonim kimlik</td><td>Herkese açık tarif paylaşımı, silme ve bildirme</td><td>Google Firebase</td></tr>
     </table></div>
+    <p>Tüm bu bağlantılar şifrelidir (HTTPS).</p>
   </section>
 
   <section>
     <h2>Üçüncü taraf hizmetler</h2>
     <ul>
-      <li><strong>Google AdMob</strong> — yukarıda açıklandığı gibi, uygulama içi reklamlar için.</li>
-      <li><strong>Google Firebase</strong> — paylaşılan tarifleri saklamak ve anonim kimlik oluşturmak için.</li>
-      <li><strong>GitHub Pages</strong> — uygulama, internete bağlıyken yeni tarif ve tasarım güncellemelerini <em>gununmenusu.github.io</em> adresinden indirir. Bu sırada GitHub'ın standart sunucu günlükleri (IP adresi gibi) oluşabilir; uygulama bu sırada senin hakkında hiçbir bilgi göndermez.</li>
-      <li><strong>Google Fonts</strong> — uygulama internete bağlıyken yazı tipleri için Google'ın font sunucularına bağlanır; bu sırada Google'ın standart sunucu günlükleri (IP adresi gibi) oluşabilir. İnternet yokken uygulama yedek bir yazı tipiyle normal şekilde çalışmaya devam eder.</li>
-      <li><strong>Google Play</strong> — uygulamayı Google Play Store üzerinden indirdiğinde bu işlem Google Play'in kendi gizlilik politikasına tabidir.</li>
+      <li><strong>Google AdMob</strong>: ücretsiz sürümde ve Plus'ta uygulama içi reklamlar.</li>
+      <li><strong>Google Firebase</strong>: paylaşılan tarifleri saklamak ve anonim kimlik oluşturmak; yapay zekâ analizi (Firebase AI Logic, Gemini) ve kötüye kullanım koruması (App Check).</li>
+      <li><strong>Google Play</strong>: uygulamanın indirilmesi, abonelik ödemeleri (Google Play Faturalandırma), cihaz bütünlüğü doğrulaması (Play Integrity) ve barkod tarayıcı (Google Play hizmetleri, ML Kit). Bunlar Google Play'in kendi gizlilik politikasına tabidir.</li>
+      <li><strong>Open Food Facts</strong>: barkoddan ürün besin bilgisi.</li>
+      <li><strong>GitHub Pages</strong>: uygulama, internete bağlıyken yeni tarif ve tasarım güncellemelerini <em>gununmenusu.github.io</em> adresinden indirir. Bu sırada GitHub'ın standart sunucu günlükleri (IP adresi gibi) oluşabilir; uygulama bu sırada senin hakkında hiçbir bilgi göndermez.</li>
+      <li><strong>Google Fonts</strong>: uygulama internete bağlıyken yazı tipleri için Google'ın font sunucularına bağlanır; bu sırada Google'ın standart sunucu günlükleri (IP adresi gibi) oluşabilir. İnternet yokken uygulama yedek bir yazı tipiyle normal şekilde çalışmaya devam eder.</li>
     </ul>
   </section>
 
   <section>
-    <h2>Çocukların gizliliği</h2>
-    <p>Günün Menüsü genel bir yemek tarifi uygulamasıdır, çocuklara yönelik olarak tasarlanmamıştır ve bilerek çocuklardan veri toplamaz. Reklamlar, çocuklara yönelik olmayan genel kitleye göre sunulur.</p>
+    <h2>Yaş sınırı ve çocukların gizliliği</h2>
+    <p>Günün Menüsü 18 yaşından küçüklere yönelik değildir ve bilerek çocuklardan veri toplamaz. Girilen doğum yılı 18 yaşından küçüğü gösteriyorsa yapay zekâ özellikleri kapalıdır ve kalori hedefinde kilo verme açığı uygulanmaz. Reklamlar, çocuklara yönelik olmayan genel kitleye göre sunulur.</p>
+  </section>
+
+  <section>
+    <h2>Sağlıkla ilgili not</h2>
+    <p>Uygulama tıbbi bir cihaz değildir ve tıbbi tavsiye vermez. Kalori hedefleri genel formüllerle hesaplanan tahminlerdir; yapay zekâ ve ürün veritabanı değerleri yanlış olabilir. Hamileysen, emziriyorsan, bir hastalığın ya da yeme bozukluğu geçmişin varsa beslenmeni değiştirmeden önce doktoruna veya diyetisyenine danış.</p>
   </section>
 
   <section>
     <h2>Verilerinin silinmesi</h2>
-    <p>Cihazında saklanan veriler: uygulamayı telefonundan sildiğinde (veya telefon ayarlarından uygulamanın verilerini temizlediğinde) kalıcı olarak silinir. Ayrıca Ayarlar bölümünden favori ve alışveriş listeni istediğin an sıfırlayabilirsin. Paylaştığın tarifleri <em>"Tarifi sil"</em> ile kendin silebilirsin; telefonunu kaybettiysen veya uygulamayı sildiysen, aşağıdaki adrese yazarak paylaştığın tariflerin silinmesini isteyebilirsin. Reklam kimliğinle ilgili olarak Google'ın sunduğu seçenekler için telefonunun reklam ayarlarına bakabilirsin.</p>
+    <p>Telefonundaki tüm veriler (profil, günlük, kilo kayıtları, favoriler ve ayarlar), uygulamayı sildiğinde ya da telefon ayarlarından uygulamanın verilerini temizlediğinde kalıcı olarak silinir. Günlükteki bir kaydı açıp <em>"Sil"</em> ile tek tek silebilir, favori ve alışveriş listeni Ayarlar'daki <em>"Favori ve listeyi sıfırla"</em> ile sıfırlayabilirsin. Yapay zekâya gönderilen fotoğraf ve metinleri saklamadığımız için bizde silinecek bir kopyaları yoktur. Paylaştığın tarifleri <em>"Tarifi sil"</em> ile kendin silebilirsin; telefonunu kaybettiysen veya uygulamayı sildiysen, aşağıdaki adrese yazarak paylaştığın tariflerin silinmesini isteyebilirsin. Aboneliğini Google Play'den yönetebilir, reklam kimliğin için telefonunun reklam ayarlarına bakabilirsin.</p>
   </section>
 
   <section>
@@ -156,7 +208,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;let
   <div class="lang" id="en" lang="en">
     <header style="border:0;padding-top:24px">
       <h1>Privacy Policy</h1>
-      <div class="updated">Last updated: December 12, 2026</div>
+      <div class="updated">Last updated: December 12, 2026 · Version 1.2</div>
     </header>
 
     <section>
@@ -164,21 +216,57 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;let
     </section>
 
     <div class="callout">
-      <p style="margin:0"><b>In short:</b> the app has no account system of its own. It never asks for your name, email, phone number, location or contacts, and it never accesses your camera or microphone. The app shows ads through <strong>Google AdMob</strong>. Recipes you share from “My recipes” are <strong>public</strong> and stored on Google Firebase servers. The daily reminder and backup are fully optional and run on your phone.</p>
+      <p style="margin:0"><b>In short:</b> the app has no account system and no server of its own that stores your data. Your profile (such as your goal, height and weight), food diary and weight log stay <strong>only on your phone</strong>. When you use the AI features, the photo you pick or the text you type is sent to <strong>Google’s Gemini</strong> AI for analysis; we don’t store those photos and can’t see them. Subscriptions are handled by <strong>Google Play</strong>. The free version and Plus show <strong>Google AdMob</strong> ads; Premium has no ads. Recipes you share from “My recipes” are <strong>public</strong>.</p>
     </div>
 
     <section>
       <h2>Data stored on your device</h2>
       <p>The following stays <strong>only on your phone</strong>:</p>
       <ul>
-        <li>Recipes you mark as favorites</li>
-        <li>Your shopping list and checked items</li>
-        <li>Recipes you mark as made and steps you complete</li>
-        <li>Your app settings (text size, animations, sound and haptics, language, reminder time)</li>
+        <li><strong>Your profile:</strong> your name (optional), goal, sex, birth year, height, weight, target weight, pace, activity level, diet, foods you avoid, cooking time and units. They are used to calculate your daily calorie and nutrition targets and to pick recipes that suit you.</li>
+        <li><strong>Your food diary:</strong> the meals you add, their calories and macros (protein, carbs, fat), and small previews of entries you added with a photo. Previews are deleted automatically after 14 days.</li>
+        <li>Your weight log</li>
+        <li>Your favorite recipes, shopping list, recipes you mark as made and steps you complete</li>
+        <li>Recipes the AI suggested for you that you saved</li>
+        <li>Your app settings (theme, text size, animations, sound and haptics, language, reminder time) and whether you have seen the intro screens</li>
+        <li>Your daily AI allowance and your subscription status as read from Google Play</li>
         <li>If you turn on the reminder, the names of the coming days’ menus, so the notification can show them</li>
-        <li>Whether you have seen the intro screen</li>
       </ul>
-      <p>None of this is sent to us (except recipes you choose to share; see below). It is deleted when you uninstall the app or use <em>“Reset favorites and list”</em> in Settings.</p>
+      <p>None of this is sent to us or shared with the ad network. Only the piece needed for an action you start, described below, leaves your phone.</p>
+    </section>
+
+    <section>
+      <h2>Camera and photos</h2>
+      <p>The app does not ask for camera or photo-library permission. When you take a photo, your phone’s own camera app opens; when you pick one, Android’s photo picker opens. The app receives only the one photo you take or pick and cannot see the rest of your gallery.</p>
+    </section>
+
+    <section>
+      <h2>AI photo and text analysis</h2>
+      <p>When you take or pick a photo of a meal, scan your fridge or a nutrition label, type what you ate, or estimate a recipe’s calories, that photo or text is sent over an encrypted connection through <strong>Google Firebase AI Logic</strong> to Google’s <strong>Gemini</strong> AI model, and the result comes back to your phone.</p>
+      <ul>
+        <li><strong>What is sent:</strong> only a downsized copy of the photo you chose for that action, or the text you typed, and the app’s language. For fridge recipe ideas, your diet (for example vegetarian) and the foods you avoid (for example gluten) are also sent so the ideas suit you. Your name, age, weight, height and anything else that identifies you are never sent.</li>
+        <li><strong>Who processes it:</strong> Google processes the photos and text to answer your request, under the <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API terms</a>. The app uses the paid Gemini API. Under these terms Google does not use the content to improve its products, and may keep it for a limited time only to detect abuse.</li>
+        <li><strong>What we keep:</strong> nothing. We have no server that stores the photos or text, and we can’t see them. The result and a small preview of the photo are saved only in the diary on your phone.</li>
+        <li><strong>Age limit:</strong> the AI features are turned off for users under 18, based on the birth year you enter.</li>
+        <li><strong>Abuse protection:</strong> to protect this service, the app uses <strong>Firebase App Check</strong> and <strong>Google Play Integrity</strong>, which confirm that requests come from the genuine app on your phone. For this check only, Google processes technical information such as the app version, device model and device integrity signals.</li>
+      </ul>
+      <p>The calories and nutrition values the AI gives are estimates and can be wrong.</p>
+    </section>
+
+    <section>
+      <h2>Barcode scanning and product info</h2>
+      <p>Barcodes are scanned on your phone by the Google Play services barcode scanner. The app has no camera access; it receives only the barcode number. Google’s <strong>ML Kit</strong> may send technical information such as device model, OS version and performance metrics to Google to measure how the scanner works and fix errors.</p>
+      <p>To find the product’s nutrition values, the barcode number is sent to <strong>Open Food Facts</strong> (openfoodfacts.org), an open food database. The request contains nothing about you; Open Food Facts may keep standard server logs (such as IP address). Product data comes from Open Food Facts contributors and is credited in the app.</p>
+    </section>
+
+    <section>
+      <h2>Subscriptions (Premium and Plus)</h2>
+      <p>Premium and Plus are bought through <strong>Google Play</strong>. Your payment details go only to Google and never reach us. The app reads your subscription status from Google Play on your phone; we have no server that stores purchase data.</p>
+      <ul>
+        <li>Premium has no ads. Plus unlocks the AI features and keeps ads.</li>
+        <li>If you start a free trial, your phone shows a reminder notification one day before the trial ends.</li>
+        <li>You can cancel at any time in Google Play › Payments &amp; subscriptions › Subscriptions. If you cancel before the trial ends, you are not charged.</li>
+      </ul>
     </section>
 
     <section>
@@ -188,50 +276,66 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;let
         <li>You can delete a recipe you shared at any time with <em>“Delete recipe”</em> inside it.</li>
         <li>Inappropriate content (insults, ads, anything unrelated to food) is not allowed. Anyone can <em>“Report”</em> a recipe; recipes with enough reports are hidden and may be removed. To stop one person from reporting the same recipe twice, your anonymous ID is stored with that recipe as a record that is <strong>never shown to anyone</strong>.</li>
         <li><em>“Block this user”</em> hides all of that person’s recipes on your phone.</li>
+        <li>Recipes the AI suggests for you stay only on your phone and are never shared.</li>
         <li>Please don’t put personal information (phone, address, etc.) in a shared recipe.</li>
       </ul>
     </section>
 
     <section>
       <h2>Notifications (optional)</h2>
-      <p>If you turn on <em>“Daily menu reminder”</em> in Settings, the app shows a notification with that day’s menu at the time you pick. On Android 13 and later it asks for your permission first. The reminder is scheduled entirely on your phone; no data is sent to us or to any server for it. You can turn it off in Settings or in your phone’s notification settings at any time.</p>
+      <p>If you turn on <em>“Daily menu reminder”</em> in Settings, the app shows a notification with that day’s menu at the time you pick. If you started a free trial, a reminder appears one day before it ends. On Android 13 and later the app asks for permission first. Reminders are scheduled entirely on your phone; no data is sent to us or to any server for them. You can turn them off in Settings or in your phone’s notification settings at any time.</p>
     </section>
 
     <section>
       <h2>Backup</h2>
-      <p><em>“Back up”</em> in Settings turns your favorites, list, recipes and settings into one piece of text. It is created only when you ask and shared only where you choose (for example your notes or a message); it never reaches us.</p>
+      <p><em>“Back up”</em> in Settings turns your favorites, list, recipes, settings, profile, food diary (without photos) and weight log into one piece of text. It is created only when you ask and shared only where you choose (for example your notes or a message); it never reaches us. Because it includes health-related information, keep it somewhere you trust.</p>
     </section>
 
     <section>
       <h2>Ads</h2>
-      <p>To keep the app free, it uses the <strong>Google AdMob</strong> ad network. AdMob may process your device’s advertising ID and approximate technical information (device model, OS version, general region) to show and measure ads. This data is processed directly by Google under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a>, not by us. You can reset your advertising ID or turn off personalized ads in your phone’s settings. You can also watch one short rewarded video to use the app with no ads for 30 minutes.</p>
+      <p>To keep the app free, the free version and Plus use the <strong>Google AdMob</strong> ad network; Premium members see no ads. AdMob may process your device’s advertising ID and approximate technical information (device model, OS version, general region) to show and measure ads. This data is processed directly by Google under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a>, not by us. Your profile, diary and weight log are never sent to the ad network. You can reset your advertising ID or turn off personalized ads in your phone’s settings. You can also watch one short rewarded video to use the app with no ads for 30 minutes or to earn one extra AI scan.</p>
+    </section>
+
+    <section>
+      <h2>Data that leaves your phone (summary)</h2>
       <div class="tbl"><table>
         <tr><th>Data</th><th>Purpose</th><th>Shared with</th></tr>
-        <tr><td>Advertising ID</td><td>Showing and measuring ads</td><td>Google AdMob</td></tr>
-        <tr><td>Approximate device/technical info</td><td>Showing ads, preventing abuse</td><td>Google AdMob</td></tr>
+        <tr><td>Advertising ID and approximate device/technical info</td><td>Showing and measuring ads, preventing abuse</td><td>Google AdMob</td></tr>
+        <tr><td>The photo you pick, the meal text you type; for fridge ideas, your diet and foods you avoid</td><td>AI analysis of calories, labels and recipes</td><td>Google (Firebase AI Logic, Gemini)</td></tr>
+        <tr><td>App and device integrity info</td><td>Protecting the AI service from abuse</td><td>Google (Firebase App Check, Play Integrity)</td></tr>
+        <tr><td>Barcode number</td><td>Finding the product’s nutrition values</td><td>Open Food Facts</td></tr>
+        <tr><td>Barcode scanner diagnostics</td><td>Measuring how the scanner works, fixing errors</td><td>Google (ML Kit)</td></tr>
+        <tr><td>Purchase and subscription info</td><td>Processing and verifying subscriptions</td><td>Google Play</td></tr>
         <tr><td>Recipes you share and an anonymous ID</td><td>Public recipe sharing, deleting and reporting</td><td>Google Firebase</td></tr>
       </table></div>
+      <p>All of these connections are encrypted (HTTPS).</p>
     </section>
 
     <section>
       <h2>Third-party services</h2>
       <ul>
-        <li><strong>Google AdMob</strong>: in-app ads, as described above.</li>
-        <li><strong>Google Firebase</strong>: storing shared recipes and creating the anonymous ID.</li>
+        <li><strong>Google AdMob</strong>: in-app ads in the free version and Plus.</li>
+        <li><strong>Google Firebase</strong>: storing shared recipes and creating the anonymous ID; AI analysis (Firebase AI Logic, Gemini) and abuse protection (App Check).</li>
+        <li><strong>Google Play</strong>: downloading the app, subscription payments (Google Play Billing), device integrity checks (Play Integrity) and the barcode scanner (Google Play services, ML Kit). These are covered by Google Play’s own privacy policy.</li>
+        <li><strong>Open Food Facts</strong>: product nutrition data from barcodes.</li>
         <li><strong>GitHub Pages</strong>: when online, the app downloads recipe and design updates from <em>gununmenusu.github.io</em>. GitHub may keep standard server logs (such as IP address); the app sends no information about you.</li>
         <li><strong>Google Fonts</strong>: when online, the app loads its typeface from Google’s font servers, which may keep standard server logs. Offline, the app works normally with a fallback font.</li>
-        <li><strong>Google Play</strong>: downloading the app through Google Play is covered by Google Play’s own privacy policy.</li>
       </ul>
     </section>
 
     <section>
-      <h2>Children’s privacy</h2>
-      <p>Today’s Menu is a general recipe app. It is not designed for children and does not knowingly collect data from children. Ads are served for a general, non-child audience.</p>
+      <h2>Age limit and children’s privacy</h2>
+      <p>Today’s Menu is not directed at anyone under 18 and does not knowingly collect data from children. If the birth year entered shows someone under 18, the AI features are off and no weight-loss calorie deficit is applied. Ads are served for a general, non-child audience.</p>
+    </section>
+
+    <section>
+      <h2>A note on health</h2>
+      <p>The app is not a medical device and does not give medical advice. Calorie targets are estimates from general formulas, and AI and product database values can be wrong. If you are pregnant or breastfeeding, have a medical condition, or have a history of eating disorders, talk to your doctor or a dietitian before changing how you eat.</p>
     </section>
 
     <section>
       <h2>Deleting your data</h2>
-      <p>Data on your device is permanently deleted when you uninstall the app (or clear its data in your phone’s settings); you can also reset favorites and your list in Settings. You can delete recipes you shared with <em>“Delete recipe”</em>. If you lost your phone or uninstalled the app, email us at the address below to have your shared recipes deleted. For your advertising ID, see your phone’s ad settings.</p>
+      <p>All data on your phone (profile, diary, weight log, favorites and settings) is permanently deleted when you uninstall the app or clear its data in your phone’s settings. You can delete diary entries one by one with <em>“Delete”</em>, and reset favorites and your list with <em>“Reset favorites and list”</em> in Settings. We don’t keep the photos or text sent to the AI, so we have no copy to delete. You can delete recipes you shared with <em>“Delete recipe”</em>; if you lost your phone or uninstalled the app, email us at the address below to have them deleted. You can manage your subscription in Google Play, and your advertising ID in your phone’s ad settings.</p>
     </section>
 
     <section>

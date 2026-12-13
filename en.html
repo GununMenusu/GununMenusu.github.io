@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="gm-build" content="202612131151">
+<meta name="gm-build" content="202612131249">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F9FA">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
@@ -623,8 +623,14 @@ body:has(#offer:not([hidden])) .fab{display:none}
 .optg .oe{font-size:21px;width:26px}
 .ot{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ot small{font-weight:500;color:var(--mute);font-size:13px}
-.opt[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.opt[aria-pressed=true] small{color:inherit;opacity:.72}
+.opt::after{content:"";flex:none;margin-left:auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box;transition:background-color .2s,border-color .2s}
+.opt[data-obm]::after{border-radius:7px}
+.opt[aria-pressed=true]{border:2px solid var(--accent);padding:13.5px 14.5px;background:var(--card);background:color-mix(in srgb,var(--accent) 7%,var(--card))}
+.optg .opt{position:relative}
+.optg .opt::after{position:absolute;top:-7px;right:-7px;margin:0;border-radius:50%;border:0;box-shadow:0 0 0 2.5px var(--bg);opacity:0;transform:scale(.5);transition:opacity .18s,transform .22s var(--ease-out)}
+.optg .opt[aria-pressed=true]{padding:11.5px}
+.optg .opt[aria-pressed=true]::after{opacity:1;transform:none}
+.opt[aria-pressed=true]::after{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7'/%3E%3C/svg%3E") center/14px no-repeat}
 .obfoot{flex:none;display:grid;gap:6px;padding-top:8px}
 .obcta{position:relative;overflow:hidden;width:100%;min-height:56px;border:0;border-radius:18px;background:var(--ink);color:var(--bg);font:700 16.5px Inter,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .2s var(--ease-out),opacity .2s}
 .obcta:active{transform:scale(.98)}
@@ -1814,8 +1820,8 @@ var I18N={
   s3_h:"İlerlemeni gör",s3_s:"Günlük halkan hedefe ne kadar kaldığını, kilo grafiğin ne kadar yol aldığını gösterir.",
   t2_h:"1 dakikada sana göre ayarlayalım",t2_s:"Hedefini, beslenme tarzını ve alerjilerini söyle; menülerin, kalori hedefin ve hatırlatmaların sana özel olsun.",
   t2_cta:"Kişiselleştir",t2_skip:"Şimdilik geç",tour_done:"Anladım",
-  q_goal:"Hedefin ne?",q_goal_s:"Planını buna göre kuracağız.",
-  g_lose:"Kilo vermek",g_lose_s:"Kalori açığıyla, sağlıklı tempoda",g_keep:"Kilomu korumak",g_keep_s:"Dengeli ve düzenli beslenmek",g_gain:"Kilo almak",g_gain_s:"Sağlıklı kalori fazlasıyla",g_rec:"Sadece pratik tarifler",g_rec_s:"Kalori takibi istemiyorum",
+  q_goal:"Sana nasıl yardım edelim?",q_goal_s:"Menülerini buna göre seçeceğiz. İstediğin zaman Ayarlar'dan değiştirebilirsin.",
+  g_lose:"Kilo vermek",g_lose_s:"Hafif menüler, kalori takibi",g_keep:"Kilomu korumak",g_keep_s:"Dengeli menüler, kalori takibi",g_gain:"Kilo almak",g_gain_s:"Doyurucu menüler, kalori takibi",g_rec:"Ne pişireceğimi bilmek",set_goal_rec:"Günlük menü ve tarifler",g_rec_s:"Her gün hazır menü ve tarifler",
   q_sex:"Cinsiyetin",q_sex_s:"Günlük kalori ihtiyacını hesaplamak için.",sex_f:"Kadın",sex_m:"Erkek",sex_o:"Belirtmek istemiyorum",
   q_age:"Kaç yaşındasın?",q_age_s:"Metabolizma hızın yaşla değişir.",age_l:"Yaş",minor_note:"18 yaş altında kilo verme planı önermiyoruz; planın dengeli ve sağlıklı büyümeye göre hazırlanacak.",
   q_body:"Boyun ve kilon",q_body_s:"Kalori ve makro hedefini buna göre hesaplıyoruz.",u_met:"Metrik",u_imp:"İmperyal",height:"Boy",weight:"Kilo",
@@ -1889,7 +1895,7 @@ var I18N={
   sur_h:"Günün sürprizi",sur_cta:"🎁 Günün sürprizini aç",sur_s:"Her gün sana özel bir tarif",
   
   hold_cta:"Basılı tut, hedefime başlıyorum",hold_hint:"Biraz daha basılı tut 👆",
-  q_name:"Önce tanışalım 👋",q_name_s:"Sana nasıl hitap edelim? İstersen boş bırakabilirsin.",name_ph:"Adın",q_goal_n:"{n}, hedefin ne?",res_h_n:"Planın hazır, {n}! 🎉",
+  q_name:"Önce tanışalım 👋",q_name_s:"Sana nasıl hitap edelim? İstersen boş bırakabilirsin.",name_ph:"Adın",q_goal_n:"{n}, sana nasıl yardım edelim?",res_h_n:"Planın hazır, {n}! 🎉",
   per_day:"günde {p}",per_day_cmp:"Günde sadece {p}",per_mo_cmp:"☕ Ayda bir kahve parasına derdinden kurtul",anc:"aylık planla yılda",diff_line_m:"Plus'tan ayda sadece {p} fazlasına hiç reklam görme",
   mc_title:"Bugünün öğünleri",mc_add:"ekle",
   ai_off:"Bu özellik şu an kullanılamıyor"
@@ -2551,7 +2557,7 @@ function kgOutD(kg,d){return d.units==="imp"?nf(kg*2.20462,1)+" lb":nf(kg,1)+" k
 function obQuiz(){
  var d=OB.d,L=qList(d);if(OB.i>=L.length)OB.i=L.length-1;var id=L[OB.i],pct=(OB.i+2)/(L.length+3),q="",s="",b="",imp=d.units==="imp";
  if(id==="name"){q="q_name";b='<div class="numin txt"><input class="bignum" data-obin="name" type="text" maxlength="24" autocomplete="given-name" autocapitalize="words" placeholder="'+esc(tx("name_ph"))+'" value="'+esc(d.name||"")+'" aria-label="'+esc(tx("name_ph"))+'" data-autofocus></div>'}
- else if(id==="goal"){q="q_goal";b=opt("goal","lose","📉",tx("g_lose"),tx("g_lose_s"),d.goal==="lose")+opt("goal","keep","⚖️",tx("g_keep"),tx("g_keep_s"),d.goal==="keep")+opt("goal","gain","💪",tx("g_gain"),tx("g_gain_s"),d.goal==="gain")+opt("goal","recipes","🍳",tx("g_rec"),tx("g_rec_s"),d.goal==="recipes")}
+ else if(id==="goal"){q="q_goal";b=opt("goal","recipes","🍽️",tx("g_rec"),tx("g_rec_s"),d.goal==="recipes")+opt("goal","lose","🥗",tx("g_lose"),tx("g_lose_s"),d.goal==="lose")+opt("goal","keep","⚖️",tx("g_keep"),tx("g_keep_s"),d.goal==="keep")+opt("goal","gain","💪",tx("g_gain"),tx("g_gain_s"),d.goal==="gain")}
  else if(id==="sex"){q="q_sex";b=opt("sex","f","👩",tx("sex_f"),"",d.sex==="f")+opt("sex","m","👨",tx("sex_m"),"",d.sex==="m")+opt("sex","o","🙂",tx("sex_o"),"",d.sex==="o")}
  else if(id==="age"){q="q_age";b='<div class="numin"><input class="bignum" data-obin="age" type="number" inputmode="numeric" min="13" max="100" placeholder="30" value="'+(qAge(d)||"")+'" aria-label="'+esc(tx("age_l"))+'" data-autofocus><span>'+tx("age_l")+'</span></div>'}
  else if(id==="body"){q="q_body";var ti=d.h?Math.round(d.h/2.54):0;
@@ -2717,7 +2723,7 @@ function setTopHTML(){
   else h+='<div class="procard"><b>'+tx("set_pro_off")+'</b><small>'+tx("set_pro_off_s")+'</small><div class="row"><button class="btn sm pri k-green" data-pro="settings">'+tx("set_pro_see")+'</button>'+(gmHas("restorePurchases")?'<button class="btn sm" data-restore>'+tx("pw_restore")+'</button>':'')+'</div></div>'}
  h+='<h4>'+tx("set_plan")+'</h4><div class="set">';
  if(PROF.done){
-  var gl={lose:"g_lose",keep:"g_keep",gain:"g_gain",recipes:"g_rec"}[PROF.goal]||"g_rec";
+  var gl={lose:"g_lose",keep:"g_keep",gain:"g_gain",recipes:"set_goal_rec"}[PROF.goal]||"set_goal_rec";
   h+='<div class="srow"><div class="sl"><b>'+(tracking()&&PROF.kcal?tx("set_goal_line",{g:tx(gl),k:nf(PROF.kcal)}):tx(gl))+'</b><small>'+esc(prefLine())+'</small></div><button class="btn sm" data-plan>'+tx("set_redo")+'</button></div>';
   if(tracking())h+='<div class="srow col"><div class="sl"><b>'+tx("set_macros")+'</b><small>'+tx("set_macros_s")+'</small></div><form id="macf" class="macf"><label>kcal<input class="inp" name="k" type="number" inputmode="numeric" value="'+PROF.kcal+'" min="800" max="6000"></label><label>P<input class="inp" name="p" type="number" inputmode="numeric" value="'+PROF.p+'" min="0" max="500"></label><label>'+tx("c_short")+'<input class="inp" name="c" type="number" inputmode="numeric" value="'+PROF.c+'" min="0" max="900"></label><label>'+tx("f_short")+'<input class="inp" name="f" type="number" inputmode="numeric" value="'+PROF.f+'" min="0" max="400"></label><button class="btn sm" type="submit">'+tx("save")+'</button></form></div>'}
  else h+='<div class="srow"><div class="sl"><b>'+tx("set_plan_none")+'</b><small>'+tx("set_plan_none_s")+'</small></div><button class="btn sm pri k-green" data-plan>'+tx("plan_cta_b")+'</button></div>';

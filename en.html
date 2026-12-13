@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="gm-build" content="202612131249">
+<meta name="gm-build" content="202612132202">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F9FA">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
@@ -796,6 +796,22 @@ body.trk .hero h1{font-size:24px}
 .csb{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:700 18px/1 Inter,sans-serif;color:inherit;cursor:pointer}
 .csb.pri{background:var(--accent);border-color:transparent;color:#fff;font-size:22px}
 .csb:active,.csm:active{transform:scale(.97)}
+
+/* recipe photos: fade in over the emoji; the emoji shows when offline */
+.cardart{position:relative}
+.ph{opacity:0;transition:opacity .35s var(--ease-out)}
+.ph.on{opacity:1}
+.cardart .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shph{position:relative;margin:-18px -20px 14px;aspect-ratio:16/10;max-height:46vh;width:calc(100% + 40px);background:var(--t);display:grid;place-items:center;overflow:hidden}
+.shph .emo{font-size:76px}
+.shph .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shph figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 7px;text-align:right;font:600 11px/1.3 Inter,sans-serif;color:rgba(255,255,255,.94);background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0));opacity:0;transition:opacity .35s}
+.shph .ph.on~figcaption{opacity:1}
+.shph figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.shph.noimg figcaption{display:none}
+.sh.hasph .shb{z-index:2}
+.sh.hasph .x{background:var(--card);border-radius:50%;box-shadow:0 1px 4px rgba(17,24,39,.22);color:var(--ink)}
+.sh.hasph::before{z-index:3;background:rgba(255,255,255,.75)}
 </style>
 
 <div class="app">
@@ -1098,7 +1114,7 @@ function card(r){
  (r.t||"").split("").forEach(function(ch){if(TG[ch])tags+='<span class="tg">'+TG[ch]+'</span>'});
  if(dn)tags+='<span class="tg done">✓ Yaptın</span>';
  return '<article class="card g'+G.g+'" data-card="'+r.id+'">'+
-  '<div class="cardart"><span class="emo" aria-hidden="true">'+dishEmoji(r)+'</span></div>'+
+  '<div class="cardart"><span class="emo" aria-hidden="true">'+dishEmoji(r)+'</span>'+phImg(r,480,320)+'</div>'+
   '<button class="qadd" data-qadd="'+r.id+'" aria-pressed="'+inL+'" aria-label="'+esc(r.n)+(inL?' listeden çıkar':' listeye ekle')+'">'+(inL?"✓":"🛒")+'</button>'+
   '<button class="fav" data-fav="'+r.id+'" aria-pressed="'+on+'" aria-label="'+esc(r.n)+' favorilere ekle">'+(on?"♥":"♡")+'</button>'+
   '<p class="kick"><span class="gc">'+G.l+'</span><span class="tm">⏱ '+esc(r.x)+'</span>'+kcalTag(r)+'</p>'+
@@ -1353,8 +1369,8 @@ function openRecipe(id){
  lastFocus=document.activeElement;sheetKind="recipe";
  var dm=(r.m&&r.m<=120)?r.m:10;timerTotal=dm*60;timerSec=timerTotal;
  var s=$("sheet");s.className="sheet g"+G.g;
- s.innerHTML='<div class="sh"><div class="shb"><button class="fav" data-fav="'+id+'" aria-pressed="'+on+'" aria-label="Favorilere ekle">'+(on?"♥":"♡")+'</button><button class="x" data-close aria-label="Kapat">✕</button></div>'+
-  '<div class="artchip"><span class="emo" aria-hidden="true">'+dishEmoji(r)+'</span></div>'+
+ s.innerHTML='<div class="sh'+(phOf(r)?' hasph':'')+'">'+phHero(r)+'<div class="shb"><button class="fav" data-fav="'+id+'" aria-pressed="'+on+'" aria-label="Favorilere ekle">'+(on?"♥":"♡")+'</button><button class="x" data-close aria-label="Kapat">✕</button></div>'+
+  (phOf(r)?'':'<div class="artchip"><span class="emo" aria-hidden="true">'+dishEmoji(r)+'</span></div>')+
   '<p class="kick"><span class="gc">'+G.l+'</span><span class="tm">⏱ '+esc(r.x)+'</span>'+tags+'</p><h2 id="mt">'+esc(r.n)+'</h2><p class="desc">'+esc(r.d)+'</p>'+((r.cm||r.mine)?'<p class="byline">Ekleyen: '+esc(r.a||(r.mine?"Sen":"Bir kullanıcı"))+(r.mine?(r.cid?' · herkese açık':' · sadece bu telefonda'):'')+'</p>':'')+nutLine(r)+prefWarn(r)+'</div>'+
   '<div class="acts"><button class="btn pri" data-addlist="'+id+'">Listeme ekle</button><button class="btn" data-ate="'+id+'">'+tx("ate")+'</button><button class="btn" data-share="'+id+'">Paylaş</button><button class="btn donebtn" data-done="'+id+'" aria-pressed="'+dn+'">'+(dn?"✓ Yaptın":"Yaptım işaretle")+'</button>'+(r.mine?'<button class="btn" data-delmine="'+id+'">Tarifi sil</button>':'')+(r.cm?'<button class="btn" data-report="'+id+'">⚑ Bildir</button><button class="btn" data-block="'+id+'">Bu kişiyi engelle</button>':'')+'</div>'+
   '<div class="bodyin">'+
@@ -1821,7 +1837,7 @@ var I18N={
   t2_h:"1 dakikada sana göre ayarlayalım",t2_s:"Hedefini, beslenme tarzını ve alerjilerini söyle; menülerin, kalori hedefin ve hatırlatmaların sana özel olsun.",
   t2_cta:"Kişiselleştir",t2_skip:"Şimdilik geç",tour_done:"Anladım",
   q_goal:"Sana nasıl yardım edelim?",q_goal_s:"Menülerini buna göre seçeceğiz. İstediğin zaman Ayarlar'dan değiştirebilirsin.",
-  g_lose:"Kilo vermek",g_lose_s:"Hafif menüler, kalori takibi",g_keep:"Kilomu korumak",g_keep_s:"Dengeli menüler, kalori takibi",g_gain:"Kilo almak",g_gain_s:"Doyurucu menüler, kalori takibi",g_rec:"Ne pişireceğimi bilmek",set_goal_rec:"Günlük menü ve tarifler",g_rec_s:"Her gün hazır menü ve tarifler",
+  g_lose:"Kilo vermek",g_lose_s:"Hafif menüler, kalori takibi",g_keep:"Kilomu korumak",g_keep_s:"Dengeli menüler, kalori takibi",g_gain:"Kilo almak",g_gain_s:"Doyurucu menüler, kalori takibi",ph_by:"Fotoğraf:",g_rec:"Ne pişireceğimi bilmek",set_goal_rec:"Günlük menü ve tarifler",g_rec_s:"Her gün hazır menü ve tarifler",
   q_sex:"Cinsiyetin",q_sex_s:"Günlük kalori ihtiyacını hesaplamak için.",sex_f:"Kadın",sex_m:"Erkek",sex_o:"Belirtmek istemiyorum",
   q_age:"Kaç yaşındasın?",q_age_s:"Metabolizma hızın yaşla değişir.",age_l:"Yaş",minor_note:"18 yaş altında kilo verme planı önermiyoruz; planın dengeli ve sağlıklı büyümeye göre hazırlanacak.",
   q_body:"Boyun ve kilon",q_body_s:"Kalori ve makro hedefini buna göre hesaplıyoruz.",u_met:"Metrik",u_imp:"İmperyal",height:"Boy",weight:"Kilo",
@@ -1902,6 +1918,8 @@ var I18N={
  }
 };
 function tx(k,v){var s=I18N.tr[k];if(s==null)return k;return v?String(s).replace(/\{(\w+)\}/g,function(m,n){return v[n]!=null?v[n]:m}):s}
+// Recipe photos: free-licence Unsplash photos (unsplash.com/license), keyed by recipe name: [photo id, photographer, Unsplash username]
+var PH={"Çoban Salatası":["1656853834420-51980b12a920","Reza Eghtedari","reza_eghtd"],"Demli Çay":["1715017245420-9638115138a4","Zeki Okur","zekiokur"],"Naneli Salatalıklı Ayran":["1555791902-2bd22de5cd9c","Thomas Hoang","megatunger"],"Ayran":["1630409346699-79481a79db52","Mario Raj","chefmariii"],"Naneli Limonlu Limonata":["1620400183452-c6e4c7933bd3","Iamninoslav","iamninoslav"],"Naneli Gazlı Limonata":["1575596510825-f748919a2bf7","Jake Charles","jakeacharles"],"Cacık":["1627308595127-d9acf19107ce","Vicky Ng","vickyng"],"Fırında Tarçınlı Elma":["1703876087705-818f2af21c65","Terry Granger","ukterryg"],"Tereyağlı Pirinç Pilavı":["1743674452796-ad8d0cf38005","Zoshua Colah","zoshuacolah"],"Kıymalı Makarna":["1621996346565-e3dbc646d9a9","Ben Lei","bleiplays33"],"Salçalı Makarna":["1673971372358-769a28fa4c81","Fatemeh Rz","dino_trexx"],"Klasik Fırın Sütlaç":["1649006970595-dd4809f4b0e2","Max Griss","grissphoto"],"Unsuz Mercimek Çorbası":["1605909388460-74ec8b204127","Jezebel Rose","jezebelrose"],"Tavada Köfte":["1625147541750-dfecb0a624a5","0xk","0xk"],"Fırında Baharatlı Tavuk But":["1652545296821-09a023a9fd08","Dr Muhammad Amer","drxyz"],"Muhallebi":["1768203635611-c8542d3d1c6f","Lee Milo","miloleetw"],"Kupta Magnolia":["1645377370247-c4354ce4d328","Max Griss","grissphoto"],"Fırında Peynirli Ekmek Dilimleri":["1619535860434-ba1d8fa12536","Jay Gajjar","jaygajjar"],"Karışık Tost":["1528736235302-52922df5c122","Pixzolo Photography","pixzolo"],"Kupta Çikolatalı Kek":["1611151268609-38b11dc842b0","Tetiana Bykovets","tetiana_bykovets"],"Tavuklu Lavaş Dürüm":["1626700051175-6818013e1d4f","Max Griss","grissphoto"],"Tereyağlı Makarna":["1546549032-9571cd6b27df","Bruna Branco","brunabranco"],"Nohutlu Ton Balıklı Salata":["1568803776598-57e3cf2f90fc","dimitri.photography","dimitriphotography"],"Pratik Patatesli Omlet":["1639669794539-952631b44515","blackieshoot","blackieshoot"],"Muzlu Mikrodalga Kek":["1675712843856-ba2cb7d33f3c","Wouter Supardi Salari","supardisign"],"Düdüklüde Kuru Fasulye":["1715216795372-96f10d70f87d","Kerri Leung","kerrileung1"],"Evde Tavuk Burger":["1692737349870-e3bfc704ebf9","David Foodphototasty","phototastyfood"],"Tavada Patates Kızartması":["1768215610440-fcb9631c7ee2","Cindy Bartillon","cindybartillon"],"Kremalı Limonlu Tavuklu Makarna":["1626238584865-319a8f03260d","Razieh Bakhtom","raziii1375"],"Çilekli Yoğurt Bardağı":["1488477181946-6428a0291777","Karly Gomez","karlygomez"],"Ballı Tarçınlı Tereyağlı Ekmek":["1615132485227-d820061ce626","Libby Saylor","libbysaylor"],"Ispanak Yemeği":["1708773703160-26986855e311","Konstantinos Papadopoulos","kosti_2"],"Patates Sulusu":["1708782344137-21c48d98dfcc","Rimsha Noor","rimshaj123"],"Tavuklu Pilav":["1710256198508-41630f431e35","Uncle Lim","unclelim888"],"Bisküvili Muzlu Bardak":["1639330842151-8a92eb332b2d","Nicole Winchel Brayton","hillshosta"]};
 
 /* ---------- small helpers ---------- */
 var LOC=LANG==="en"?"en-US":"tr-TR";
@@ -2074,6 +2092,16 @@ var AIM=["gemini-4-hydrogen","gemini-3.8-flash","gemini-3.5-flash-lite"];
 var AIH="https://firebasevertexai.googleapis.com/v1beta/projects/"+CLOUD.projectId+"/models/";
 var AI_FREE=3,AI_ADS_DAY=3,AI_PRO_DAY=120;
 // Free users can use Premium features by watching VIDS_PER_UNLOCK rewarded videos for each unlock.
+// ---- recipe photos (Unsplash). Only built-in recipes; a user's own recipe never borrows a stock photo.
+var PH_UTM="?utm_source=gunun_menusu&utm_medium=referral";
+function phOf(r){return r&&!r.mine&&!r.cm&&PH[r.n]||null}
+function phSrc(p,w,h){return"https://images.unsplash.com/photo-"+p[0]+"?w="+w+"&h="+h+"&fit=crop&q=65&auto=format"}
+function phImg(r,w,h){var p=phOf(r);return p?'<img class="ph" src="'+phSrc(p,w,h)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':""}
+function phHero(r){var p=phOf(r);if(!p)return"";
+ return'<figure class="shph"><span class="emo" aria-hidden="true">'+dishEmoji(r)+'</span><img class="ph" src="'+phSrc(p,960,600)+'" alt="'+esc(r.n)+'" decoding="async" referrerpolicy="no-referrer">'+
+  '<figcaption>'+tx("ph_by")+' <a href="https://unsplash.com/@'+encodeURIComponent(p[2])+PH_UTM+'" target="_blank" rel="noopener">'+esc(p[1])+'</a> / <a href="https://unsplash.com/'+PH_UTM+'" target="_blank" rel="noopener">Unsplash</a></figcaption></figure>'}
+document.addEventListener("load",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("ph"))t.classList.add("on")},true);
+document.addEventListener("error",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("ph")){var f=t.closest(".shph");if(f)f.classList.add("noimg");t.remove()}},true);
 var VIDS_PER_UNLOCK=2;
 function vpAll(){var o=LS.get("gl2-vp",null);return o&&typeof o==="object"?o:{}}
 function vpGet(tag){return vpAll()[tag]||0}

@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="gm-build" content="202612122259">
+<meta name="gm-build" content="202612131151">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F9FA">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
@@ -1388,7 +1388,7 @@ function closeRecipe(){
 
 /* tarif içi kutu reklam: yalnızca Android uygulamasında (GMAds köprüsü varsa) yer açılır;
    reklamın kendisi uygulama tarafından bu kutunun tam üstüne yerleştirilir */
-function mrecOn(){try{return !!(window.GMAds&&GMAds.mrecRect)&&!adFree()}catch(e){return false}}
+function mrecOn(){return false}
 function mrecSlot(){return mrecOn()?'<div class="adslot"><span>'+T2("Reklam","Ad")+(offerLeft()>0?'<button class="adoff" data-noads>⏱ <span data-offer-t>'+fmtOffer()+'</span> · '+T2("30 dk reklamsız ▶","30 min ad-free ▶")+'</button>':'')+'</span><div class="adbox" id="adbox"></div></div>':''}
 function T2(a,b){return LANG=="en"?b:a}
 
@@ -1405,7 +1405,7 @@ function rr(){var o=LS.get("gl2-rr",null);if(!o||o.d!==DAY)o={d:DAY,n:0,b:0};ret
 function rerollLeft(){if(isPro())return 99;var o=rr();return FREE_REROLLS+o.b-o.n}
 function rerollBtn(cls){
  if(!rewardOn()||rerollLeft()>0)return'<button class="'+cls+'" data-reroll>'+T2('↻ Başka menü öner','↻ Suggest another menu')+'</button>';
- return'<button class="'+cls+'" data-reroll>'+T2('🎬 Video izle, yeni menü al','🎬 Watch a video for a new menu')+'</button>'}
+ return'<button class="'+cls+'" data-reroll>'+(vpGet("menu")?tx("vid_last",{a:vpGet("menu"),b:VIDS_PER_UNLOCK}):tx("vid_menu",{n:VIDS_PER_UNLOCK}))+'</button>'}
 function useReroll(){var o=rr();o.n++;LS.set("gl2-rr",o);seed.a++;render()}
 function doReroll(){
  if(!rewardOn()||rerollLeft()>0){useReroll();return}
@@ -1424,7 +1424,7 @@ window.onAdReward=function(tag,ok){
  rewardBusy=false;clearTimeout(askReward.h);
  if(tag==="ai"){aiRewarded(ok);return}
  if(!ok){toast(T2("Video tamamlanmadı, ödül verilmedi","Video not finished, no reward this time"));return}
- if(tag==="menu"){var o=rr();o.b+=BONUS_REROLLS;LS.set("gl2-rr",o);useReroll();
+ if(tag==="menu"){if(!vidStep("menu")){render();return}var o=rr();o.b+=BONUS_REROLLS;LS.set("gl2-rr",o);useReroll();
   toast(T2("Teşekkürler! "+BONUS_REROLLS+" yeni öneri hakkın daha var","Thanks! You got "+BONUS_REROLLS+" more suggestions"));return}
  if(tag==="noads"){
   var b=$("adbox");if(b&&b.parentNode)b.parentNode.remove();
@@ -1435,6 +1435,7 @@ var OFFER_MS=120000,OFFER_COOLDOWN=480000,offerUntil=0,offerNextAt=0,offerCloses
 function offerLeft(){return Math.max(0,offerUntil-Date.now())}
 function fmtOffer(){var s=Math.ceil(offerLeft()/1000);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
 function maybeOffer(){
+ return;
  if(!rewardOn()||adFree()||offerLeft()>0)return;
  offerCloses++;
  if(offerCloses<2||Date.now()<offerNextAt)return;
@@ -1853,7 +1854,7 @@ var I18N={
   no_food_h:"Fotoğrafta yemek bulamadık",no_food_s:"Tabağın tamamını, üstten ve iyi ışıkta çekip tekrar dene.",no_ing_h:"Malzeme bulamadık",no_ing_s:"Rafları daha yakından ve aydınlık çekip tekrar dene.",no_label_h:"Etiketi okuyamadık",no_label_s:"Besin değerleri tablosunu düz ve net çekip tekrar dene.",
   err_net:"İnternet bağlantını kontrol edip tekrar dene.",err_busy:"Şu an çok yoğun. Birkaç saniye sonra tekrar dene.",err_auth:"Tarama şu an kullanılamıyor. Biraz sonra tekrar dene.",err_h:"Olmadı",photo_fail:"Fotoğraf alınamadı",
   ai_web_h:"Yapay zekâ taraması uygulamada",ai_web_s:"Fotoğraftan kalori ve buzdolabından tarif özellikleri Android uygulamasında çalışır.",ai_old_h:"Uygulamayı güncelle",ai_old_s:"Bu özellik için Google Play'den uygulamanın son sürümünü yükle.",ai_minor_h:"18 yaş ve üzeri için",ai_minor_s:"Yapay zekâ taraması 18 yaş altı kullanıcılara kapalıdır.",open_play:"Google Play'de aç",
-  quota_h:"Ücretsiz taramaların bitti",quota_s:"Premium ile sınırsız tara ya da kısa bir video izleyip 1 tarama hakkı kazan.",quota_pro:"👑 Premium'u dene",quota_ad:"🎬 Video izle, 1 tarama kazan",quota_ad_left:"Bugün {n} video hakkın kaldı",ai_bonus:"+1 tarama hakkı kazandın 🎉",
+  quota_h:"Ücretsiz taramaların bitti",quota_s:"Premium ile sınırsız tara ya da {n} kısa video izleyip 1 tarama hakkı kazan.",quota_pro:"👑 Premium'u dene",quota_ad:"🎬 {n} video izle, 1 tarama kazan",vid_last:"🎬 Son videoyu izle ({a}/{b})",vid_more:"{a}/{b} video tamam, bir video daha izle",vid_menu:"🎬 {n} video izle, yeni menü al",quota_ad_left:"Bugün videoyla {n} tarama daha açabilirsin",ai_bonus:"+1 tarama hakkı kazandın 🎉",
   fr_found:"{n} malzeme bulduk. Olmayanlara dokunup çıkar.",fr_add_ph:"Malzeme ekle (örn. peynir)",fr_match:"Bu malzemelerle yapabileceklerin",fr_have:"{h}/{n} malzeme var",fr_miss:"eksik:",fr_nomatch:"Bu malzemelerle eşleşen tarif bulamadık. Yapay zekânın önerilerine göz at.",fr_ideas:"Yapay zekânın önerileri",fr_ing:"Malzemeler",fr_steps:"Yapılışı",fr_list:"🛒 Eksikleri listeme ekle",fr_listed:"Eksikler listene eklendi",fr_saved:"Tariflerime kaydedildi",fr_save:"♡ Tariflerime kaydet",ai_recipe_desc:"Yapay zekânın buzdolabındaki malzemelerle önerdiği tarif.",other_type:"Diğer",min:"dk",
   lb_per100:"100 g'da",lb_serv:"1 porsiyonda",lb_amount:"Ne kadar yedin?",grams:"gram",lb_title:"Etiket",
   bc_kick:"Barkod",bc_title:"Barkod numarasını yaz",bc_ph:"Örn. 8690000000000",bc_find:"Ürünü bul",bc_loading:"Ürün aranıyor…",bc_nf_h:"Ürünü bulamadık",bc_nf_s:"Bu barkod ürün veritabanında yok. Etiketi tarayabilir ya da elle ekleyebilirsin.",bc_scan_label:"🏷️ Etiketi tara",bc_src:"Kaynak: Open Food Facts",
@@ -1872,7 +1873,7 @@ var I18N={
   pw_cta_trial:"Ücretsiz denemeyi başlat",pw_cta:"Premium'a geç",pw_cta_disc:"İndirimli fiyatla başla",
   pw_fine_trial:"{n} gün ücretsiz, sonra {p}{per}. Şimdi ödeme yok. Deneme bitmeden Google Play > Abonelikler'den iptal edersen ücret alınmaz.",pw_fine:"{p}{per}, otomatik yenilenir. İstediğin an Google Play > Abonelikler'den iptal edebilirsin.",pw_fine_intro:"İlk ay {i}, sonra {p}{per}. İstediğin an Google Play > Abonelikler'den iptal edebilirsin.",pw_fair:"Sınırsız tarama, günde {n} taramalık adil kullanım sınırına tabidir.",terms:"Kullanım koşulları",aic_h:"Fotoğrafın nereye gidiyor?",aic_s:"Yapay zekâ taramasında seçtiğin fotoğraf ya da yazdığın metin, analiz için Google'ın Gemini yapay zekâsına, yurt dışındaki sunuculara gönderilir.",aic_1:"Yalnızca o tarama için seçtiğin fotoğraf ya da metin gider; adın, yaşın ve kilon gönderilmez.",aic_2:"Buzdolabı önerilerinde beslenme tercihin (ör. vejetaryen) ve kaçındığın besinler de gönderilir.",aic_3:"Fotoğraflarını biz saklamayız. Sonuçlar tahmindir, tıbbi tavsiye değildir.",aic_ok:"Kabul ediyorum, devam et",aic_no:"Vazgeç",aic_off:"Yapay zekâ onayımı geri al",aic_off_done:"Onay geri alındı. Sonraki taramada yeniden sorulur.",
   pw_trust1:"🔒 Google Play ile güvenli ödeme",pw_trust2:"İstediğin an iptal",pw_restore:"Satın alımları geri yükle",pw_privacy:"Gizlilik",
-  pw_cmp:"Özellik",pw_free:"Ücretsiz",pw_pro:"Premium",f_menu:"Günlük menü ve tarifler",f_diary:"Kalori günlüğü ve ilerleme",f_scan:"Fotoğraftan kalori",f_fridge:"Buzdolabından tarif",f_label:"Etiket okuma",f_reroll:"Menü değiştirme",f_ads:"Reklamlar",f_scan_free:"3 deneme",unlimited:"Sınırsız",f_reroll_free:"Günde 2",f_ads_free:"Var",f_ads_pro:"Yok",
+  pw_cmp:"Özellik",pw_free:"Ücretsiz",pw_pro:"Premium",f_menu:"Günlük menü ve tarifler",f_diary:"Kalori günlüğü ve ilerleme",f_scan:"Fotoğraftan kalori",f_fridge:"Buzdolabından tarif",f_label:"Etiket okuma",f_reroll:"Menü değiştirme",f_ads:"Reklamlar",f_scan_free:"3 deneme + videoyla",unlimited:"Sınırsız",f_reroll_free:"Günde 2 + videoyla",f_ads_free:"Var",f_ads_pro:"Yok",
   pw_loading:"Fiyatlar yükleniyor…",pw_unavail:"Fiyatlar şu an alınamadı. İnternet bağlantını kontrol et.",
   disc_h:"Gitmeden önce: sana özel indirim",disc_s:"Premium'un ilk ayı indirimli. Bu teklif yalnızca şimdi gösteriliyor.",
   pw_done_h:"Premium'a hoş geldin! 👑",pw_done_s:"Sınırsız tarama, reklamsız kullanım ve sınırsız menü önerisi açıldı.",pw_done_cta:"Hadi başlayalım",pw_pending:"Ödemen onay bekliyor. Onaylanınca Premium kendiliğinden açılır.",pw_err:"Satın alma tamamlanamadı. Tekrar dene.",pw_web_h:"Premium, Android uygulamasında",pw_web_s:"Aboneliği Google Play üzerinden uygulamadan başlatabilirsin.",
@@ -2066,6 +2067,13 @@ function celebrate(msg){
 var AIM=["gemini-4-hydrogen","gemini-3.8-flash","gemini-3.5-flash-lite"];
 var AIH="https://firebasevertexai.googleapis.com/v1beta/projects/"+CLOUD.projectId+"/models/";
 var AI_FREE=3,AI_ADS_DAY=3,AI_PRO_DAY=120;
+// Free users can use Premium features by watching VIDS_PER_UNLOCK rewarded videos for each unlock.
+var VIDS_PER_UNLOCK=2;
+function vpAll(){var o=LS.get("gl2-vp",null);return o&&typeof o==="object"?o:{}}
+function vpGet(tag){return vpAll()[tag]||0}
+function vpSet(tag,n){var o=vpAll();o[tag]=n;LS.set("gl2-vp",o)}
+// counts one finished video; true when this video completes an unlock
+function vidStep(tag){var v=vpGet(tag)+1;if(v<VIDS_PER_UNLOCK){vpSet(tag,v);toast(tx("vid_more",{a:v,b:VIDS_PER_UNLOCK}));return false}vpSet(tag,0);return true}
 var acTok={t:"",exp:0},acWait={},reqN=0;
 function aiState(){
  if(!window.GMApp)return"web";
@@ -2295,8 +2303,8 @@ function aiGate(retry){
  if(!LS.get("gl2-aiok",false)){window.__aiConsent=retry;shOpen(tx("ai_kick"),tx("aic_h"),aiConsentHTML());return false}
  if(aiLeft()>0)return true;
  aiPending=retry;
- var acts=(canPay()?'<button class="btn pri k-green" data-pro="quota">'+tx("quota_pro")+'</button>':'')+(rewardOn()&&aiAdsLeft()>0?'<button class="btn" data-aiad>'+tx("quota_ad")+'</button>':'');
- shOpen(tx("ai_kick"),tx("quota_h"),'<p class="desc lead2">'+tx("quota_s")+'</p><div class="row mt">'+acts+'</div>'+(rewardOn()?'<p class="aiq">'+tx("quota_ad_left",{n:aiAdsLeft()})+'</p>':''));
+ var acts=(canPay()?'<button class="btn pri k-green" data-pro="quota">'+tx("quota_pro")+'</button>':'')+(rewardOn()&&aiAdsLeft()>0?'<button class="btn" data-aiad>'+(vpGet("ai")?tx("vid_last",{a:vpGet("ai"),b:VIDS_PER_UNLOCK}):tx("quota_ad",{n:VIDS_PER_UNLOCK}))+'</button>':'');
+ shOpen(tx("ai_kick"),tx("quota_h"),'<p class="desc lead2">'+tx("quota_s",{n:VIDS_PER_UNLOCK})+'</p><div class="row mt">'+acts+'</div>'+(rewardOn()?'<p class="aiq">'+tx("quota_ad_left",{n:aiAdsLeft()})+'</p>':''));
  return false}
 var TERMS_URL="https://gununmenusu.github.io/terms.html"+(LANG==="en"?"#en":"");
 function legalLinks(){return'<a class="slink" href="'+PRIVACY_URL+'" target="_blank" rel="noopener">'+tx("pw_privacy")+'</a> · <a class="slink" href="'+TERMS_URL+'" target="_blank" rel="noopener">'+tx("terms")+'</a>'}
@@ -2305,6 +2313,7 @@ function aiConsentHTML(){
   '<div class="row mt"><button class="btn pri k-green" data-aiok>'+tx("aic_ok")+'</button><button class="btn" data-close>'+tx("aic_no")+'</button></div><p class="fine">'+legalLinks()+'</p>'}
 function aiRewarded(ok){
  if(!ok){toast(T2("Video tamamlanmadı, ödül verilmedi","Video not finished, no reward this time"));return}
+ if(!vidStep("ai")){var g=aiPending;aiPending=null;if(g)aiGate(g);return}
  var o=aiQ();o.b++;o.a++;LS.set("gl2-aiq",o);celebrate(tx("ai_bonus"));
  var f=aiPending;aiPending=null;if(f)setTimeout(f,350)}
 function openSource(kind){

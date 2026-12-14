@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="gm-build" content="202612141708">
+<meta name="gm-build" content="202612141747">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F9FA">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
@@ -774,6 +774,18 @@ body:has(#offer:not([hidden])) .fab{display:none}
 .pwfine a{color:inherit}
 .pwload{display:flex;flex-direction:column;align-items:center;gap:12px;padding:80px 10px;color:var(--mute)}
 .pwdone{text-align:center}
+/* one-time vs monthly: the "best value" badge is green, the list under the cards is not a timeline */
+.t-life .rec{background:var(--accent);color:#fff}
+.ob.still .obin,.ob.still .pwhero,.ob.still .pwx{animation:none}
+.tiers+.ptl{margin:16px 0 2px}
+.ptl.pl li::before{display:none}
+.ptl.pl li{padding-bottom:12px}
+.pwlater{min-height:40px;font-size:13.5px;justify-self:center;padding:0 12px}
+.pwwarn{margin:22px auto 0;max-width:420px;display:grid;gap:6px;justify-items:start;text-align:left;background:var(--t-amber);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.pwwarn b{font:800 15px Inter,sans-serif;color:var(--gold)}
+.pwwarn p{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.pwwarn .btn{margin-top:4px}
+.procard small.warn{color:var(--gold);font-weight:700}
 /* confetti */
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
 .confetti i{position:absolute;top:38%;width:9px;height:14px;border-radius:2px;animation:conf 1.6s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:var(--d)}
@@ -1913,30 +1925,38 @@ var I18N={
   wk_cal:"Son 7 gün",avg:"Ortalama",
   share_win:"Başarını paylaş",share_txt2:"Günün Menüsü ile {d} verdim! 💪",share_title:"Günün Menüsü",
   ms_first:"İlk kaydın tamam! 🎉",
-  pw_h_trial:"Premium'u {n} gün ücretsiz dene",pw_h:"Günün Menüsü Premium",pw_s:"Buzdolabındakilerden tarif çıkar, yemeğinin fotoğrafıyla kalorisini saniyede öğren. Reklamsız.",
+  pw_h_trial:"Premium'u {n} gün ücretsiz dene",pw_h:"Sana hangisi uygun?",pw_h_n:"{n}, sana hangisi uygun?",pw_h1:"Günün Menüsü Premium",pw_pick:"Ödeme şekli",pw_s:"Buzdolabındakilerden tarif çıkar, yemeğinin fotoğrafıyla kalorisini saniyede öğren. Reklamsız.",
   pw_tl1:"Bugün",pw_tl1_s:"Tüm Premium özellikler açılır.",pw_tl2:"{n}. gün",pw_tl2_s:"Deneme bitmeden sana hatırlatırız.",pw_tl3:"{n}. gün",pw_tl3_s:"Abonelik başlar. Öncesinde iptal edersen ücret alınmaz.",
-  plan_y:"Yıllık",plan_m:"Aylık",plan_w:"Haftalık",per_y:"/ yıl",per_m:"/ ay",per_w:"/ hafta",mo_eq:"ayda {p}",save_pct:"%{p} tasarruf",badge_trial:"{n} GÜN ÜCRETSİZ",badge_disc:"%{p} İNDİRİM",best_v:"En avantajlı",
-  pw_cta_trial:"Ücretsiz denemeyi başlat",pw_cta:"Premium'a geç",pw_cta_disc:"İndirimli fiyatla başla",
+  per_y:"/ yıl",per_m:"/ ay",per_w:"/ hafta",per_once:"tek ödeme",badge_trial:"{n} GÜN ÜCRETSİZ",badge_disc:"%{p} İNDİRİM",best_v:"En avantajlı",
+  opt_life:"Tek seferlik",opt_life_s:"Ömür boyu Premium",opt_life_n:"Reklamsız, bir kez öde, yenileme yok",life_cheaper:"{n} aylık Premium'dan bile ucuz",
+  opt_sub_m:"Aylık Premium",opt_sub_y:"Yıllık Premium",opt_sub_w:"Haftalık Premium",opt_plus_m:"Aylık Plus",opt_plus_y:"Yıllık Plus",opt_plus_w:"Haftalık Plus",
+  prem_noads:"Reklamsız",plus_ads:"Reklamlar devam eder",plus_feat:"Tüm yapay zekâ özellikleri",plan_plus:"Plus",diff_line_m:"Plus'tan ayda sadece {p} fazlasına hiç reklam görme",
+  opt_sub_n_m:"Her ay yenilenir, istediğin an iptal",opt_sub_n_y:"Her yıl yenilenir, istediğin an iptal",opt_sub_n_w:"Her hafta yenilenir, istediğin an iptal",
+  pw_ll2:"Yenileme yok",pw_ll2_s:"Abonelik değil; bir daha ödeme alınmaz.",pw_ll3:"Telefon değişse de senin",pw_ll3_s:"Aynı Google hesabıyla \"Satın alımları geri yükle\" demen yeter.",
+  pw_cta_trial:"Ücretsiz denemeyi başlat",pw_cta:"Premium'a geç",pw_cta_plus:"Plus'a geç",pw_cta_up:"Premium'a yükselt",pw_cta_disc:"İndirimli fiyatla başla",pw_cta_life:"Ömür boyu al · {p}",
+  pw_fine_life:"{p} tek seferlik ödeme; abonelik değildir, otomatik yenilenmez. Premium, uygulama sunulduğu sürece bu Google hesabında açık kalır.",
+  pw_free_go:"Reklamlı ücretsiz devam et",pw_later:"Şimdi değil",pw_disc_no:"Hayır teşekkürler, reklamlı devam et",
   pw_fine_trial:"{n} gün ücretsiz, sonra {p}{per}. Şimdi ödeme yok. Deneme bitmeden Google Play > Abonelikler'den iptal edersen ücret alınmaz.",pw_fine:"{p}{per}, otomatik yenilenir. İstediğin an Google Play > Abonelikler'den iptal edebilirsin.",pw_fine_intro:"İlk ay {i}, sonra {p}{per}. İstediğin an Google Play > Abonelikler'den iptal edebilirsin.",pw_fair:"Sınırsız tarama, günde {n} taramalık adil kullanım sınırına tabidir.",terms:"Kullanım koşulları",aic_h:"Fotoğrafın nereye gidiyor?",aic_s:"Yapay zekâ taramasında seçtiğin fotoğraf ya da yazdığın metin, analiz için Google'ın Gemini yapay zekâsına, yurt dışındaki sunuculara gönderilir.",aic_1:"Yalnızca o tarama için seçtiğin fotoğraf ya da metin gider; adın, yaşın ve kilon gönderilmez.",aic_2:"Buzdolabı önerilerinde beslenme tercihin (ör. vejetaryen) ve kaçındığın besinler de gönderilir.",aic_3:"Fotoğraflarını biz saklamayız. Sonuçlar tahmindir, tıbbi tavsiye değildir.",aic_ok:"Kabul ediyorum, devam et",aic_no:"Vazgeç",aic_off:"Yapay zekâ onayımı geri al",aic_off_done:"Onay geri alındı. Sonraki taramada yeniden sorulur.",
-  pw_trust1:"🔒 Google Play ile güvenli ödeme",pw_trust2:"İstediğin an iptal",pw_restore:"Satın alımları geri yükle",pw_privacy:"Gizlilik",
+  pw_trust1:"🔒 Google Play ile güvenli ödeme",pw_trust2:"İstediğin an iptal",pw_trust_life:"Abonelik yok, yenileme yok",pw_restore:"Satın alımları geri yükle",pw_privacy:"Gizlilik",
   pw_cmp:"Özellik",pw_free:"Ücretsiz",pw_pro:"Premium",f_menu:"Günlük menü ve tarifler",f_diary:"Kalori günlüğü ve ilerleme",f_scan:"Fotoğraftan kalori",f_fridge:"Buzdolabından tarif",f_label:"Etiket okuma",f_reroll:"Menü değiştirme",f_ads:"Reklamlar",f_scan_free:"3 deneme + videoyla",unlimited:"Sınırsız",f_reroll_free:"Günde 2 + videoyla",f_ads_free:"Var",f_ads_pro:"Yok",
   pw_loading:"Fiyatlar yükleniyor…",pw_unavail:"Fiyatlar şu an alınamadı. İnternet bağlantını kontrol et.",
   disc_h:"Gitmeden önce: sana özel indirim",disc_s:"Premium'un ilk ayı indirimli. Bu teklif yalnızca şimdi gösteriliyor.",
-  pw_done_h:"Premium'a hoş geldin! 👑",pw_done_s:"Sınırsız tarama, reklamsız kullanım ve sınırsız menü önerisi açıldı.",pw_done_cta:"Hadi başlayalım",pw_pending:"Ödemen onay bekliyor. Onaylanınca Premium kendiliğinden açılır.",pw_err:"Satın alma tamamlanamadı. Tekrar dene.",pw_web_h:"Premium, Android uygulamasında",pw_web_s:"Aboneliği Google Play üzerinden uygulamadan başlatabilirsin.",
-  restoring:"Satın alımlar kontrol ediliyor…",restored:"Premium geri yüklendi 👑",restore_none:"Bu hesapta aktif bir abonelik bulamadık.",
-  set_pro_on:"👑 Premium aktif",set_pro_trial:"Deneme sürümü · {n} gün kaldı",set_pro_plan:"Plan: {p}",set_manage:"Aboneliği yönet",set_pro_off:"👑 Premium'a geç",set_pro_off_s:"Sınırsız yapay zekâ taraması, reklamsız kullanım, sınırsız menü önerisi.",set_pro_see:"Premium'u incele",
+  pw_done_h:"Premium'a hoş geldin! 👑",pw_done_s:"Sınırsız tarama, reklamsız kullanım ve sınırsız menü önerisi açıldı.",pw_done_cta:"Hadi başlayalım",pw_done_h_plus:"Plus'a hoş geldin! ⭐",pw_done_s_plus:"Sınırsız yapay zekâ taraması ve sınırsız menü önerisi açıldı. Reklamlar devam eder.",pw_done_h_life:"Ömür boyu Premium senin! 👑",pw_done_s_life:"Bir kez ödedin, hep senin: reklamsız kullanım, sınırsız menü önerisi ve yapay zekâ taramaları açıldı.",
+  life_sub_h:"Aylık aboneliğin hâlâ açık",life_sub_s:"İkinci kez ödememek için aylık aboneliğini Google Play > Abonelikler'den iptal et.",life_sub_btn:"Google Play'de iptal et",
+  upgrade_h:"Premium'a yükselt",upgrade_s:"Reklamları tamamen kapat. Aylık Premium'a geçersen kalan Plus süren hesaba katılır, çift ödeme yapmazsın.",tolife_h:"Tek seferlik ödemeye geç",tolife_s:"Bir kez öde, aylık ödemelere son ver. Satın aldıktan sonra aylık aboneliğini Google Play'den iptal etmeyi unutma; sana ayrıca hatırlatacağız.",pw_pending:"Ödemen onay bekliyor. Onaylanınca Premium kendiliğinden açılır.",pw_err:"Satın alma tamamlanamadı. Tekrar dene.",pw_web_h:"Premium, Android uygulamasında",pw_web_s:"Premium'u uygulamadan, Google Play ile tek seferlik ya da aylık alabilirsin.",
+  restoring:"Satın alımlar kontrol ediliyor…",restored:"Premium geri yüklendi 👑",restore_none:"Bu Google hesabında Premium satın alımı bulamadık.",restore_fail:"Google Play'e ulaşılamadı. İnternetini kontrol edip tekrar dene.",
+  set_pro_on:"👑 Premium aktif",set_pro_trial:"Deneme sürümü · {n} gün kaldı",set_pro_sub:"Aylık abonelik",set_pro_life:"👑 Premium · ömür boyu",set_pro_life_s:"Tek seferlik satın alındı. Yenileme yok, ek ödeme yok.",set_tolife:"Tek seferliğe geç",set_tier_plus:"⭐ Plus aktif",set_plus_s:"Yapay zekâ açık, reklamlar devam eder.",set_upgrade:"Premium'a yükselt (reklamsız)",set_manage:"Aboneliği yönet",set_pro_off:"👑 Premium'a geç",set_pro_off_s:"Tek seferlik ya da aylık: sınırsız yapay zekâ taraması, reklamsız kullanım, sınırsız menü önerisi.",set_pro_see:"Premium'u incele",
   set_plan:"Profil ve hedef",set_plan_none:"Planını oluştur",set_plan_none_s:"Kalori hedefin, beslenme tarzın ve menü tercihlerin.",set_goal_line:"{g} · {k} kcal/gün",set_redo:"Planımı yeniden oluştur",set_macros:"Günlük hedefler",set_macros_s:"İstersen kendin ayarla.",set_units:"Birimler",set_prefs:"Beslenme tercihleri",set_prefs_none:"Kısıtlama yok",
   theme:"Tema",th_sys:"Telefona göre",th_light:"Açık",th_dark:"Koyu",
   set_howto:"Nasıl kullanılır? Tekrar göster",set_resetob:"Karşılamayı baştan başlat",set_dev:"🛠 Geliştirici",set_devpro:"Premium'u simüle et",set_devpro_s:"Sadece test sürümünde görünür. Reklamlar ve limitler Premium gibi davranır.",set_devai:"Tarama hakkını sıfırla",set_devai_ok:"Tarama hakkı sıfırlandı",set_appcheck:"App Check hata ayıklama kodu",set_appcheck_s:"Firebase › App Check › Manage debug tokens'a ekle.",copied:"Kopyalandı",
-  ai_priv:"Fotoğraf taramaları ve yazdığın öğün açıklamaları, sonucu üretmek için Google'ın yapay zekâ servisine (Firebase AI Logic) gönderilir; bizim sunucumuzda saklanmaz. Kalori günlüğün, kilon ve hedeflerin yalnızca bu cihazdadır. Abonelikler Google Play üzerinden yönetilir.",
+  ai_priv:"Fotoğraf taramaları ve yazdığın öğün açıklamaları, sonucu üretmek için Google'ın yapay zekâ servisine (Firebase AI Logic) gönderilir; bizim sunucumuzda saklanmaz. Kalori günlüğün, kilon ve hedeflerin yalnızca bu cihazdadır. Satın alımlar ve abonelikler Google Play üzerinden yönetilir.",
   kcal:"kcal",g:"g",ok:"Tamam",
-  plan_plus:"Plus",plan_prem:"Premium",tier_rec:"Önerilen",plus_ads:"Reklamlar devam eder",prem_noads:"Reklamsız",plus_feat:"Tüm yapay zekâ özellikleri",prem_feat:"Her şey dahil, hiç reklam yok",diff_line:"Plus'tan sadece {p} fazlasına reklamsız",period_y:"Yıllık",period_m:"Aylık",period_w:"Haftalık",upgrade_h:"Premium'a yükselt",upgrade_s:"Plus aboneliğin Premium'a geçer; kalan süren hesaba katılır, çift ödeme yapmazsın.",pw_cta_up:"Premium'a yükselt",set_tier_plus:"⭐ Plus aktif",set_upgrade:"Premium'a yükselt (reklamsız)",
   
   sur_h:"Günün sürprizi",sur_cta:"🎁 Günün sürprizini aç",sur_s:"Her gün sana özel bir tarif",
   
   hold_cta:"Basılı tut, hedefime başlıyorum",hold_hint:"Biraz daha basılı tut 👆",
   q_name:"Önce tanışalım 👋",q_name_s:"Sana nasıl hitap edelim? İstersen boş bırakabilirsin.",name_ph:"Adın",q_goal_n:"{n}, sana nasıl yardım edelim?",res_h_n:"Planın hazır, {n}! 🎉",
-  per_day:"günde {p}",per_day_cmp:"Günde sadece {p}",per_mo_cmp:"☕ Ayda bir kahve parasına derdinden kurtul",anc:"aylık planla yılda",diff_line_m:"Plus'tan ayda sadece {p} fazlasına hiç reklam görme",
+  per_mo_cmp:"☕ Ayda bir kahve parasına derdinden kurtul",
   mc_title:"Bugünün öğünleri",mc_add:"ekle",
   ai_off:"Bu özellik şu an kullanılamıyor"
  }
@@ -2050,14 +2070,18 @@ function fitMenu(items,base){
 function menuItems(m){return m?m.m.map(function(x){return{role:x[0],r:recipeByName(x[1])}}).filter(function(x){return x.r}):[]}
 function weekIds(i){return fitMenu(menuItems(weekMenu(i)),(WEEKBASE+i)*263+wseed[i]*7).map(function(x){return x.r.id})}
 
-/* ---------- subscription store: tier "premium" (no ads) / "plus" (AI, ads stay) / "" ---------- */
-var SUB={isPro:false,tier:"",plan:"",trialActive:false,trialEnd:0,state:""};
+/* ---------- purchase store: tier "premium" (one-time or monthly, no ads) / "plus" (monthly, AI, ads stay) / "" ---------- */
+var LIFE_ID="premium_lifetime";
+var SUB={isPro:false,tier:"",lifetime:false,sub:false,subTier:"",renewing:false,plan:"",trialActive:false,trialEnd:0,state:""};
 function devOn(){try{if(gmHas("devMode"))return!!GMApp.devMode()}catch(e){}return!window.GMApp&&(/[?#&]dev\b/.test(location.href)||location.hostname==="localhost")}
 function subRead(){
- var o={active:false,tier:"",plan:"",trialEnd:0,state:""};
- try{if(gmHas("premiumInfo")){var j=JSON.parse(GMApp.premiumInfo()||"{}");o.active=!!j.active;o.tier=j.tier==="plus"?"plus":j.active?"premium":"";o.plan=j.plan||"";o.trialEnd=+j.trialEnd||0;o.state=j.state||""}}catch(e){}
+ var o={active:false,tier:"",life:false,sub:false,subTier:"",renewing:false,plan:"",trialEnd:0,state:""};
+ try{if(gmHas("premiumInfo")){var j=JSON.parse(GMApp.premiumInfo()||"{}");o.active=!!j.active;o.tier=j.tier==="plus"?"plus":o.active?"premium":"";o.life=!!j.lifetime;
+  // builds before the one-time product only knew subscriptions
+  o.sub=j.sub!=null?!!j.sub:o.active;o.subTier=j.subTier||(o.sub&&!o.life?o.tier:"");o.renewing=!!j.renewing;o.plan=j.plan||"";o.trialEnd=+j.trialEnd||0;o.state=j.state||""}}catch(e){}
  var dev=devOn()&&LS.get("gl2-devpro",false);
- SUB.tier=o.active?o.tier:dev?"premium":"";SUB.isPro=!!SUB.tier;SUB.plan=o.plan;SUB.trialEnd=o.trialEnd;SUB.trialActive=o.active&&o.trialEnd>Date.now();SUB.state=o.state;
+ SUB.tier=o.active?o.tier:dev?"premium":"";SUB.isPro=!!SUB.tier;SUB.lifetime=o.active&&o.life;SUB.sub=o.active&&o.sub;SUB.subTier=SUB.sub?o.subTier:"";SUB.renewing=SUB.sub&&o.renewing;
+ SUB.plan=o.plan;SUB.trialEnd=o.trialEnd;SUB.trialActive=o.active&&!o.life&&o.trialEnd>Date.now();SUB.state=o.state;
  return SUB}
 function isPro(){return subRead().isPro}
 function noAds(){return subRead().tier==="premium"}
@@ -2066,9 +2090,10 @@ function restorePurchases(){if(gmHas("restorePurchases")){toast(tx("restoring"))
 function manageSubs(){if(gmHas("manageSubscription")){try{GMApp.manageSubscription()}catch(e){}}}
 window.onPremium=function(active,state){
  subRead();state=String(state||"");
- if(state==="purchased"){fx("success");if(OB.mode==="pay")obGo("paydone");else celebrate(tx("pw_done_h"))}
+ if(state==="purchased"){fx("success");if(OB.mode==="pay")obGo("paydone");else celebrate(tx(SUB.lifetime?"pw_done_h_life":SUB.tier==="plus"?"pw_done_h_plus":"pw_done_h"))}
  else if(state==="pending"){toast(tx("pw_pending"));OB.busy=false;if(OB.mode==="pay")obRender()}
- else if(state==="restored"){toast(active?tx("restored"):tx("restore_none"))}
+ else if(state==="restored"){OB.busy=false;toast(active?tx("restored"):tx("restore_none"));if(OB.mode==="pay"){if(active){OB.bought="";obGo("paydone")}else obRender()}}
+ else if(state==="restorefail"){OB.busy=false;toast(tx("restore_fail"));if(OB.mode==="pay")obRender()}
  else if(state==="error"){OB.busy=false;toast(tx("pw_err"));if(OB.mode==="pay")obRender()}
  else if(state==="cancelled"){OB.busy=false;if(OB.mode==="pay")obRender()}
  if(isModalOpen()&&$("sheet").querySelector("[data-setv=theme]"))refreshSettings();
@@ -2553,7 +2578,7 @@ function weekCal(){
 function shareWin(){var l=wtLast(),lost=PROF.sw&&l?PROF.sw-l.w:0;if(lost>=.5)share(tx("share_title"),tx("share_txt2",{d:kgOut(lost)}))}
 
 /* ---------- full-screen overlay: welcome · tour · questions · plan · paywall ---------- */
-var OB={mode:"",i:0,d:null,from:"",busy:false,tier:"premium",per:"m",disc:false,src:"",t:0,pct:0,plReq:0,dir:1};
+var OB={mode:"",i:0,d:null,from:"",busy:false,opt:"",bought:"",disc:false,src:"",t:0,pct:0,plReq:0,dir:1};
 function obEl(){var o=$("ob");if(!o){o=document.createElement("div");o.id="ob";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","obt");o.hidden=true;document.body.appendChild(o)}return o}
 function obOpen(mode,opt){
  opt=opt||{};OB.from=opt.from||OB.from||"";OB.dir=1;OB.busy=false;
@@ -2684,8 +2709,8 @@ function obFinish(){
  D.forEach(function(r){delete r._fl});seed.a=0;lgSel="";
  if(SET.remind)syncReminder();
  render();
- if(canPay()&&!isPro()){OB.d=null;OB.src="onboard";OB.from="onboard";OB.disc=false;OB.tier="premium";OB.per="m";obGo("pay")}else{obClose();celebrate("")}}
-function obSkipQuiz(){LS.set("gl2-onboarded",true);if(canPay()&&!isPro()&&OB.from!=="settings"){OB.d=null;OB.src="tour";OB.from="onboard";OB.disc=false;obGo("pay")}else obClose();render()}
+ if(canPay()&&!isPro()){OB.d=null;OB.src="onboard";OB.from="onboard";OB.disc=false;OB.opt="";OB.bought="";OB.plReq=0;obGo("pay")}else{obClose();celebrate("")}}
+function obSkipQuiz(){LS.set("gl2-onboarded",true);if(canPay()&&!isPro()&&OB.from!=="settings"){OB.d=null;OB.src="tour";OB.from="onboard";OB.disc=false;OB.opt="";OB.bought="";OB.plReq=0;obGo("pay")}else obClose();render()}
 function overlayBack(){
  var o=$("ob");if(!o||o.hidden||!OB.mode)return false;
  if(OB.mode==="welcome")return false;
@@ -2695,16 +2720,22 @@ function overlayBack(){
  if(OB.mode==="paydone"){obClose();return true}
  return true}
 
-/* ---------- paywall: Premium (no ads) next to Plus (ads stay) so Premium reads as the clear deal ---------- */
+/* ---------- paywall: the question is "which one?" (one-time for good, or monthly), not "buy or not".
+   The free path is a small "continue with ads" link under the button. ---------- */
 function plansGet(){try{if(!gmHas("plans"))return[];var a=JSON.parse(GMApp.plans()||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function isoDays(p){var m=/^P(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)W)?(?:(\d+)D)?$/.exec(p||"");return m?(+m[1]||0)*365+(+m[2]||0)*30+(+m[3]||0)*7+(+m[4]||0):0}
 function perOf(p){return/Y$/.test(p||"")?"y":/M$/.test(p||"")?"m":/W$/.test(p||"")?"w":""}
 function planView(){
+ // V.life: the one-time product. V.premium<m|y|w> / V.plus<m|y|w>: subscription offers.
  var out={};
  plansGet().forEach(function(o){
-  var ph=Array.isArray(o.phases)?o.phases:[];if(!ph.length)return;var last=ph[ph.length-1],first=ph[0],per=perOf(last.period);if(!per)return;
-  var tier=/plus/i.test(o.product||"")?"plus":"premium",tags=(o.tags||[]).concat([o.offer||""]).join(" ").toLowerCase();
-  var v={product:o.product||"premium",base:o.base||"",offer:o.offer||"",tier:tier,per:per,price:last.price,micros:+last.micros||0,cur:last.cur||"",trial:ph.length>1&&+first.micros===0?isoDays(first.period):0,
+  var ph=o&&Array.isArray(o.phases)?o.phases:[];if(!ph.length)return;var last=ph[ph.length-1],first=ph[0];
+  if(o.product===LIFE_ID){var lv={product:LIFE_ID,base:"",offer:"",life:true,per:"",price:String(last.price||""),micros:+last.micros||0,cur:last.cur||"",full:+last.full||0,trial:0,intro:null,disc:false};
+   if(lv.price&&lv.micros>0&&(!out.life||lv.micros<out.life.micros))out.life=lv;return}
+  if(o.product!=="premium"&&o.product!=="plus")return;
+  var per=perOf(last.period);if(!per)return;
+  var tier=o.product,tags=(o.tags||[]).concat([o.offer||""]).join(" ").toLowerCase();
+  var v={product:tier,base:o.base||"",offer:o.offer||"",tier:tier,life:false,per:per,price:last.price,micros:+last.micros||0,cur:last.cur||"",trial:ph.length>1&&+first.micros===0?isoDays(first.period):0,
    intro:ph.length>1&&+first.micros>0?{price:first.price,micros:+first.micros}:null,disc:/disc|indirim|winback|save|promo/.test(tags)};
   (out[tier+per]=out[tier+per]||[]).push(v)});
  return out}
@@ -2713,53 +2744,79 @@ function pickOpt(V,tier,per,disc){
  if(disc){var d=a.filter(function(v){return v.disc&&v.intro});return d[0]||null}
  var t=a.filter(function(v){return v.trial>0&&!v.disc});if(t.length)return t[0];
  var b=a.filter(function(v){return!v.offer});return b[0]||a.filter(function(v){return!v.disc})[0]||a[0]}
-function trialDays(){var V=planView(),ps=["m","y","w"];for(var i=0;i<ps.length;i++){var o=pickOpt(V,"premium",ps[i]);if(o&&o.trial)return o.trial}return 0}
+function subOpt(V,tier){var ps=["m","y","w"];for(var i=0;i<ps.length;i++){var o=pickOpt(V,tier||"premium",ps[i]);if(o)return o}return null}
+function trialDays(){var o=subOpt(planView(),"premium");return o&&o.trial?o.trial:0}
 function hasTrial(){return trialDays()>0}
 function discOpt(V){var ps=["m","y","w"];for(var i=0;i<ps.length;i++){var d=pickOpt(V,"premium",ps[i],true);if(d)return d}return null}
 function money(micros,cur){var w=Math.round(micros/1e4)%100===0,d=w?0:2;try{return new Intl.NumberFormat(LOC,{style:"currency",currency:cur||"USD",minimumFractionDigits:d,maximumFractionDigits:d}).format(micros/1e6)}catch(e){return(micros/1e6).toFixed(d)+" "+(cur||"")}}
 function perTxt(p){return tx("per_"+p)}
+// What the paywall offers right now: one-time ("life"), monthly Premium ("sub"), monthly Plus ("plus").
+// "tolife": a Premium subscriber moving to the one-time purchase. "upg": a Plus subscriber (Plus is not offered
+// again). The one-time discount screen (shown once when the onboarding paywall is closed) offers only that month.
+function pwState(){
+ var V=planView(),sb=subRead(),tolife=OB.src==="tolife",upg=!tolife&&sb.tier==="plus";
+ var ref=subOpt(V,"premium"),life=V.life||null,sub=tolife?null:ref,plus=tolife||upg?null:subOpt(V,"plus"),disc=OB.disc&&!tolife&&!upg?discOpt(V):null;
+ if(disc){sub=disc;life=null;plus=null}
+ var all={life:life,sub:sub,plus:plus};
+ if(!all[OB.opt])OB.opt=life?"life":sub?"sub":plus?"plus":"";
+ return{tolife:tolife,upg:upg,ref:ref,life:life,sub:sub,plus:plus,disc:disc,sel:all[OB.opt]||null,n:(life?1:0)+(sub?1:0)+(plus?1:0)}}
+function pwLater(){var k=!canPay()||OB.src==="tolife"||isPro()?"pw_later":OB.disc?"pw_disc_no":"pw_free_go";return'<button class="oblink pwlater" data-pwclose>'+tx(k)+'</button>'}
 function pwShell(inner,foot){
- return'<div class="pwtop"><button class="pwx" data-pwclose aria-label="'+esc(tx("close"))+'">✕</button>'+(gmHas("restorePurchases")?'<button class="oblink sm" data-restore>'+tx("pw_restore")+'</button>':'')+'</div><div class="obbody pwbody obin">'+inner+'</div>'+(foot?'<div class="obfoot pwfoot">'+foot+'</div>':'')}
+ // The onboarding paywall has no ✕: the way on is the "continue with ads" link at the bottom.
+ var x=OB.from!=="onboard";
+ return'<div class="pwtop">'+(x?'<button class="pwx" data-pwclose aria-label="'+esc(tx("close"))+'">✕</button>':'<span class="obsp"></span>')+(gmHas("restorePurchases")?'<button class="oblink sm" data-restore>'+tx("pw_restore")+'</button>':'')+'</div><div class="obbody pwbody obin">'+inner+'</div><div class="obfoot pwfoot">'+(foot||"")+pwLater()+'</div>'}
 function pwHTML(){
- if(!canPay())return pwShell('<div class="pwhero" aria-hidden="true">👑</div><h1 class="obq" id="obt">'+tx("pw_web_h")+'</h1><p class="obs">'+tx("pw_web_s")+'</p>'+cmpTable(false),'<a class="obcta" href="'+STORE_URL+'" target="_blank" rel="noopener">'+tx("open_play")+'</a>');
- var V=planView(),sb=subRead(),upg=sb.tier==="plus";
- var pers=["m","y","w"].filter(function(p){return V["premium"+p]&&V["premium"+p].length});
- if(!pers.length){
+ if(!canPay())return pwShell('<div class="pwhero" aria-hidden="true">👑</div><h1 class="obq" id="obt">'+tx("pw_web_h")+'</h1><p class="obs">'+tx("pw_web_s")+'</p>'+cmpTable(),'<a class="obcta" href="'+STORE_URL+'" target="_blank" rel="noopener">'+tx("open_play")+'</a>');
+ var S=pwState(),life=S.life,sub=S.sub,plus=S.plus,disc=S.disc,sel=S.sel;
+ if(!sel){
   if(!OB.plReq){OB.plReq=Date.now();try{if(gmHas("refreshPlans"))GMApp.refreshPlans()}catch(e){}setTimeout(function(){if(OB.mode==="pay")obRender()},6500)}
   var waited=Date.now()-OB.plReq>6000;
   return pwShell('<div class="pwload">'+(waited?'<p>'+tx("pw_unavail")+'</p><button class="btn" data-pwretry>'+tx("retry")+'</button>':'<div class="spin" aria-hidden="true"></div><p>'+tx("pw_loading")+'</p>')+'</div>',"")}
- if(pers.indexOf(OB.per)<0)OB.per=pers[0];
- var disc=OB.disc&&!upg&&discOpt(V);
- if(disc){OB.per=disc.per;OB.tier="premium"}
- if(upg||!V["plus"+OB.per])OB.tier="premium";
- var sel=disc||pickOpt(V,OB.tier,OB.per),prem=disc||pickOpt(V,"premium",OB.per),plus=upg||disc?null:pickOpt(V,"plus",OB.per);
- var monthly=pickOpt(V,"premium","m"),h="";
- h+='<div class="pwhero" aria-hidden="true">'+(disc?"🎁":"👑")+'</div><h1 class="obq" id="obt">'+(disc?tx("disc_h"):upg?tx("upgrade_h"):sel&&sel.trial?tx("pw_h_trial",{n:sel.trial}):tx("pw_h"))+'</h1><p class="obs">'+(disc?tx("disc_s"):upg?tx("upgrade_s"):tx("pw_s"))+'</p>';
- if(sel&&sel.trial&&!disc)h+='<ol class="ptl"><li><i>🔓</i><span><b>'+tx("pw_tl1")+'</b><small>'+tx("pw_tl1_s")+'</small></span></li><li><i>🔔</i><span><b>'+tx("pw_tl2",{n:Math.max(1,sel.trial-1)})+'</b><small>'+tx("pw_tl2_s")+'</small></span></li><li><i>⭐</i><span><b>'+tx("pw_tl3",{n:sel.trial})+'</b><small>'+tx("pw_tl3_s")+'</small></span></li></ol>';
- if(pers.length>1&&!disc)h+='<div class="seg pseg" role="group">'+pers.map(function(p){var s="";if(p==="y"&&monthly){var y=pickOpt(V,"premium","y");if(y&&monthly.micros){var pc=Math.round((1-y.micros/12/monthly.micros)*100);if(pc>=5)s=' · '+tx("save_pct",{p:pc})}}return'<button data-pwper="'+p+'" aria-pressed="'+(OB.per===p)+'">'+tx("period_"+p)+s+'</button>'}).join("")+'</div>';
- h+='<div class="tiers">';
- if(prem)h+=tierCard(prem,"premium",OB.tier==="premium",disc);
- if(plus)h+=tierCard(plus,"plus",OB.tier==="plus",false);
- h+='</div>';
- if(prem&&plus&&prem.cur===plus.cur&&prem.micros>plus.micros)h+='<p class="diff">✨ '+tx("diff_line_m",{p:money((prem.micros-plus.micros)/(OB.per==="y"?12:OB.per==="w"?.25:1),prem.cur)})+'</p>';
- h+=cmpTable(!!(V.plusy||V.plusm||V.plusw))+'<div class="trust"><span>'+tx("pw_trust1")+'</span><span>'+tx("pw_trust2")+'</span></div>';
- var fine="";if(sel){var pp=sel.price,pr=perTxt(sel.per);fine=sel.trial?tx("pw_fine_trial",{n:sel.trial,p:pp,per:" "+pr}):sel.intro?tx("pw_fine_intro",{i:sel.intro.price,p:pp,per:" "+pr}):tx("pw_fine",{p:pp,per:" "+pr});fine+=" "+tx("pw_fair",{n:AI_PRO_DAY})}
- var cta=disc?tx("pw_cta_disc"):upg?tx("pw_cta_up"):sel&&sel.trial?tx("pw_cta_trial"):tx("pw_cta");
- return pwShell(h,'<button class="obcta" data-pwbuy'+(OB.busy||!sel?' disabled':'')+'>'+(OB.busy?'<span class="spin sm" aria-hidden="true"></span>':'')+esc(cta)+'</button><p class="pwfine">'+esc(fine)+' '+legalLinks()+'</p>')}
-function tierCard(v,tier,on,disc){
- var badge=disc&&v.intro?tx("badge_disc",{p:Math.round((1-v.intro.micros/v.micros)*100)}):v.trial?tx("badge_trial",{n:v.trial}):"";
- var eff=v.intro&&disc?v.intro.micros:v.micros,eq=v.per==="y"?tx("mo_eq",{p:money(eff/12,v.cur)}):"";
- var mo=v.per==="y"&&!disc?pickOpt(planView(),tier,"m"):null,anc=mo&&mo.cur===v.cur&&mo.micros*12>v.micros*1.05?money(mo.micros*12,v.cur):"";
- var dp={p:money(eff/(v.per==="y"?365:v.per==="w"?7:30),v.cur)},day=tier!=="premium"?"":LANG==="en"?tx("per_day",dp):v.per==="m"?tx("per_mo_cmp"):tx("per_day_cmp",dp);
- return'<button class="tier t-'+tier+'" data-pwtier="'+tier+'" aria-pressed="'+on+'">'+(tier==="premium"&&!disc?'<span class="rec">'+tx("tier_rec")+'</span>':'')+
-  '<span class="tn"><b>'+(tier==="premium"?"👑 "+tx("plan_prem"):"⭐ "+tx("plan_plus"))+'</b><small class="'+(tier==="plus"?"ads":"noads")+'">'+(tier==="plus"?"📺 "+tx("plus_ads"):"🚫 "+tx("prem_noads"))+'</small><small>'+(tier==="plus"?tx("plus_feat"):tx("prem_feat"))+'</small></span>'+
-  '<span class="tp">'+(disc&&v.intro?'<s>'+esc(v.price)+'</s><b>'+esc(v.intro.price)+'</b>':(anc?'<s class="anc" title="'+esc(tx("anc"))+'">'+esc(anc)+'</s>':'')+'<b>'+esc(v.price)+'</b>')+'<small>'+perTxt(v.per)+'</small>'+(eq?'<small class="eq">'+esc(eq)+'</small>':'')+(badge?'<em>'+esc(badge)+'</em>':'')+'</span><span class="tick" aria-hidden="true"></span>'+(day?'<span class="pday">'+esc(day)+'</span>':'')+'</button>'}
+ var nm=PROF&&PROF.name?esc(PROF.name):"",h="";
+ var hd=disc?tx("disc_h"):S.tolife?tx("tolife_h"):S.upg?tx("upgrade_h"):S.n>1?(nm?tx("pw_h_n",{n:nm}):tx("pw_h")):sub&&sub.trial?tx("pw_h_trial",{n:sub.trial}):tx("pw_h1");
+ h+='<div class="pwhero" aria-hidden="true">'+(disc?"🎁":"👑")+'</div><h1 class="obq" id="obt">'+hd+'</h1><p class="obs">'+(disc?tx("disc_s"):S.tolife?tx("tolife_s"):S.upg?tx("upgrade_s"):tx("pw_s"))+'</p>';
+ h+='<div class="tiers" role="group" aria-label="'+esc(tx("pw_pick"))+'">'+(life?optCard(life,OB.opt==="life",{ref:S.ref,others:S.n>1}):'')+(sub?optCard(sub,OB.opt==="sub",{disc:disc}):'')+(plus?optCard(plus,OB.opt==="plus",{}):'')+'</div>';
+ if(sub&&plus&&sub.cur===plus.cur&&sub.per===plus.per&&sub.micros>plus.micros)h+='<p class="diff">✨ '+tx("diff_line_m",{p:money(sub.micros-plus.micros,sub.cur)})+'</p>';
+ h+=perksList(sel,disc);
+ if(!S.tolife)h+=cmpTable(!!(plusSold()));
+ h+='<div class="trust"><span>'+tx("pw_trust1")+'</span><span>'+tx(sel.life?"pw_trust_life":"pw_trust2")+'</span></div>';
+ var fine;
+ if(sel.life)fine=tx("pw_fine_life",{p:sel.price});
+ else{var pp=sel.price,pr=" "+perTxt(sel.per);fine=sel.trial&&!disc?tx("pw_fine_trial",{n:sel.trial,p:pp,per:pr}):sel.intro?tx("pw_fine_intro",{i:sel.intro.price,p:pp,per:pr}):tx("pw_fine",{p:pp,per:pr})}
+ fine+=" "+tx("pw_fair",{n:AI_PRO_DAY});
+ var cta=sel.life?tx("pw_cta_life",{p:sel.price}):disc?tx("pw_cta_disc"):sel.trial?tx("pw_cta_trial"):sel.tier==="plus"?tx("pw_cta_plus"):S.upg?tx("pw_cta_up"):tx("pw_cta");
+ return pwShell(h,'<button class="obcta" data-pwbuy'+(OB.busy?' disabled':'')+'>'+(OB.busy?'<span class="spin sm" aria-hidden="true"></span>':'')+esc(cta)+'</button><p class="pwfine">'+esc(fine)+' '+legalLinks()+'</p>')}
+function optCard(v,on,o){
+ var kind=v.life?"life":v.tier==="plus"?"plus":"sub",disc=o.disc,top="",line="",badge="",good="",bad="",name,note,small,price;
+ if(kind==="life"){
+  name=tx("opt_life");good=tx("opt_life_s");note=tx("opt_life_n");small=tx("per_once");
+  if(o.others)top='<span class="rec">'+tx("best_v")+'</span>';
+  // Honest anchor from Play's own prices: cheaper than n months of monthly Premium.
+  var r=o.ref,mo=r&&r.per==="m"&&r.cur===v.cur&&r.micros>0?Math.floor(v.micros/r.micros)+1:0;
+  if(mo>=2&&mo<=24)line="💡 "+tx("life_cheaper",{n:mo});
+  price=(v.full>v.micros?'<s>'+esc(money(v.full,v.cur))+'</s>':'')+'<b>'+esc(v.price)+'</b>';
+  if(v.full>v.micros)badge=tx("badge_disc",{p:Math.round((1-v.micros/v.full)*100)});
+ }else{
+  name=tx("opt_"+kind+"_"+v.per);small=perTxt(v.per);
+  if(kind==="plus"){bad="📺 "+tx("plus_ads");note=tx("plus_feat")}else{good="🚫 "+tx("prem_noads");note=tx("opt_sub_n_"+v.per)}
+  badge=disc&&v.intro?tx("badge_disc",{p:Math.round((1-v.intro.micros/v.micros)*100)}):v.trial?tx("badge_trial",{n:v.trial}):"";
+  price=disc&&v.intro?'<s>'+esc(v.price)+'</s><b>'+esc(v.intro.price)+'</b>':'<b>'+esc(v.price)+'</b>';
+  if(kind==="sub"&&v.per==="m"&&!disc)line=tx("per_mo_cmp");
+ }
+ return'<button class="tier t-'+kind+'" data-pwopt="'+kind+'" aria-pressed="'+on+'">'+top+
+  '<span class="tn"><b>'+esc(name)+'</b>'+(good?'<small class="noads">'+esc(good)+'</small>':'')+(bad?'<small class="ads">'+esc(bad)+'</small>':'')+'<small>'+esc(note)+'</small></span>'+
+  '<span class="tp">'+price+'<small>'+esc(small)+'</small>'+(badge?'<em>'+esc(badge)+'</em>':'')+'</span><span class="tick" aria-hidden="true"></span>'+(line?'<span class="pday">'+esc(line)+'</span>':'')+'</button>'}
+function perksList(sel,disc){
+ if(sel.life)return'<ol class="ptl pl"><li><i>🔓</i><span><b>'+tx("pw_tl1")+'</b><small>'+tx("pw_tl1_s")+'</small></span></li><li><i>🔁</i><span><b>'+tx("pw_ll2")+'</b><small>'+tx("pw_ll2_s")+'</small></span></li><li><i>📱</i><span><b>'+tx("pw_ll3")+'</b><small>'+tx("pw_ll3_s")+'</small></span></li></ol>';
+ if(sel.trial&&!disc)return'<ol class="ptl"><li><i>🔓</i><span><b>'+tx("pw_tl1")+'</b><small>'+tx("pw_tl1_s")+'</small></span></li><li><i>🔔</i><span><b>'+tx("pw_tl2",{n:Math.max(1,sel.trial-1)})+'</b><small>'+tx("pw_tl2_s")+'</small></span></li><li><i>⭐</i><span><b>'+tx("pw_tl3",{n:sel.trial})+'</b><small>'+tx("pw_tl3_s")+'</small></span></li></ol>';
+ return""}
+function plusSold(){var V=planView();return!!(V.plusm||V.plusy||V.plusw)}
 function cmpTable(plusOn){
  var Y='<span class="yes">✓</span>',rows=[["f_menu",Y,Y,Y],["f_diary",Y,Y,Y],["f_scan",tx("f_scan_free"),tx("unlimited"),tx("unlimited")],["f_fridge",tx("f_scan_free"),tx("unlimited"),tx("unlimited")],["f_label","—",Y,Y],["f_reroll",tx("f_reroll_free"),tx("unlimited"),tx("unlimited")],["f_ads",tx("f_ads_free"),tx("f_ads_free"),'<b class="good">'+tx("f_ads_pro")+'</b>']];
  return'<div class="cmp'+(plusOn?' c3':'')+'"><div class="cr ch"><span>'+tx("pw_cmp")+'</span><span>'+tx("pw_free")+'</span>'+(plusOn?'<span>'+tx("plan_plus")+'</span>':'')+'<span class="cp">'+tx("pw_pro")+'</span></div>'+rows.map(function(r){return'<div class="cr"><span>'+tx(r[0])+'</span><span>'+r[1]+'</span>'+(plusOn?'<span>'+r[2]+'</span>':'')+'<span class="cp">'+r[3]+'</span></div>'}).join("")+'</div>'}
 function pwBuy(){
- if(OB.busy)return;var V=planView(),sb=subRead(),disc=OB.disc&&discOpt(V),sel=disc||pickOpt(V,sb.tier==="plus"?"premium":OB.tier,OB.per);if(!sel)return;
- OB.busy=true;obRender();
+ if(OB.busy)return;var sel=pwState().sel;if(!sel)return;
+ OB.busy=true;OB.bought=sel.life?"life":sel.tier==="plus"?"plus":"sub";obRender();
  var ok=false;try{ok=GMApp.buy(sel.product,sel.base,sel.offer||"",LANG)}catch(e){}
  if(ok===false){OB.busy=false;obRender();toast(tx("pw_err"))}}
 function pwClose(){
@@ -2767,16 +2824,21 @@ function pwClose(){
  if(OB.from==="onboard"&&!OB.disc&&!isPro()&&discOpt(V)&&!LS.get("gl2-disc",false)){OB.disc=true;LS.set("gl2-disc",true);fx("pop");obGo("pay",0,1);return}
  var from=OB.from;obClose();if(from==="onboard")celebrate("")}
 function pwDone(){
- var sb=subRead();
- return'<div class="obbody obin pwdone"><div class="pwhero big" aria-hidden="true">'+(sb.tier==="plus"?"⭐":"👑")+'</div><h1 class="obq" id="obt">'+tx("pw_done_h")+'</h1><p class="obs">'+tx("pw_done_s")+'</p></div><div class="obfoot"><button class="obcta" data-obclose>'+tx("pw_done_cta")+'</button></div>'}
-function openPaywall(src){OB.src=src||"";OB.disc=false;OB.busy=false;OB.plReq=0;OB.tier="premium";OB.per="m";var keep=OB.mode;obOpen("pay",{from:src==="onboard"?"onboard":"app"});if(keep==="")fx("pop")}
+ // Bought the one-time product while a subscription still renews: say plainly that it must be cancelled.
+ var sb=subRead(),k=OB.bought||(sb.lifetime?"life":sb.tier==="plus"?"plus":"sub"),life=k==="life",warn=life&&sb.sub&&sb.renewing,sfx=life?"_life":k==="plus"?"_plus":"";
+ return'<div class="obbody obin pwdone"><div class="pwhero big" aria-hidden="true">'+(k==="plus"?"⭐":"👑")+'</div><h1 class="obq" id="obt">'+tx("pw_done_h"+sfx)+'</h1><p class="obs">'+tx("pw_done_s"+sfx)+'</p>'+
+  (warn?'<div class="pwwarn" role="note"><b>'+tx("life_sub_h")+'</b><p>'+tx("life_sub_s")+'</p>'+(gmHas("manageSubscription")?'<button class="btn sm" data-manage>'+tx("life_sub_btn")+'</button>':'')+'</div>':'')+
+  '</div><div class="obfoot"><button class="obcta" data-obclose>'+tx("pw_done_cta")+'</button></div>'}
+function openPaywall(src){OB.src=src||"";OB.disc=false;OB.busy=false;OB.plReq=0;OB.opt="";OB.bought="";var keep=OB.mode;obOpen("pay",{from:src==="onboard"?"onboard":"app"});if(keep==="")fx("pop")}
 
 /* ---------- settings additions ---------- */
 function setTopHTML(){
  var sb=subRead(),h="";
  if(canPay()||sb.isPro){
   if(sb.isPro){var dl=sb.trialActive?Math.max(1,Math.ceil((sb.trialEnd-Date.now())/864e5)):0;
-   h+='<div class="procard on"><b>'+(sb.tier==="plus"?tx("set_tier_plus"):tx("set_pro_on"))+'</b>'+(dl?'<small>'+tx("set_pro_trial",{n:dl})+'</small>':'')+'<div class="row">'+(gmHas("manageSubscription")?'<button class="btn sm" data-manage>'+tx("set_manage")+'</button>':'')+(sb.tier==="plus"&&canPay()?'<button class="btn sm pri k-green" data-pro="upgrade">'+tx("set_upgrade")+'</button>':'')+'</div></div>'}
+   if(sb.lifetime)h+='<div class="procard on"><b>'+tx("set_pro_life")+'</b><small>'+tx("set_pro_life_s")+'</small>'+(sb.sub&&sb.renewing?'<small class="warn">'+tx("life_sub_s")+'</small>'+(gmHas("manageSubscription")?'<div class="row"><button class="btn sm" data-manage>'+tx("life_sub_btn")+'</button></div>':''):'')+'</div>';
+   else{var isPlus=sb.tier==="plus",btns=(sb.sub&&gmHas("manageSubscription")?'<button class="btn sm" data-manage>'+tx("set_manage")+'</button>':'')+(isPlus&&canPay()?'<button class="btn sm pri k-green" data-pro="upgrade">'+tx("set_upgrade")+'</button>':sb.sub&&canPay()&&planView().life?'<button class="btn sm pri k-green" data-pro="tolife">'+tx("set_tolife")+'</button>':'');
+    h+='<div class="procard on"><b>'+tx(isPlus?"set_tier_plus":"set_pro_on")+'</b>'+(dl?'<small>'+tx("set_pro_trial",{n:dl})+'</small>':isPlus?'<small>'+tx("set_plus_s")+'</small>':sb.sub?'<small>'+tx("set_pro_sub")+'</small>':'')+(btns?'<div class="row">'+btns+'</div>':'')+'</div>'}}
   else h+='<div class="procard"><b>'+tx("set_pro_off")+'</b><small>'+tx("set_pro_off_s")+'</small><div class="row"><button class="btn sm pri k-green" data-pro="settings">'+tx("set_pro_see")+'</button>'+(gmHas("restorePurchases")?'<button class="btn sm" data-restore>'+tx("pw_restore")+'</button>':'')+'</div></div>'}
  h+='<h4>'+tx("set_plan")+'</h4><div class="set">';
  if(PROF.done){
@@ -2899,8 +2961,7 @@ document.addEventListener("click",function(e){
   fx("tap");obRender();return}
  if(t.closest("[data-obnext]")){obNext();return}
  if(t.closest("[data-obfinish]")){obFinish();return}
- if((el=t.closest("[data-pwtier]"))){OB.tier=el.dataset.pwtier;fx("tap");obRender();return}
- if((el=t.closest("[data-pwper]"))){OB.per=el.dataset.pwper;fx("tap");obRender();return}
+ if((el=t.closest("[data-pwopt]"))){var pb=document.querySelector("#ob .obbody"),pst=pb?pb.scrollTop:0;OB.opt=el.dataset.pwopt;fx("tap");obRender();$("ob").classList.add("still");pb=document.querySelector("#ob .obbody");if(pb)pb.scrollTop=pst;return}
  if(t.closest("[data-pwbuy]")){pwBuy();return}
  if(t.closest("[data-pwclose]")){pwClose();return}
  if(t.closest("[data-pwretry]")){OB.plReq=0;obRender();return}

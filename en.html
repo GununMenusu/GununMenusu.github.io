@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="gm-build" content="202612132202">
+<meta name="gm-build" content="202612141017">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F9FA">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
@@ -812,6 +812,30 @@ body.trk .hero h1{font-size:24px}
 .sh.hasph .shb{z-index:2}
 .sh.hasph .x{background:var(--card);border-radius:50%;box-shadow:0 1px 4px rgba(17,24,39,.22);color:var(--ink)}
 .sh.hasph::before{z-index:3;background:rgba(255,255,255,.75)}
+
+/* Today: main dish as a big photo, the rest as compact menu rows (phones) */
+.slots .slot.feat{grid-column:1/-1}
+.slots .feat .cardart{height:auto;aspect-ratio:16/10;max-height:340px}
+.slots .feat .cardart .emo{font-size:96px}
+.slots .feat .card h3{font-size:18px;line-height:1.25}
+.slots .feat .kick{font-size:12.5px}
+.slots .feat .fav,.slots .feat .qadd{top:10px;width:36px;height:36px;font-size:15px}
+.slots .feat .fav{right:10px}.slots .feat .qadd{right:52px}
+@media (max-width:719px){
+ .list.slots{grid-template-columns:1fr;gap:2px}
+ .slots .slot:not(.feat) .card{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-content:center;padding:8px 84px 8px 8px;min-height:92px}
+ .slots .slot:not(.feat) .cardart{grid-row:1/3;grid-column:1;width:76px;height:76px;margin:0;border-radius:12px}
+ .slots .slot:not(.feat) .cardart .emo{font-size:38px}
+ .slots .slot:not(.feat) .card h3{grid-column:2;grid-row:1;align-self:end;font-size:15px}
+ .slots .slot:not(.feat) .kick{grid-column:2;grid-row:2;align-self:start;margin:4px 0 0}
+ .slots .slot:not(.feat) .fav,.slots .slot:not(.feat) .qadd{top:calc(50% - 15px)}
+ .slots .slot:not(.feat) .slh{margin:14px 2px 6px}
+}
+
+/* recipes without a photo yet: a soft light behind the emoji so the tile reads as a plate, not an empty box */
+.cardart,.shph{background:radial-gradient(ellipse 60% 70% at 50% 46%,rgba(255,255,255,.62),rgba(255,255,255,0) 70%),var(--t)}
+:root[data-theme=dark] .cardart,:root[data-theme=dark] .shph{background:radial-gradient(ellipse 60% 70% at 50% 46%,rgba(255,255,255,.08),rgba(255,255,255,0) 70%),var(--t)}
+.slots .feat .cardart .emo,.shph .emo{filter:drop-shadow(0 10px 12px rgba(0,0,0,.18))}
 </style>
 
 <div class="app">
@@ -1114,7 +1138,7 @@ function card(r){
  (r.t||"").split("").forEach(function(ch){if(TG[ch])tags+='<span class="tg">'+TG[ch]+'</span>'});
  if(dn)tags+='<span class="tg done">✓ Yaptın</span>';
  return '<article class="card g'+G.g+'" data-card="'+r.id+'">'+
-  '<div class="cardart"><span class="emo" aria-hidden="true">'+dishEmoji(r)+'</span>'+phImg(r,480,320)+'</div>'+
+  '<div class="cardart"><span class="emo" aria-hidden="true">'+dishEmoji(r)+'</span>'+phImg(r)+'</div>'+
   '<button class="qadd" data-qadd="'+r.id+'" aria-pressed="'+inL+'" aria-label="'+esc(r.n)+(inL?' listeden çıkar':' listeye ekle')+'">'+(inL?"✓":"🛒")+'</button>'+
   '<button class="fav" data-fav="'+r.id+'" aria-pressed="'+on+'" aria-label="'+esc(r.n)+' favorilere ekle">'+(on?"♥":"♡")+'</button>'+
   '<p class="kick"><span class="gc">'+G.l+'</span><span class="tm">⏱ '+esc(r.x)+'</span>'+kcalTag(r)+'</p>'+
@@ -1191,7 +1215,7 @@ function dishEmoji(r){
  var M={egg:"🍳",soup:"🍲",grain:"🍚",plate:"🥘",sandwich:"🥪",salad:"🥗",pastry:"🥐",crispy:"🍟",bowl_sweet:"🍮",dessert:"🍰",drink_hot:"☕",drink_cold:"🥤"};
  return M[dishMotif(r)]||"🍽️"}
 function artSVG(r){var key=dishMotif(r),m=MOTIFS[key]||MOTIFS.plate;return m.split("{C}").join("var(--on)").split("{BG}").join("var(--c)")}
-function slot(label,r){return'<div class="slot"><div class="slh"><span class="hand">'+esc(label)+'</span></div>'+card(r)+'</div>'}
+function slot(label,r,i){PH_SIZES=(i==null||i===0)?PH_SZ_FEAT:PH_SZ_ROW;var c=card(r);PH_SIZES="";return'<div class="slot'+(i===0?' feat':'')+'"><div class="slh"><span class="hand">'+esc(label)+'</span></div>'+c+'</div>'}
 function remaining(){var n=0;list.forEach(function(g){g.it.forEach(function(i){if(!i.c)n++})});return n}
 
 function viewMenu(){
@@ -1205,7 +1229,7 @@ function viewMenu(){
   '<div class="row">'+rerollBtn("btn dark")+'<button class="btn line" data-shareapp>Arkadaşına gönder</button></div></section>';
  h+=homeLead();
  h+='<h2 class="sec">Günün menüsü <small>'+SEASON+' '+PART+' için seçtik</small></h2>';
- h+='<div class="list slots">'+pk.map(function(x){return slot(x.role,x.r)}).join("")+'</div>';h+=menuKcal(pk);
+ h+='<div class="list slots">'+pk.map(function(x,i){return slot(x.role,x.r,i)}).join("")+'</div>';h+=menuKcal(pk);
 h+='<div class="row mt"><button class="btn pri k-teal" data-menulist>Malzemeleri listeme ekle</button>'+rerollBtn("btn")+'</div>';
  h+=homeAfter();
  h+='<h2 class="sec">Dolapta ne var? <small>dokun, tarifleri gör</small></h2><div class="qs">'+
@@ -2095,10 +2119,15 @@ var AI_FREE=3,AI_ADS_DAY=3,AI_PRO_DAY=120;
 // ---- recipe photos (Unsplash). Only built-in recipes; a user's own recipe never borrows a stock photo.
 var PH_UTM="?utm_source=gunun_menusu&utm_medium=referral";
 function phOf(r){return r&&!r.mine&&!r.cm&&PH[r.n]||null}
-function phSrc(p,w,h){return"https://images.unsplash.com/photo-"+p[0]+"?w="+w+"&h="+h+"&fit=crop&q=65&auto=format"}
-function phImg(r,w,h){var p=phOf(r);return p?'<img class="ph" src="'+phSrc(p,w,h)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':""}
+// Sharp on every screen: the WebView picks the smallest width that covers the box at the phone's pixel density.
+var PH_W=[240,360,540,720,1080,1440],PH_HW=[640,960,1280,1600],PH_SIZES="";
+var PH_SZ_LIST="(min-width:720px) 30vw, calc(50vw - 21px)",PH_SZ_FEAT="(min-width:720px) 960px, calc(100vw - 32px)",PH_SZ_ROW="(max-width:719px) 80px, 30vw";
+function phSrc(p,w,h){return"https://images.unsplash.com/photo-"+p[0]+"?w="+w+"&h="+h+"&fit=crop&q=75&auto=format"}
+function phSet(p,ws,ratio){return ws.map(function(w){return phSrc(p,w,Math.round(w*ratio))+" "+w+"w"}).join(", ")}
+function phImg(r){var p=phOf(r);if(!p)return"";var ratio=PH_SIZES===PH_SZ_FEAT?0.625:2/3;
+ return'<img class="ph" src="'+phSrc(p,720,Math.round(720*ratio))+'" srcset="'+phSet(p,PH_W,ratio)+'" sizes="'+(PH_SIZES||PH_SZ_LIST)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'}
 function phHero(r){var p=phOf(r);if(!p)return"";
- return'<figure class="shph"><span class="emo" aria-hidden="true">'+dishEmoji(r)+'</span><img class="ph" src="'+phSrc(p,960,600)+'" alt="'+esc(r.n)+'" decoding="async" referrerpolicy="no-referrer">'+
+ return'<figure class="shph"><span class="emo" aria-hidden="true">'+dishEmoji(r)+'</span><img class="ph" src="'+phSrc(p,960,600)+'" srcset="'+phSet(p,PH_HW,0.625)+'" sizes="(min-width:720px) 600px, 100vw" alt="'+esc(r.n)+'" decoding="async" referrerpolicy="no-referrer">'+
   '<figcaption>'+tx("ph_by")+' <a href="https://unsplash.com/@'+encodeURIComponent(p[2])+PH_UTM+'" target="_blank" rel="noopener">'+esc(p[1])+'</a> / <a href="https://unsplash.com/'+PH_UTM+'" target="_blank" rel="noopener">Unsplash</a></figcaption></figure>'}
 document.addEventListener("load",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("ph"))t.classList.add("on")},true);
 document.addEventListener("error",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("ph")){var f=t.closest(".shph");if(f)f.classList.add("noimg");t.remove()}},true);

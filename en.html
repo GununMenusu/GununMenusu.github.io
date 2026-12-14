@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="gm-build" content="202612141747">
+<meta name="gm-build" content="202612141815">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F9FA">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
@@ -785,7 +785,19 @@ body:has(#offer:not([hidden])) .fab{display:none}
 .pwwarn b{font:800 15px Inter,sans-serif;color:var(--gold)}
 .pwwarn p{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink)}
 .pwwarn .btn{margin-top:4px}
+.pwwarn.ok{background:var(--t-accent)}
+.pwwarn.ok b{color:var(--accent-ink)}
+.pwwarn.busy b{color:var(--ink);display:flex;align-items:center;gap:8px}
 .procard small.warn{color:var(--gold);font-weight:700}
+/* offers at the moment of need: above the tab bar and the + button, below every sheet */
+.moff{position:fixed;left:50%;bottom:calc(var(--tabs-h) + 88px);z-index:13;display:flex;align-items:center;gap:10px;width:min(520px,calc(100vw - 24px));padding:10px 6px 10px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 34px rgba(17,24,39,.2);transform:translate(-50%,18px);opacity:0;transition:transform .32s var(--ease-out),opacity .25s}
+.moff.on{transform:translate(-50%,0);opacity:1}
+.moff .ofe{flex:none;font-size:24px;line-height:1}
+.moff p{flex:1;min-width:0;margin:0;font:600 13.5px/1.35 Inter,sans-serif}
+.moff .btn{flex:none}
+.ofx{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:14px}
+.rrpro{font-size:13.5px;align-self:center}
+.aib.pro{background:var(--t-amber);letter-spacing:0}
 /* confetti */
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
 .confetti i{position:absolute;top:38%;width:9px;height:14px;border-radius:2px;animation:conf 1.6s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:var(--d)}
@@ -1463,7 +1475,7 @@ function rr(){var o=LS.get("gl2-rr",null);if(!o||o.d!==DAY)o={d:DAY,n:0,b:0};ret
 function rerollLeft(){if(isPro())return 99;var o=rr();return FREE_REROLLS+o.b-o.n}
 function rerollBtn(cls){
  if(!rewardOn()||rerollLeft()>0)return'<button class="'+cls+'" data-reroll>'+T2('↻ Başka menü öner','↻ Suggest another menu')+'</button>';
- return'<button class="'+cls+'" data-reroll>'+(vpGet("menu")?tx("vid_last",{a:vpGet("menu"),b:VIDS_PER_UNLOCK}):tx("vid_menu",{n:VIDS_PER_UNLOCK}))+'</button>'}
+ return'<button class="'+cls+'" data-reroll>'+(vpGet("menu")?tx("vid_last",{a:vpGet("menu"),b:VIDS_PER_UNLOCK}):tx("vid_menu",{n:VIDS_PER_UNLOCK}))+'</button>'+(canPay()?'<button class="lnk rrpro" data-pro="reroll">'+tx("of_reroll")+'</button>':'')}
 function useReroll(){var o=rr();o.n++;LS.set("gl2-rr",o);seed.a++;render()}
 function doReroll(){
  if(!rewardOn()||rerollLeft()>0){useReroll();return}
@@ -1943,7 +1955,10 @@ var I18N={
   disc_h:"Gitmeden önce: sana özel indirim",disc_s:"Premium'un ilk ayı indirimli. Bu teklif yalnızca şimdi gösteriliyor.",
   pw_done_h:"Premium'a hoş geldin! 👑",pw_done_s:"Sınırsız tarama, reklamsız kullanım ve sınırsız menü önerisi açıldı.",pw_done_cta:"Hadi başlayalım",pw_done_h_plus:"Plus'a hoş geldin! ⭐",pw_done_s_plus:"Sınırsız yapay zekâ taraması ve sınırsız menü önerisi açıldı. Reklamlar devam eder.",pw_done_h_life:"Ömür boyu Premium senin! 👑",pw_done_s_life:"Bir kez ödedin, hep senin: reklamsız kullanım, sınırsız menü önerisi ve yapay zekâ taramaları açıldı.",
   life_sub_h:"Aylık aboneliğin hâlâ açık",life_sub_s:"İkinci kez ödememek için aylık aboneliğini Google Play > Abonelikler'den iptal et.",life_sub_btn:"Google Play'de iptal et",
-  upgrade_h:"Premium'a yükselt",upgrade_s:"Reklamları tamamen kapat. Aylık Premium'a geçersen kalan Plus süren hesaba katılır, çift ödeme yapmazsın.",tolife_h:"Tek seferlik ödemeye geç",tolife_s:"Bir kez öde, aylık ödemelere son ver. Satın aldıktan sonra aylık aboneliğini Google Play'den iptal etmeyi unutma; sana ayrıca hatırlatacağız.",pw_pending:"Ödemen onay bekliyor. Onaylanınca Premium kendiliğinden açılır.",pw_err:"Satın alma tamamlanamadı. Tekrar dene.",pw_web_h:"Premium, Android uygulamasında",pw_web_s:"Premium'u uygulamadan, Google Play ile tek seferlik ya da aylık alabilirsin.",
+  of_manual_try:"Bunu fotoğrafla 3 saniyede kaydedebilirdin.",of_try:"Dene",of_manual_pro:"Fotoğrafını çek, kalorisi 3 saniyede günlüğe geçsin. Premium ve Plus'ta sınırsız.",of_see:"İncele",of_ad:"Reklamsız devam etmek ister misin? Premium'da hiç reklam yok.",of_reroll:"👑 Sınırsız değiştir",
+  lbl_h:"Etiket okuma Premium ve Plus'ta",lbl_s:"Etiketin fotoğrafını çek; kalori ve makrolar saniyede günlüğe geçsin.",lbl_pro:"👑 Seçenekleri gör",lbl_bc:"▦ Barkodla ücretsiz ekle",
+  life_sub_busy_h:"Aylık aboneliğin kapatılıyor…",life_sub_busy_s:"Birkaç saniye sürer.",life_sub_done_h:"Aylık aboneliğin kapatıldı ✅",life_sub_done_s:"Bir daha ödeme alınmaz. Google Play > Abonelikler'de \"iptal edildi\" görünür.",life_sub_done_t:"Aylık aboneliğin kapatıldı ✅",
+  upgrade_h:"Premium'a yükselt",upgrade_s:"Reklamları tamamen kapat. Aylık Premium'a geçersen kalan Plus süren hesaba katılır, çift ödeme yapmazsın.",tolife_h:"Tek seferlik ödemeye geç",tolife_s:"Bir kez öde, aylık ödemelere son ver. Aylık aboneliğin satın alınca kapatılır; kapatılamazsa sana hemen söyleriz.",pw_pending:"Ödemen onay bekliyor. Onaylanınca Premium kendiliğinden açılır.",pw_err:"Satın alma tamamlanamadı. Tekrar dene.",pw_web_h:"Premium, Android uygulamasında",pw_web_s:"Premium'u uygulamadan, Google Play ile tek seferlik ya da aylık alabilirsin.",
   restoring:"Satın alımlar kontrol ediliyor…",restored:"Premium geri yüklendi 👑",restore_none:"Bu Google hesabında Premium satın alımı bulamadık.",restore_fail:"Google Play'e ulaşılamadı. İnternetini kontrol edip tekrar dene.",
   set_pro_on:"👑 Premium aktif",set_pro_trial:"Deneme sürümü · {n} gün kaldı",set_pro_sub:"Aylık abonelik",set_pro_life:"👑 Premium · ömür boyu",set_pro_life_s:"Tek seferlik satın alındı. Yenileme yok, ek ödeme yok.",set_tolife:"Tek seferliğe geç",set_tier_plus:"⭐ Plus aktif",set_plus_s:"Yapay zekâ açık, reklamlar devam eder.",set_upgrade:"Premium'a yükselt (reklamsız)",set_manage:"Aboneliği yönet",set_pro_off:"👑 Premium'a geç",set_pro_off_s:"Tek seferlik ya da aylık: sınırsız yapay zekâ taraması, reklamsız kullanım, sınırsız menü önerisi.",set_pro_see:"Premium'u incele",
   set_plan:"Profil ve hedef",set_plan_none:"Planını oluştur",set_plan_none_s:"Kalori hedefin, beslenme tarzın ve menü tercihlerin.",set_goal_line:"{g} · {k} kcal/gün",set_redo:"Planımı yeniden oluştur",set_macros:"Günlük hedefler",set_macros_s:"İstersen kendin ayarla.",set_units:"Birimler",set_prefs:"Beslenme tercihleri",set_prefs_none:"Kısıtlama yok",
@@ -2072,15 +2087,15 @@ function weekIds(i){return fitMenu(menuItems(weekMenu(i)),(WEEKBASE+i)*263+wseed
 
 /* ---------- purchase store: tier "premium" (one-time or monthly, no ads) / "plus" (monthly, AI, ads stay) / "" ---------- */
 var LIFE_ID="premium_lifetime";
-var SUB={isPro:false,tier:"",lifetime:false,sub:false,subTier:"",renewing:false,plan:"",trialActive:false,trialEnd:0,state:""};
+var SUB={isPro:false,tier:"",lifetime:false,sub:false,subTier:"",renewing:false,closeState:"",plan:"",trialActive:false,trialEnd:0,state:""};
 function devOn(){try{if(gmHas("devMode"))return!!GMApp.devMode()}catch(e){}return!window.GMApp&&(/[?#&]dev\b/.test(location.href)||location.hostname==="localhost")}
 function subRead(){
  var o={active:false,tier:"",life:false,sub:false,subTier:"",renewing:false,plan:"",trialEnd:0,state:""};
  try{if(gmHas("premiumInfo")){var j=JSON.parse(GMApp.premiumInfo()||"{}");o.active=!!j.active;o.tier=j.tier==="plus"?"plus":o.active?"premium":"";o.life=!!j.lifetime;
   // builds before the one-time product only knew subscriptions
-  o.sub=j.sub!=null?!!j.sub:o.active;o.subTier=j.subTier||(o.sub&&!o.life?o.tier:"");o.renewing=!!j.renewing;o.plan=j.plan||"";o.trialEnd=+j.trialEnd||0;o.state=j.state||""}}catch(e){}
+  o.sub=j.sub!=null?!!j.sub:o.active;o.subTier=j.subTier||(o.sub&&!o.life?o.tier:"");o.renewing=!!j.renewing;o.close=j.closeState||"";o.plan=j.plan||"";o.trialEnd=+j.trialEnd||0;o.state=j.state||""}}catch(e){}
  var dev=devOn()&&LS.get("gl2-devpro",false);
- SUB.tier=o.active?o.tier:dev?"premium":"";SUB.isPro=!!SUB.tier;SUB.lifetime=o.active&&o.life;SUB.sub=o.active&&o.sub;SUB.subTier=SUB.sub?o.subTier:"";SUB.renewing=SUB.sub&&o.renewing;
+ SUB.tier=o.active?o.tier:dev?"premium":"";SUB.isPro=!!SUB.tier;SUB.lifetime=o.active&&o.life;SUB.sub=o.active&&o.sub;SUB.subTier=SUB.sub?o.subTier:"";SUB.renewing=SUB.sub&&o.renewing;SUB.closeState=o.active&&o.close||"";
  SUB.plan=o.plan;SUB.trialEnd=o.trialEnd;SUB.trialActive=o.active&&!o.life&&o.trialEnd>Date.now();SUB.state=o.state;
  return SUB}
 function isPro(){return subRead().isPro}
@@ -2096,6 +2111,8 @@ window.onPremium=function(active,state){
  else if(state==="restorefail"){OB.busy=false;toast(tx("restore_fail"));if(OB.mode==="pay")obRender()}
  else if(state==="error"){OB.busy=false;toast(tx("pw_err"));if(OB.mode==="pay")obRender()}
  else if(state==="cancelled"){OB.busy=false;if(OB.mode==="pay")obRender()}
+ // one-time purchase over a running subscription: our server stops the renewal (subclosing -> subclosed / subclosefail)
+ else if(/^subclos/.test(state)){if(state==="subclosed")toast(tx("life_sub_done_t"));if(OB.mode==="paydone")obRender()}
  if(isModalOpen()&&$("sheet").querySelector("[data-setv=theme]"))refreshSettings();
  render()};
 window.onPlans=function(){if(OB.mode==="pay"&&!OB.busy)obRender()};
@@ -2375,7 +2392,7 @@ function aiQuotaLine(){
  return'<p class="aiq">'+tx("q_free",{n:aiLeft()})+(canPay()?' · <button class="lnk" data-pro="add">'+tx("q_try")+'</button>':'')+'</p>'}
 function openAdd(){
  var T=[["plate","📷","t_plate"],["fridge","🧊","t_fridge"],["label","🏷️","t_label"],["text","✍️","t_text"]];
- var h='<div class="addg">'+T.map(function(x){return'<button class="addt" data-ai="'+x[0]+'"><span class="ae" aria-hidden="true">'+x[1]+'</span><b>'+tx(x[2])+'</b><small>'+tx(x[2]+"_s")+'</small><span class="aib">AI</span></button>'}).join("")+
+ var h='<div class="addg">'+T.map(function(x){return'<button class="addt" data-ai="'+x[0]+'"><span class="ae" aria-hidden="true">'+x[1]+'</span><b>'+tx(x[2])+'</b><small>'+tx(x[2]+"_s")+'</small>'+(x[0]==="label"&&canPay()&&!isPro()?'<span class="aib pro">👑</span>':'<span class="aib">AI</span>')+'</button>'}).join("")+
   '<button class="addt" data-bc><span class="ae" aria-hidden="true">▦</span><b>'+tx("t_bc")+'</b><small>'+tx("t_bc_s")+'</small></button>'+
   '<button class="addt" data-manual><span class="ae" aria-hidden="true">✏️</span><b>'+tx("t_manual")+'</b><small>'+tx("t_manual_s")+'</small></button>'+
   '<button class="addt" data-weight><span class="ae" aria-hidden="true">⚖️</span><b>'+tx("t_weight")+'</b><small>'+tx("t_weight_s")+'</small></button>'+
@@ -2411,6 +2428,7 @@ function openSource(kind){
   '<div class="srcb"><button class="btn pri k-green big" data-src="camera" data-kind="'+kind+'">📸 '+tx("take_photo")+'</button><button class="btn big" data-src="gallery" data-kind="'+kind+'">🖼 '+tx("from_gallery")+'</button></div>'+aiQuotaLine();
  shOpen(tx("ai_kick"),tx("src_title_"+kind),h)}
 function startAI(kind){
+ if(kind==="label"&&aiState()==="ok"&&canPay()&&!isPro()){labelOffer();return}
  if(kind==="text"){if(aiGate(function(){startAI("text")}))openText();return}
  if(aiGate(function(){startAI(kind)}))openSource(kind)}
 var SCAN={kind:"",b64:"",thumb:"",iv:0,live:0};
@@ -2825,18 +2843,40 @@ function pwClose(){
  var from=OB.from;obClose();if(from==="onboard")celebrate("")}
 function pwDone(){
  // Bought the one-time product while a subscription still renews: say plainly that it must be cancelled.
- var sb=subRead(),k=OB.bought||(sb.lifetime?"life":sb.tier==="plus"?"plus":"sub"),life=k==="life",warn=life&&sb.sub&&sb.renewing,sfx=life?"_life":k==="plus"?"_plus":"";
+ var sb=subRead(),k=OB.bought||(sb.lifetime?"life":sb.tier==="plus"?"plus":"sub"),life=k==="life",cs=sb.closeState,sfx=life?"_life":k==="plus"?"_plus":"";
  return'<div class="obbody obin pwdone"><div class="pwhero big" aria-hidden="true">'+(k==="plus"?"⭐":"👑")+'</div><h1 class="obq" id="obt">'+tx("pw_done_h"+sfx)+'</h1><p class="obs">'+tx("pw_done_s"+sfx)+'</p>'+
-  (warn?'<div class="pwwarn" role="note"><b>'+tx("life_sub_h")+'</b><p>'+tx("life_sub_s")+'</p>'+(gmHas("manageSubscription")?'<button class="btn sm" data-manage>'+tx("life_sub_btn")+'</button>':'')+'</div>':'')+
+  (life&&sb.sub?subCloseBox(cs,sb.renewing):'')+
   '</div><div class="obfoot"><button class="obcta" data-obclose>'+tx("pw_done_cta")+'</button></div>'}
+// The monthly plan left running under a one-time purchase: closing, closed, or the manual notice.
+function subCloseBox(cs,renewing){
+ if(cs==="done")return'<div class="pwwarn ok" role="status"><b>'+tx("life_sub_done_h")+'</b><p>'+tx("life_sub_done_s")+'</p></div>';
+ if(!renewing)return"";
+ if(cs==="busy")return'<div class="pwwarn busy" role="status"><b><span class="spin sm" aria-hidden="true"></span> '+tx("life_sub_busy_h")+'</b><p>'+tx("life_sub_busy_s")+'</p></div>';
+ return'<div class="pwwarn" role="note"><b>'+tx("life_sub_h")+'</b><p>'+tx("life_sub_s")+'</p>'+(gmHas("manageSubscription")?'<button class="btn sm" data-manage>'+tx("life_sub_btn")+'</button>':'')+'</div>'}
 function openPaywall(src){OB.src=src||"";OB.disc=false;OB.busy=false;OB.plReq=0;OB.opt="";OB.bought="";var keep=OB.mode;obOpen("pay",{from:src==="onboard"?"onboard":"app"});if(keep==="")fx("pop")}
+
+/* ---------- offers at the moment of need: free users only, at the moment a paid option would really help,
+   honest wording, at most one small card a day, never over a sheet or the full-screen overlay ---------- */
+function offerShow(emo,text,cta,attr){
+ if(!canPay()||isPro()||OB.mode||isModalOpen())return;
+ var o=LS.get("gl2-offer",{});if(!o||o.d!==DAY)o={d:DAY,n:0};if(o.n>=1)return;o.n++;LS.set("gl2-offer",o);
+ var el=$("moff");if(!el){el=document.createElement("div");el.id="moff";el.className="moff";el.setAttribute("role","status");document.body.appendChild(el)}
+ el.innerHTML='<span class="ofe" aria-hidden="true">'+emo+'</span><p>'+esc(text)+'</p><button class="btn sm pri k-green" '+attr+'>'+esc(cta)+'</button><button class="ofx" data-moffx aria-label="'+esc(tx("close"))+'">✕</button>';
+ el.hidden=false;void el.offsetWidth;el.classList.add("on");
+ clearTimeout(offerShow.t);offerShow.t=setTimeout(offerHide,9000)}
+function offerHide(){var el=$("moff");if(!el||el.hidden)return;el.classList.remove("on");clearTimeout(offerShow.t);setTimeout(function(){if(!el.classList.contains("on"))el.hidden=true},300)}
+// typed a meal by hand: the photo would have been quicker (a free try while free scans last)
+function manualOffer(){if(aiState()!=="ok")return;if(aiLeft()>0)offerShow("📷",tx("of_manual_try"),tx("of_try"),'data-ai="plate"');else offerShow("📷",tx("of_manual_pro"),tx("of_see"),'data-pro="manual"')}
+// the app calls this when a full-screen ad was closed
+window.onAdClosed=function(){setTimeout(function(){offerShow("🚫",tx("of_ad"),tx("of_see"),'data-pro="ad"')},700)};
+function labelOffer(){shOpen(tx("ai_kick"),tx("lbl_h"),'<p class="desc lead2">'+tx("lbl_s")+'</p><div class="row mt"><button class="btn pri k-green" data-pro="label">'+tx("lbl_pro")+'</button><button class="btn" data-bc>'+tx("lbl_bc")+'</button></div>')}
 
 /* ---------- settings additions ---------- */
 function setTopHTML(){
  var sb=subRead(),h="";
  if(canPay()||sb.isPro){
   if(sb.isPro){var dl=sb.trialActive?Math.max(1,Math.ceil((sb.trialEnd-Date.now())/864e5)):0;
-   if(sb.lifetime)h+='<div class="procard on"><b>'+tx("set_pro_life")+'</b><small>'+tx("set_pro_life_s")+'</small>'+(sb.sub&&sb.renewing?'<small class="warn">'+tx("life_sub_s")+'</small>'+(gmHas("manageSubscription")?'<div class="row"><button class="btn sm" data-manage>'+tx("life_sub_btn")+'</button></div>':''):'')+'</div>';
+   if(sb.lifetime)h+='<div class="procard on"><b>'+tx("set_pro_life")+'</b><small>'+tx("set_pro_life_s")+'</small>'+(sb.sub&&sb.renewing?(sb.closeState==="busy"?'<small>'+tx("life_sub_busy_h")+'</small>':'<small class="warn">'+tx("life_sub_s")+'</small>'+(gmHas("manageSubscription")?'<div class="row"><button class="btn sm" data-manage>'+tx("life_sub_btn")+'</button></div>':'')):'')+'</div>';
    else{var isPlus=sb.tier==="plus",btns=(sb.sub&&gmHas("manageSubscription")?'<button class="btn sm" data-manage>'+tx("set_manage")+'</button>':'')+(isPlus&&canPay()?'<button class="btn sm pri k-green" data-pro="upgrade">'+tx("set_upgrade")+'</button>':sb.sub&&canPay()&&planView().life?'<button class="btn sm pri k-green" data-pro="tolife">'+tx("set_tolife")+'</button>':'');
     h+='<div class="procard on"><b>'+tx(isPlus?"set_tier_plus":"set_pro_on")+'</b>'+(dl?'<small>'+tx("set_pro_trial",{n:dl})+'</small>':isPlus?'<small>'+tx("set_plus_s")+'</small>':sb.sub?'<small>'+tx("set_pro_sub")+'</small>':'')+(btns?'<div class="row">'+btns+'</div>':'')+'</div>'}}
   else h+='<div class="procard"><b>'+tx("set_pro_off")+'</b><small>'+tx("set_pro_off_s")+'</small><div class="row"><button class="btn sm pri k-green" data-pro="settings">'+tx("set_pro_see")+'</button>'+(gmHas("restorePurchases")?'<button class="btn sm" data-restore>'+tx("pw_restore")+'</button>':'')+'</div></div>'}
@@ -2892,6 +2932,8 @@ function ensureFab(){if($("fab"))return;var b=document.createElement("button");b
 
 /* ---------- events ---------- */
 document.addEventListener("click",function(e){
+ if(e.target&&e.target.closest&&e.target.closest("[data-moffx]")){offerHide();return}
+ if($("moff")&&!$("moff").hidden)offerHide();
  var t=e.target,el;if(!t||!t.closest)return;
  if(t.closest("[data-add]")){e.preventDefault();openAdd();return}
  if((el=t.closest("[data-ai]"))){startAI(el.dataset.ai);return}
@@ -2974,7 +3016,7 @@ document.addEventListener("submit",function(e){
  if(f.id==="bcf"){e.preventDefault();var c=String(f.c.value||"").replace(/\D/g,"");if(c.length>=6)foodLookup(c);return}
  if(f.id==="manf"){e.preventDefault();var n=str(f.n.value,60),k=num(f.k.value,0,5000),er=$("manerr");if(!n){er.textContent=tx("err_name");fx("error");return}if(!(String(f.k.value).trim())){er.textContent=tx("err_kcal");fx("error");return}
   var mb=document.querySelector("[data-manm][aria-pressed=true]"),ml=mb?mb.dataset.manm:partNow();
-  var ent=lgAdd({n:n,k:k,p:num(f.p.value,0,500),c:num(f.c.value,0,800),f:num(f.f.value,0,400),q:1,m:ml,src:"manual"});closeRecipe();lgSel="";toast(tx("logged",{k:nf(ent.k)}));fx("success");if(cur!=="menu")navTo("menu");else render();return}
+  var ent=lgAdd({n:n,k:k,p:num(f.p.value,0,500),c:num(f.c.value,0,800),f:num(f.f.value,0,400),q:1,m:ml,src:"manual"});closeRecipe();lgSel="";toast(tx("logged",{k:nf(ent.k)}));fx("success");if(cur!=="menu")navTo("menu");else render();setTimeout(manualOffer,2600);return}
  if(f.id==="wtf"){e.preventDefault();var wv=parseFloat(String(f.w.value).replace(",","."));var kg=isImp()?wv/2.20462:wv;if(!(kg>=25&&kg<=300)){$("wterr").textContent=tx("err_wt");fx("error");return}wtSet(kg);closeRecipe();toast(tx("wt_saved"));fx("success");render();return}
  if(f.id==="macf"){e.preventDefault();PROF.kcal=num(f.k.value,800,6000);PROF.p=num(f.p.value,0,500);PROF.c=num(f.c.value,0,900);PROF.f=num(f.f.value,0,400);PROF.man=true;profSave();toast(tx("entry_saved"));fx("success");render();return}
 });

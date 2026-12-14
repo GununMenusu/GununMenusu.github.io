@@ -120,6 +120,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;let
       <li>Premium'da reklam gösterilmez. Plus'ta yapay zekâ özellikleri açılır, reklamlar devam eder.</li>
       <li>Ücretsiz deneme başlatırsan, deneme bitmeden bir gün önce telefonunda bir hatırlatma bildirimi gösterilir.</li>
       <li>Aboneliğini istediğin an Google Play › Ödemeler ve abonelikler › Abonelikler bölümünden iptal edebilirsin. Deneme süresi bitmeden iptal edersen ücret alınmaz. Tek seferlik satın alma abonelik değildir, yenilenmez.</li>
+      <li>Aboneliğin sürerken tek seferlik Premium alırsan, iki satın almanın Google Play kodları (purchase token) aboneliği durdurmak için Google Cloud'da (Avrupa) çalışan küçük bir fonksiyonumuza gönderilir. Fonksiyon kodları Google Play'e doğrulatır, aboneliğin yenilenmesini durdurur ve kodları saklamaz; isteğin teknik kaydı (ör. IP adresi) Google Cloud'un günlüklerinde bir süre tutulabilir.</li>
     </ul>
   </section>
 
@@ -160,6 +161,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;let
       <tr><td>Barkod numarası</td><td>Ürünün besin değerlerini bulmak</td><td>Open Food Facts</td></tr>
       <tr><td>Barkod tarayıcının teknik tanılama bilgileri</td><td>Tarayıcının çalışmasını ölçmek, hataları gidermek</td><td>Google (ML Kit)</td></tr>
       <tr><td>Satın alma ve abonelik bilgisi</td><td>Satın alımı ve aboneliği işlemek ve doğrulamak</td><td>Google Play</td></tr>
+      <tr><td>Satın alma kodları (purchase token)</td><td>Tek seferlik Premium'dan sonra süren aboneliği durdurmak</td><td>Google Cloud (Cloud Functions)</td></tr>
       <tr><td>Paylaştığın tarif ve anonim kimlik</td><td>Herkese açık tarif paylaşımı, silme ve bildirme</td><td>Google Firebase</td></tr>
     </table></div>
     <p>Tüm bu bağlantılar şifrelidir (HTTPS).</p>
@@ -171,6 +173,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;let
       <li><strong>Google AdMob</strong>: ücretsiz sürümde ve Plus'ta uygulama içi reklamlar.</li>
       <li><strong>Google Firebase</strong>: paylaşılan tarifleri saklamak ve anonim kimlik oluşturmak; yapay zekâ analizi (Firebase AI Logic, Gemini) ve kötüye kullanım koruması (App Check).</li>
       <li><strong>Google Play</strong>: uygulamanın indirilmesi, satın alma ve abonelik ödemeleri (Google Play Faturalandırma), cihaz bütünlüğü doğrulaması (Play Integrity) ve barkod tarayıcı (Google Play hizmetleri, ML Kit). Bunlar Google Play'in kendi gizlilik politikasına tabidir.</li>
+      <li><strong>Google Cloud (Cloud Functions)</strong>: tek seferlik Premium alındığında süren aboneliği durduran küçük fonksiyonumuz; satın alma kodlarını saklamaz.</li>
       <li><strong>Open Food Facts</strong>: barkoddan ürün besin bilgisi.</li>
       <li><strong>Unsplash</strong>: bazı tariflerin fotoğrafları, internete bağlıyken Unsplash'in sunucularından (<em>images.unsplash.com</em>) yüklenir. Bu sırada Unsplash'in standart sunucu günlükleri (IP adresi gibi) oluşabilir; uygulama Unsplash'e senin hakkında hiçbir bilgi göndermez. Fotoğraflar Unsplash lisansıyla kullanılır ve fotoğrafçının adı tarif sayfasında yazar.</li>
       <li><strong>GitHub Pages</strong>: uygulama, internete bağlıyken yeni tarif ve tasarım güncellemelerini <em>gununmenusu.github.io</em> adresinden indirir. Bu sırada GitHub'ın standart sunucu günlükleri (IP adresi gibi) oluşabilir; uygulama bu sırada senin hakkında hiçbir bilgi göndermez.</li>
@@ -281,6 +284,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;let
         <li>Premium has no ads. Plus unlocks the AI features and keeps ads.</li>
         <li>If you start a free trial, your phone shows a reminder notification one day before the trial ends.</li>
         <li>You can cancel at any time in Google Play › Payments &amp; subscriptions › Subscriptions. If you cancel before the trial ends, you are not charged. The one-time purchase is not a subscription and does not renew.</li>
+        <li>If you buy one-time Premium while a subscription is running, the Google Play codes of both purchases (purchase tokens) are sent to a small function of ours on Google Cloud (Europe) to stop the subscription. It has Google Play confirm them, stops the renewal and does not store them; the request’s technical record (such as IP address) may stay in Google Cloud’s logs for a while.</li>
       </ul>
     </section>
 
@@ -321,6 +325,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;let
         <tr><td>Barcode number</td><td>Finding the product’s nutrition values</td><td>Open Food Facts</td></tr>
         <tr><td>Barcode scanner diagnostics</td><td>Measuring how the scanner works, fixing errors</td><td>Google (ML Kit)</td></tr>
         <tr><td>Purchase and subscription info</td><td>Processing and verifying purchases and subscriptions</td><td>Google Play</td></tr>
+        <tr><td>Purchase codes (purchase tokens)</td><td>Stopping a running subscription after one-time Premium</td><td>Google Cloud (Cloud Functions)</td></tr>
         <tr><td>Recipes you share and an anonymous ID</td><td>Public recipe sharing, deleting and reporting</td><td>Google Firebase</td></tr>
       </table></div>
       <p>All of these connections are encrypted (HTTPS).</p>
@@ -332,6 +337,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;let
         <li><strong>Google AdMob</strong>: in-app ads in the free version and Plus.</li>
         <li><strong>Google Firebase</strong>: storing shared recipes and creating the anonymous ID; AI analysis (Firebase AI Logic, Gemini) and abuse protection (App Check).</li>
         <li><strong>Google Play</strong>: downloading the app, purchase and subscription payments (Google Play Billing), device integrity checks (Play Integrity) and the barcode scanner (Google Play services, ML Kit). These are covered by Google Play’s own privacy policy.</li>
+        <li><strong>Google Cloud (Cloud Functions)</strong>: our small function that stops a running subscription after one-time Premium; it does not store purchase codes.</li>
         <li><strong>Open Food Facts</strong>: product nutrition data from barcodes.</li>
         <li><strong>Unsplash</strong>: some recipe photos load from Unsplash’s servers (<em>images.unsplash.com</em>) when you’re online. Unsplash’s standard server logs (such as IP address) may be created; the app sends nothing about you to Unsplash. Photos are used under the Unsplash License and the photographer is credited on the recipe page.</li>
         <li><strong>GitHub Pages</strong>: when online, the app downloads recipe and design updates from <em>gununmenusu.github.io</em>. GitHub may keep standard server logs (such as IP address); the app sends no information about you.</li>

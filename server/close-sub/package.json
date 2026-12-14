@@ -1,0 +1,15 @@
+{
+  "name": "gunun-menusu-close-sub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stops a Günün Menüsü monthly subscription renewing after a one-time Premium purchase.",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@google-cloud/functions-framework": "^3.4.0",
+    "firebase-admin": "^13.0.0",
+    "google-auth-library": "^9.15.0"
+  }
+}

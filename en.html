@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="gm-build" content="202612141815">
+<meta name="gm-build" content="202612141824">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F9FA">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
@@ -722,7 +722,7 @@ body:has(#offer:not([hidden])) .fab{display:none}
 /* paywall */
 .ob-pay,.ob-paydone{background:linear-gradient(180deg,var(--t-amber) 0,var(--bg) 280px)}
 .pwtop{display:flex;align-items:center;justify-content:space-between;min-height:44px;flex:none}
-.pwx{width:38px;height:38px;border-radius:50%;border:0;background:var(--card);color:var(--mute);font-size:15px;box-shadow:var(--sh1);animation:fadein .5s 1s both}
+.pwx{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:16px;box-shadow:var(--sh1);animation:fadein .2s both}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 .pwbody{text-align:center}
 .pwhero{font-size:52px;line-height:1;margin:2px 0 4px;animation:pop2b .7s var(--ease-spring) both}
@@ -789,13 +789,6 @@ body:has(#offer:not([hidden])) .fab{display:none}
 .pwwarn.ok b{color:var(--accent-ink)}
 .pwwarn.busy b{color:var(--ink);display:flex;align-items:center;gap:8px}
 .procard small.warn{color:var(--gold);font-weight:700}
-/* offers at the moment of need: above the tab bar and the + button, below every sheet */
-.moff{position:fixed;left:50%;bottom:calc(var(--tabs-h) + 88px);z-index:13;display:flex;align-items:center;gap:10px;width:min(520px,calc(100vw - 24px));padding:10px 6px 10px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 34px rgba(17,24,39,.2);transform:translate(-50%,18px);opacity:0;transition:transform .32s var(--ease-out),opacity .25s}
-.moff.on{transform:translate(-50%,0);opacity:1}
-.moff .ofe{flex:none;font-size:24px;line-height:1}
-.moff p{flex:1;min-width:0;margin:0;font:600 13.5px/1.35 Inter,sans-serif}
-.moff .btn{flex:none}
-.ofx{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:14px}
 .rrpro{font-size:13.5px;align-self:center}
 .aib.pro{background:var(--t-amber);letter-spacing:0}
 /* confetti */
@@ -1955,8 +1948,12 @@ var I18N={
   disc_h:"Gitmeden önce: sana özel indirim",disc_s:"Premium'un ilk ayı indirimli. Bu teklif yalnızca şimdi gösteriliyor.",
   pw_done_h:"Premium'a hoş geldin! 👑",pw_done_s:"Sınırsız tarama, reklamsız kullanım ve sınırsız menü önerisi açıldı.",pw_done_cta:"Hadi başlayalım",pw_done_h_plus:"Plus'a hoş geldin! ⭐",pw_done_s_plus:"Sınırsız yapay zekâ taraması ve sınırsız menü önerisi açıldı. Reklamlar devam eder.",pw_done_h_life:"Ömür boyu Premium senin! 👑",pw_done_s_life:"Bir kez ödedin, hep senin: reklamsız kullanım, sınırsız menü önerisi ve yapay zekâ taramaları açıldı.",
   life_sub_h:"Aylık aboneliğin hâlâ açık",life_sub_s:"İkinci kez ödememek için aylık aboneliğini Google Play > Abonelikler'den iptal et.",life_sub_btn:"Google Play'de iptal et",
-  of_manual_try:"Bunu fotoğrafla 3 saniyede kaydedebilirdin.",of_try:"Dene",of_manual_pro:"Fotoğrafını çek, kalorisi 3 saniyede günlüğe geçsin. Premium ve Plus'ta sınırsız.",of_see:"İncele",of_ad:"Reklamsız devam etmek ister misin? Premium'da hiç reklam yok.",of_reroll:"👑 Sınırsız değiştir",
-  lbl_h:"Etiket okuma Premium ve Plus'ta",lbl_s:"Etiketin fotoğrafını çek; kalori ve makrolar saniyede günlüğe geçsin.",lbl_pro:"👑 Seçenekleri gör",lbl_bc:"▦ Barkodla ücretsiz ekle",
+  of_manual_try:"📷 İpucu: bunu fotoğrafla 3 saniyede kaydedebilirsin.",of_reroll:"👑 Sınırsız değiştir",
+  ctx_label_h:"Etiket okuma Premium ve Plus'ta",ctx_label_s:"Paketli ürünün etiketini fotoğrafla; kalori ve makrolar saniyede günlüğe geçsin.",alt_bc:"Barkodla ücretsiz ekle",
+  ctx_ad_h:"Reklamları kapat",ctx_ad_s:"Premium'da hiç reklam yok: tarifler, menü ve günlüğün kesintisiz.",
+  ctx_manual_h:"Yazmakla uğraşma, fotoğrafını çek",ctx_manual_s:"Tabağının fotoğrafını çek; kalori ve makrolar 3 saniyede günlüğe geçsin.",
+  ctx_reroll_h:"Menüyü istediğin kadar değiştir",ctx_reroll_s:"Beğenmediğin menüyü sınırsız değiştir, sana uyanı bul.",
+  ctx_quota_h:"Sınırsız tara",ctx_quota_s:"Fotoğraftan kalori, buzdolabından tarif ve etiket okuma sınırsız.",
   life_sub_busy_h:"Aylık aboneliğin kapatılıyor…",life_sub_busy_s:"Birkaç saniye sürer.",life_sub_done_h:"Aylık aboneliğin kapatıldı ✅",life_sub_done_s:"Bir daha ödeme alınmaz. Google Play > Abonelikler'de \"iptal edildi\" görünür.",life_sub_done_t:"Aylık aboneliğin kapatıldı ✅",
   upgrade_h:"Premium'a yükselt",upgrade_s:"Reklamları tamamen kapat. Aylık Premium'a geçersen kalan Plus süren hesaba katılır, çift ödeme yapmazsın.",tolife_h:"Tek seferlik ödemeye geç",tolife_s:"Bir kez öde, aylık ödemelere son ver. Aylık aboneliğin satın alınca kapatılır; kapatılamazsa sana hemen söyleriz.",pw_pending:"Ödemen onay bekliyor. Onaylanınca Premium kendiliğinden açılır.",pw_err:"Satın alma tamamlanamadı. Tekrar dene.",pw_web_h:"Premium, Android uygulamasında",pw_web_s:"Premium'u uygulamadan, Google Play ile tek seferlik ya da aylık alabilirsin.",
   restoring:"Satın alımlar kontrol ediliyor…",restored:"Premium geri yüklendi 👑",restore_none:"Bu Google hesabında Premium satın alımı bulamadık.",restore_fail:"Google Play'e ulaşılamadı. İnternetini kontrol edip tekrar dene.",
@@ -2428,7 +2425,7 @@ function openSource(kind){
   '<div class="srcb"><button class="btn pri k-green big" data-src="camera" data-kind="'+kind+'">📸 '+tx("take_photo")+'</button><button class="btn big" data-src="gallery" data-kind="'+kind+'">🖼 '+tx("from_gallery")+'</button></div>'+aiQuotaLine();
  shOpen(tx("ai_kick"),tx("src_title_"+kind),h)}
 function startAI(kind){
- if(kind==="label"&&aiState()==="ok"&&canPay()&&!isPro()){labelOffer();return}
+ if(kind==="label"&&aiState()==="ok"&&canPay()&&!isPro()){if(isModalOpen())closeRecipe();openPaywall("label");return}
  if(kind==="text"){if(aiGate(function(){startAI("text")}))openText();return}
  if(aiGate(function(){startAI(kind)}))openSource(kind)}
 var SCAN={kind:"",b64:"",thumb:"",iv:0,live:0};
@@ -2778,7 +2775,12 @@ function pwState(){
  var all={life:life,sub:sub,plus:plus};
  if(!all[OB.opt])OB.opt=life?"life":sub?"sub":plus?"plus":"";
  return{tolife:tolife,upg:upg,ref:ref,life:life,sub:sub,plus:plus,disc:disc,sel:all[OB.opt]||null,n:(life?1:0)+(sub?1:0)+(plus?1:0)}}
-function pwLater(){var k=!canPay()||OB.src==="tolife"||isPro()?"pw_later":OB.disc?"pw_disc_no":"pw_free_go";return'<button class="oblink pwlater" data-pwclose>'+tx(k)+'</button>'}
+// Paywall opened at a moment of need: its own headline, and the free way (if there is one) as the bottom link.
+var PW_CTX={label:{e:"🏷️",h:"ctx_label_h",s:"ctx_label_s",alt:"bc"},ad:{e:"🚫",h:"ctx_ad_h",s:"ctx_ad_s"},manual:{e:"📷",h:"ctx_manual_h",s:"ctx_manual_s"},reroll:{e:"🔄",h:"ctx_reroll_h",s:"ctx_reroll_s"},quota:{e:"📷",h:"ctx_quota_h",s:"ctx_quota_s"}};
+function pwCtx(S){return!OB.disc&&!S.tolife&&!S.upg&&PW_CTX[OB.src]||null}
+function pwLater(){
+ var c=PW_CTX[OB.src];if(c&&c.alt&&!OB.disc&&!isPro())return'<button class="oblink pwlater" data-pwalt="'+c.alt+'">'+tx("alt_"+c.alt)+'</button>';
+ var k=!canPay()||OB.src==="tolife"||isPro()?"pw_later":OB.disc?"pw_disc_no":"pw_free_go";return'<button class="oblink pwlater" data-pwclose>'+tx(k)+'</button>'}
 function pwShell(inner,foot){
  // The onboarding paywall has no ✕: the way on is the "continue with ads" link at the bottom.
  var x=OB.from!=="onboard";
@@ -2791,8 +2793,8 @@ function pwHTML(){
   var waited=Date.now()-OB.plReq>6000;
   return pwShell('<div class="pwload">'+(waited?'<p>'+tx("pw_unavail")+'</p><button class="btn" data-pwretry>'+tx("retry")+'</button>':'<div class="spin" aria-hidden="true"></div><p>'+tx("pw_loading")+'</p>')+'</div>',"")}
  var nm=PROF&&PROF.name?esc(PROF.name):"",h="";
- var hd=disc?tx("disc_h"):S.tolife?tx("tolife_h"):S.upg?tx("upgrade_h"):S.n>1?(nm?tx("pw_h_n",{n:nm}):tx("pw_h")):sub&&sub.trial?tx("pw_h_trial",{n:sub.trial}):tx("pw_h1");
- h+='<div class="pwhero" aria-hidden="true">'+(disc?"🎁":"👑")+'</div><h1 class="obq" id="obt">'+hd+'</h1><p class="obs">'+(disc?tx("disc_s"):S.tolife?tx("tolife_s"):S.upg?tx("upgrade_s"):tx("pw_s"))+'</p>';
+ var cx=pwCtx(S),hd=cx?tx(cx.h):disc?tx("disc_h"):S.tolife?tx("tolife_h"):S.upg?tx("upgrade_h"):S.n>1?(nm?tx("pw_h_n",{n:nm}):tx("pw_h")):sub&&sub.trial?tx("pw_h_trial",{n:sub.trial}):tx("pw_h1");
+ h+='<div class="pwhero" aria-hidden="true">'+(cx?cx.e:disc?"🎁":"👑")+'</div><h1 class="obq" id="obt">'+hd+'</h1><p class="obs">'+(cx?tx(cx.s):disc?tx("disc_s"):S.tolife?tx("tolife_s"):S.upg?tx("upgrade_s"):tx("pw_s"))+'</p>';
  h+='<div class="tiers" role="group" aria-label="'+esc(tx("pw_pick"))+'">'+(life?optCard(life,OB.opt==="life",{ref:S.ref,others:S.n>1}):'')+(sub?optCard(sub,OB.opt==="sub",{disc:disc}):'')+(plus?optCard(plus,OB.opt==="plus",{}):'')+'</div>';
  if(sub&&plus&&sub.cur===plus.cur&&sub.per===plus.per&&sub.micros>plus.micros)h+='<p class="diff">✨ '+tx("diff_line_m",{p:money(sub.micros-plus.micros,sub.cur)})+'</p>';
  h+=perksList(sel,disc);
@@ -2855,21 +2857,17 @@ function subCloseBox(cs,renewing){
  return'<div class="pwwarn" role="note"><b>'+tx("life_sub_h")+'</b><p>'+tx("life_sub_s")+'</p>'+(gmHas("manageSubscription")?'<button class="btn sm" data-manage>'+tx("life_sub_btn")+'</button>':'')+'</div>'}
 function openPaywall(src){OB.src=src||"";OB.disc=false;OB.busy=false;OB.plReq=0;OB.opt="";OB.bought="";var keep=OB.mode;obOpen("pay",{from:src==="onboard"?"onboard":"app"});if(keep==="")fx("pop")}
 
-/* ---------- offers at the moment of need: free users only, at the moment a paid option would really help,
-   honest wording, at most one small card a day, never over a sheet or the full-screen overlay ---------- */
-function offerShow(emo,text,cta,attr){
- if(!canPay()||isPro()||OB.mode||isModalOpen())return;
- var o=LS.get("gl2-offer",{});if(!o||o.d!==DAY)o={d:DAY,n:0};if(o.n>=1)return;o.n++;LS.set("gl2-offer",o);
- var el=$("moff");if(!el){el=document.createElement("div");el.id="moff";el.className="moff";el.setAttribute("role","status");document.body.appendChild(el)}
- el.innerHTML='<span class="ofe" aria-hidden="true">'+emo+'</span><p>'+esc(text)+'</p><button class="btn sm pri k-green" '+attr+'>'+esc(cta)+'</button><button class="ofx" data-moffx aria-label="'+esc(tx("close"))+'">✕</button>';
- el.hidden=false;void el.offsetWidth;el.classList.add("on");
- clearTimeout(offerShow.t);offerShow.t=setTimeout(offerHide,9000)}
-function offerHide(){var el=$("moff");if(!el||el.hidden)return;el.classList.remove("on");clearTimeout(offerShow.t);setTimeout(function(){if(!el.classList.contains("on"))el.hidden=true},300)}
-// typed a meal by hand: the photo would have been quicker (a free try while free scans last)
-function manualOffer(){if(aiState()!=="ok")return;if(aiLeft()>0)offerShow("📷",tx("of_manual_try"),tx("of_try"),'data-ai="plate"');else offerShow("📷",tx("of_manual_pro"),tx("of_see"),'data-pro="manual"')}
+/* ---------- offers at the moment of need: free users only, at the moment a paid option would really help.
+   They open the full-screen options straight away, with their own headline and an X; at most one a day,
+   never over a sheet or another full-screen page. ---------- */
+function offerOk(){
+ if(!canPay()||isPro()||OB.mode||isModalOpen())return false;
+ var o=LS.get("gl2-offer",{});return!(o&&o.d===DAY&&o.n>=1)}
+function offerOpen(src){if(!offerOk())return false;LS.set("gl2-offer",{d:DAY,n:1});openPaywall(src);return true}
+// typed a meal by hand: the photo is quicker (a tip while free scans last, the options once they are used up)
+function manualOffer(){if(aiState()!=="ok"||!offerOk())return;if(aiLeft()>0){LS.set("gl2-offer",{d:DAY,n:1});toast(tx("of_manual_try"))}else offerOpen("manual")}
 // the app calls this when a full-screen ad was closed
-window.onAdClosed=function(){setTimeout(function(){offerShow("🚫",tx("of_ad"),tx("of_see"),'data-pro="ad"')},700)};
-function labelOffer(){shOpen(tx("ai_kick"),tx("lbl_h"),'<p class="desc lead2">'+tx("lbl_s")+'</p><div class="row mt"><button class="btn pri k-green" data-pro="label">'+tx("lbl_pro")+'</button><button class="btn" data-bc>'+tx("lbl_bc")+'</button></div>')}
+window.onAdClosed=function(){setTimeout(function(){offerOpen("ad")},700)};
 
 /* ---------- settings additions ---------- */
 function setTopHTML(){
@@ -2932,8 +2930,6 @@ function ensureFab(){if($("fab"))return;var b=document.createElement("button");b
 
 /* ---------- events ---------- */
 document.addEventListener("click",function(e){
- if(e.target&&e.target.closest&&e.target.closest("[data-moffx]")){offerHide();return}
- if($("moff")&&!$("moff").hidden)offerHide();
  var t=e.target,el;if(!t||!t.closest)return;
  if(t.closest("[data-add]")){e.preventDefault();openAdd();return}
  if((el=t.closest("[data-ai]"))){startAI(el.dataset.ai);return}
@@ -3006,6 +3002,7 @@ document.addEventListener("click",function(e){
  if((el=t.closest("[data-pwopt]"))){var pb=document.querySelector("#ob .obbody"),pst=pb?pb.scrollTop:0;OB.opt=el.dataset.pwopt;fx("tap");obRender();$("ob").classList.add("still");pb=document.querySelector("#ob .obbody");if(pb)pb.scrollTop=pst;return}
  if(t.closest("[data-pwbuy]")){pwBuy();return}
  if(t.closest("[data-pwclose]")){pwClose();return}
+ if((el=t.closest("[data-pwalt]"))){var alt=el.dataset.pwalt;obClose();if(alt==="bc")setTimeout(scanBarcode,250);return}
  if(t.closest("[data-pwretry]")){OB.plReq=0;obRender();return}
 });
 document.addEventListener("input",function(e){var t=e.target;if(t&&t.dataset&&t.dataset.obin&&OB.d)obInput(t)});

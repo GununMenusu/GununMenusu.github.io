@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="gm-build" content="202612141824">
+<meta name="gm-build" content="202612171626">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F9FA">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
@@ -2760,6 +2760,8 @@ function pickOpt(V,tier,per,disc){
  var t=a.filter(function(v){return v.trial>0&&!v.disc});if(t.length)return t[0];
  var b=a.filter(function(v){return!v.offer});return b[0]||a.filter(function(v){return!v.disc})[0]||a[0]}
 function subOpt(V,tier){var ps=["m","y","w"];for(var i=0;i<ps.length;i++){var o=pickOpt(V,tier||"premium",ps[i]);if(o)return o}return null}
+// Plus -> Premium changes a running subscription and is charged at once (prorated): the plain base plan, never a trial.
+function baseOpt(V,tier){var ps=["m","y","w"];for(var i=0;i<ps.length;i++){var a=(V[tier+ps[i]]||[]).filter(function(v){return!v.trial&&!v.intro});if(a.length)return a.filter(function(v){return!v.offer})[0]||a[0]}return null}
 function trialDays(){var o=subOpt(planView(),"premium");return o&&o.trial?o.trial:0}
 function hasTrial(){return trialDays()>0}
 function discOpt(V){var ps=["m","y","w"];for(var i=0;i<ps.length;i++){var d=pickOpt(V,"premium",ps[i],true);if(d)return d}return null}
@@ -2767,10 +2769,10 @@ function money(micros,cur){var w=Math.round(micros/1e4)%100===0,d=w?0:2;try{retu
 function perTxt(p){return tx("per_"+p)}
 // What the paywall offers right now: one-time ("life"), monthly Premium ("sub"), monthly Plus ("plus").
 // "tolife": a Premium subscriber moving to the one-time purchase. "upg": a Plus subscriber (Plus is not offered
-// again). The one-time discount screen (shown once when the onboarding paywall is closed) offers only that month.
+// again; Premium comes as its plain base plan, no trial on a plan change). The one-time discount screen (shown once when the onboarding paywall is closed) offers only that month.
 function pwState(){
  var V=planView(),sb=subRead(),tolife=OB.src==="tolife",upg=!tolife&&sb.tier==="plus";
- var ref=subOpt(V,"premium"),life=V.life||null,sub=tolife?null:ref,plus=tolife||upg?null:subOpt(V,"plus"),disc=OB.disc&&!tolife&&!upg?discOpt(V):null;
+ var ref=subOpt(V,"premium"),life=V.life||null,sub=tolife?null:upg?baseOpt(V,"premium")||ref:ref,plus=tolife||upg?null:subOpt(V,"plus"),disc=OB.disc&&!tolife&&!upg?discOpt(V):null;
  if(disc){sub=disc;life=null;plus=null}
  var all={life:life,sub:sub,plus:plus};
  if(!all[OB.opt])OB.opt=life?"life":sub?"sub":plus?"plus":"";
@@ -2851,7 +2853,8 @@ function pwDone(){
   '</div><div class="obfoot"><button class="obcta" data-obclose>'+tx("pw_done_cta")+'</button></div>'}
 // The monthly plan left running under a one-time purchase: closing, closed, or the manual notice.
 function subCloseBox(cs,renewing){
- if(cs==="done")return'<div class="pwwarn ok" role="status"><b>'+tx("life_sub_done_h")+'</b><p>'+tx("life_sub_done_s")+'</p></div>';
+ // "done" while it renews again = the user turned renewal back on in Google Play: the manual notice below.
+ if(cs==="done"&&!renewing)return'<div class="pwwarn ok" role="status"><b>'+tx("life_sub_done_h")+'</b><p>'+tx("life_sub_done_s")+'</p></div>';
  if(!renewing)return"";
  if(cs==="busy")return'<div class="pwwarn busy" role="status"><b><span class="spin sm" aria-hidden="true"></span> '+tx("life_sub_busy_h")+'</b><p>'+tx("life_sub_busy_s")+'</p></div>';
  return'<div class="pwwarn" role="note"><b>'+tx("life_sub_h")+'</b><p>'+tx("life_sub_s")+'</p>'+(gmHas("manageSubscription")?'<button class="btn sm" data-manage>'+tx("life_sub_btn")+'</button>':'')+'</div>'}

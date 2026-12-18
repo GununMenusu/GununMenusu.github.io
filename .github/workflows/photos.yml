@@ -1,0 +1,44 @@
+name: Recipe photos
+
+# Downloads the free-licence recipe photos listed in tools/photos/photos.json into img/ (WebP) so the site
+# and the Android build use local copies; nobody's phone has to contact the photo host.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/photos/**'
+      - '.github/workflows/photos.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: recipe-photos
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image tools
+        run: pip install pillow==11.0.0 requests==2.32.3
+      - name: Download and shrink photos
+        run: python tools/photos/fetch.py
+      - name: Commit photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add img
+          if git diff --cached --quiet; then echo "No new photos"; exit 0; fi
+          git commit -m "Add recipe photos"
+          git push
+      - name: Publish the site again
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

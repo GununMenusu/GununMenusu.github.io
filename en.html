@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="gm-build" content="202612181445">
+<meta name="gm-build" content="202612181810">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F9FA">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
@@ -11,7 +11,6 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Günün Menüsü</title>
 <script>try{localStorage.removeItem("gm-lang")}catch(e){}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 :root{
  --bg:#F8F9FA;--dot:#F8F9FA;--card:#FFFFFF;--ink:#111827;--mute:#6B7280;--line:#E5E7EB;--on:#FFFFFF;
@@ -871,6 +870,24 @@ body.trk .hero h1{font-size:24px}
 /* account */
 .avs{margin:8px 0 12px;flex-wrap:wrap;overflow:visible}.avs button{font-size:22px;min-width:46px;min-height:46px;padding:0}
 .srow.col .budrow{width:100%}.srow.col .row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* fonts bundled with the app (Inter subsets, SIL Open Font License 1.1, see fonts/OFL.txt): no request to Google Fonts */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff) format("woff")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-500.woff) format("woff")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-600.woff) format("woff")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-700.woff) format("woff")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-800.woff) format("woff")}
+/* paywall: renewal terms read before the button, legal line under it */
+.pwfine{margin:0 0 10px;font-size:13.5px;line-height:1.5;color:var(--ink);text-align:center}
+.pwlegal{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--mute);text-align:center}
+.pwlegal a{color:inherit}
+.wlpriv{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--mute);text-align:center}.wlpriv a{color:inherit}
+.adpbtns{display:flex;flex-direction:column;gap:8px;margin-top:14px}.adpbtns .btn{width:100%}
+.rpr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rprh{width:100%;font-size:13px;color:var(--mute)}
+/* sheets: consent and info texts are shown in full (the card-description clamp must not cut them) */
+.bodyin>p.desc{display:block;-webkit-line-clamp:initial;overflow:visible}
+.cbox{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:14px;line-height:1.45;color:var(--ink)}
+.cbox input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--accent)}
 </style>
 
 <div class="app">
@@ -1084,8 +1101,8 @@ var cmState="idle";
 function loadCommunity(){
  if(!cloudOn)return;
  cmState="loading";
- fetch(FSB+"/recipes?pageSize=300&orderBy=createdAt%20desc").then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){
-  var list=(j.documents||[]).map(function(d){var f=d.fields||{};return{id:d.name.split("/").pop(),n:unS(f.n),g:unS(f.g),s:unS(f.s),m:unI(f.m),d:unS(f.d),il:unA(f.il),st:unA(f.st),p:unS(f.p),a:unS(f.a),uid:unS(f.uid),reports:unI(f.reports),l:unS(f.l)||"tr",ts:d.createTime||""}});
+ cmQuery(true).catch(function(){return cmQuery(false)}).then(function(j){
+  var list=(Array.isArray(j)?j:[]).filter(function(x){return x&&x.document}).map(function(x){return x.document}).map(function(d){var f=d.fields||{};return{id:d.name.split("/").pop(),n:unS(f.n),g:unS(f.g),s:unS(f.s),m:unI(f.m),d:unS(f.d),il:unA(f.il),st:unA(f.st),p:unS(f.p),a:unS(f.a),uid:unS(f.uid),reports:unI(f.reports),l:unS(f.l)||"tr",ts:d.createTime||""}});
   LS.set("gl2-cm",list);
   var added=addCommunity(list);cmState="done";
   if(added||(cur==="menu"&&!q.trim()))render()}).catch(function(){cmState="error";if(cur==="menu"&&!q.trim())render()})}
@@ -1097,14 +1114,14 @@ function communityHTML(){
  var h='<h2 class="sec">'+T2("Topluluktan","From the community")+' <small>'+T2("kullanıcıların paylaştığı tarifler","recipes shared by people")+'</small></h2>';
  if(!rows.length)return h+'<div class="list" aria-busy="true">'+skel(4)+'</div>';
  return h+grid(rows)+'<div class="row mt"><button class="btn" data-newrecipe>'+T2("＋ Sen de tarif paylaş","＋ Share your own recipe")+'</button></div>'}
-function reportCm(r){
+function reportCm(r,why){
  var rep=LS.get("gl2-reported",[]);
  HIDDEN.push(r.cid);LS.set("gl2-hiddencm",HIDDEN);
  if(rep.indexOf(r.cid)>-1||!cloudOn)return Promise.resolve();
  rep.push(r.cid);LS.set("gl2-reported",rep);
  return getToken().then(function(a){return fetch(FSB.replace("/documents","")+"/documents:commit",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+a.id},body:JSON.stringify({writes:[
    // An empty marker doc per reporter; the rules allow the counter to move only together with it.
-   {update:{name:"projects/"+CLOUD.projectId+"/databases/(default)/documents/recipes/"+r.cid+"/reports/"+a.uid,fields:{}},currentDocument:{exists:false}},
+   {update:{name:"projects/"+CLOUD.projectId+"/databases/(default)/documents/recipes/"+r.cid+"/reports/"+a.uid,fields:why?{r:{stringValue:String(why)}}:{}},currentDocument:{exists:false}},
    {transform:{document:"projects/"+CLOUD.projectId+"/databases/(default)/documents/recipes/"+r.cid,fieldTransforms:[{fieldPath:"reports",increment:{integerValue:"1"}}]}}]})})}).catch(function(){})}
 function deleteCloud(cid){
  if(!cloudOn||!cid)return Promise.resolve(true);
@@ -1314,8 +1331,8 @@ function openNewRecipe(){
  '<label for="rf-st">Yapılışı <small>her satıra bir adım</small></label><textarea id="rf-st" name="st" rows="5" placeholder="Soğanı yağda kavur.&#10;Mercimeği ve suyu ekle, 20 dakika pişir.&#10;Blenderdan geçir."></textarea>'+
  '<label for="rf-p">Püf noktası <small>isteğe bağlı</small></label><input id="rf-p" name="p" maxlength="160">'+
  '<label for="rf-a">Adın <small>isteğe bağlı, tarifte “Ekleyen” olarak görünür</small></label><input id="rf-a" name="a" maxlength="30" value="'+esc(acctAuthor())+'" placeholder="Örn. Ayşe" autocomplete="off">'+
- '<p class="rnote">'+(cloudOn?'Tarifin <b>herkese açık</b> paylaşılır, diğer kullanıcılar görebilir. Uygunsuz içerik (hakaret, reklam, yemekle ilgisi olmayan şeyler) yasaktır ve kaldırılır.':'Herkese açık paylaşım yakında. Şimdilik tarifin sadece bu telefonda saklanır.')+'</p>'+
- (cloudOn?'<label class="agree"><input type="checkbox" id="rf-ok" name="ok"'+(LS.get("gl2-ugcok",false)?' checked':'')+'> <span>'+T2("Kuralları kabul ediyorum: yalnızca yemekle ilgili, saygılı içerik paylaşacağım.","I agree to the rules: I’ll only share respectful, food-related content.")+'</span></label>':'')+'<p class="err" id="rf-err" role="alert"></p><button class="btn dark" type="submit">'+(cloudOn?'Tarifi paylaş':'Tarifi kaydet')+'</button></form>';
+ '<p class="rnote">'+(cloudOn?'Tarifin <b>herkese açık</b> paylaşılır, diğer kullanıcılar görebilir. Yalnızca kendi yazdığın ya da paylaşma iznin olan tarifi paylaş: bir kitaptan, siteden ya da videodan metin kopyalamak telif hakkını ihlal eder. Uygunsuz ve kopya içerik kaldırılır.':'Herkese açık paylaşım yakında. Şimdilik tarifin sadece bu telefonda saklanır.')+'</p>'+
+ (cloudOn?'<label class="agree"><input type="checkbox" id="rf-ok" name="ok"'+(LS.get("gl2-ugcok",false)?' checked':'')+'> <span>'+T2("Kuralları kabul ediyorum: yalnızca kendi yazdığım ya da paylaşma iznim olan, yemekle ilgili ve saygılı içerik paylaşacağım.","I agree to the rules: I’ll only share respectful, food-related content.")+'</span></label>':'')+'<p class="err" id="rf-err" role="alert"></p><button class="btn dark" type="submit">'+(cloudOn?'Tarifi paylaş':'Tarifi kaydet')+'</button></form>';
  sheetOpen();var f=$("rf-n");if(f)f.focus({preventScroll:true})}
 function typeOpts(g){return(TYPES[g]||["Diğer"]).map(function(x){return'<option>'+esc(x)+'</option>'}).join("")}
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="rf-g"){var s=$("rf-s");if(s)s.innerHTML=typeOpts(e.target.value)}});
@@ -1674,7 +1691,7 @@ function settingsHTML(){
    (hap?'<div class="srow"><div class="sl"><b>'+T2("Titreşim","Haptics")+'</b><small>'+T2("Dokunuşlarda hafif titreşim.","A light tap you can feel.")+'</small></div>'+sw("haptics",SET.haptics,T2("Titreşim","Haptics"))+'</div>':'')+
   '</div>'+
   remRows+
-  acctHTML()+
+  acctHTML()+adpHTML()+legalHTML()+
 
   adFreeHTML()+
   '<h4>Durumun</h4><p class="desc">'+favs.length+' tarif favoride · '+done.length+' tarif yapıldı · '+remaining()+' malzeme listede.</p>'+
@@ -1813,7 +1830,7 @@ document.addEventListener("click",function(e){
  var t=e.target,el;
  if(t.closest("[data-newrecipe]")){openNewRecipe();return}
  if((el=t.closest("[data-delmine]"))){if(!el.dataset.armed){el.dataset.armed="1";el.textContent="Emin misin? Tekrar dokun";return}var dr=D[+el.dataset.delmine];el.disabled=true;MINE=MINE.filter(function(o){return o.k!==dr.mk});LS.set("gl2-mine",MINE);forgetCloud(dr.cid);deleteCloud(dr.cid).then(function(){location.reload()});return}
- if((el=t.closest("[data-report]"))){if(!el.dataset.armed){el.dataset.armed="1";el.textContent="Uygunsuz mu? Tekrar dokun";return}el.disabled=true;reportCm(D[+el.dataset.report]).then(function(){toast("Bildirildi, teşekkürler");setTimeout(function(){location.reload()},900)});return}
+ if((el=t.closest("[data-report]"))){el.outerHTML=rpReasons(+el.dataset.report);return}
  if((el=t.closest("[data-block]"))){if(!el.dataset.armed){el.dataset.armed="1";el.textContent="Engellensin mi? Tekrar dokun";return}var bu=D[+el.dataset.block].uid;if(bu&&BLOCKED.indexOf(bu)<0){BLOCKED.push(bu);LS.set("gl2-blocked",BLOCKED)}toast("Bu kişinin tarifleri artık görünmeyecek");setTimeout(function(){location.reload()},900);return}
  if((el=t.closest("[data-nav]"))){navTo(el.dataset.nav);return}
  if((el=t.closest("[data-tab]"))){var tb=el.dataset.tab;navTo(tb==="recipes"?(CATALOG.indexOf(cur)>-1?cur:lastCat):tb);return}
@@ -1914,13 +1931,33 @@ var I18N={
   bud_h:"Haftalık market bütçem",bud_s0:"Bu hafta markete ne kadar ayıracaksın? Fişteki tutarları girdikçe kalanı burada görürsün. Bilgiler yalnızca bu telefonda kalır.",
   bud_ph:"Bütçen (₺)",bud_set:"Kaydet",bud_add_ph:"Fiş tutarı (₺)",bud_add:"Ekle",bud_edit:"Bütçeyi değiştir",bud_new:"Yeni hafta",
   bud_left:"Kalan {a}",bud_over:"Bütçeyi {a} aştın",bud_line:"{s} harcandı · bütçe {b}",bud_bad:"Geçerli bir tutar yaz",bud_saved:"Bütçen kaydedildi",bud_added:"Eklendi",bud_reset:"Harcamalar sıfırlandı",
-  acc_h:"Hesap",acc_signin_h:"Google ile giriş yap",acc_signin_s:"Profilin, hedeflerin, favorilerin, alışveriş listen, günlük kayıtların ve kendi tariflerin hesabında yedeklenir. Telefon değiştirince ya da tabletten girince geri gelir.",acc_signin:"Google ile giriş yap",acc_wait:"Bekleyin…",
-  acc_fine:"Google adın ve fotoğrafın uygulamada kullanılmaz. Yalnızca giriş için hesabına bakılır; yedeğini istediğin an silebilirsin.",
-  acc_in:"Giriş yapıldı, yedeğin açıldı",acc_fail:"Olmadı, biraz sonra tekrar dene",acc_off:"Bu sürümde Google girişi henüz açık değil",acc_out:"Çıkış yapıldı. Bu cihazdaki verilerin duruyor.",acc_deleted:"Bulut yedeğin silindi",
+  acc_h:"Hesap",acc_signin_h:"Google ile giriş yap",acc_signin_s:"Profilin, favorilerin, alışveriş listen, ayarların ve kendi tariflerin hesabında yedeklenir; telefon değiştirince ya da tabletten girince geri gelir. Kilo, boy, alerji ve yemek günlüğü yalnızca ayrıca izin verirsen yedeklenir.",acc_signin:"Google ile giriş yap",acc_wait:"Bekleyin…",
+  acc_fine:"Yedek, yurt dışındaki Google (Firebase) sunucularında tutulur. Girişten önce onayını isteriz; Google adın ve fotoğrafın uygulamada kullanılmaz. Yedeğini istediğin an silebilirsin.",
+  acc_in:"Giriş yapıldı, yedeğin açıldı",acc_fail:"Olmadı, biraz sonra tekrar dene",acc_off:"Bu sürümde Google girişi henüz açık değil",acc_out:"Çıkış yapıldı. Bu cihazdaki verilerin duruyor.",acc_deleted:"Bulut yedeğin silindi ve çıkış yapıldı. Telefonundaki veriler duruyor.",
   acc_never:"henüz yok",acc_last:"Son yedek: {t}",acc_nonick:"Takma ad seç",acc_avatar:"Avatar seç",acc_nick:"Takma adın (sosyal tariflerde “Ekleyen” olarak görünür)",acc_nick_ph:"Örn. Ayşe",acc_save:"Kaydet",
   acc_nick_s:"2–20 karakter. Gerçek adını, e-postanı ya da linkini yazma. Google adın hiçbir yerde gösterilmez.",acc_nick_bad:"Takma ad 2–20 harf, rakam ya da boşluk olsun, link ve e-posta olmasın",acc_nick_ok:"Takma adın kaydedildi",
   acc_sync:"Şimdi yedekle",acc_synced:"Yedeklendi",acc_restore:"Buluttan geri yükle",acc_restore_yes:"Evet, geri yükle",acc_restored:"Yedek geri yüklendi",acc_nothing:"Yedekte yeni bir şey yok",
-  acc_signout:"Çıkış yap",acc_del:"Bulut yedeğimi sil",acc_del_yes:"Emin misin? Sil",
+  acc_signout:"Çıkış yap",acc_del:"Yedeğimi sil ve onayımı geri al",acc_del_yes:"Emin misin? Sil",
+  pw_oblig:"Düğme Google Play'in ödeme penceresini açar; orada onayladığında ödeme yükümlülüğü doğar.",pw_cayma:"Dijital hizmet hemen açıldığı için cayma hakkı yoktur (Mesafeli Sözleşmeler Yönetmeliği m.15/1-ğ).",pw_seller:"Satıcı: {n}.",pw_preinfo:"Ön bilgilendirme",
+  wl_priv:"Profil bilgilerin telefonunda kalır. Verilerinin nasıl işlendiğini okumak için:",wl_priv_l:"Gizlilik Politikası (aydınlatma metni)",
+  adp_kick:"Reklam tercihi",adp_h:"Reklamlar ilgi alanına göre seçilsin mi?",adp_s:"Ücretsiz sürüm reklamlarla çalışıyor. Hangisini istediğini sen seç; iki seçenekte de uygulamayı aynı şekilde kullanırsın.",
+  adp_1:"İzin verirsen Google, telefonundaki reklam kimliğini kullanarak ilgi alanına göre reklam seçer. Bu veriler yurt dışındaki Google sunucularında işlenir.",
+  adp_2:"İzin vermezsen reklamlar kişiselleştirilmez. Google bu durumda da reklam kimliğini yalnızca reklam sıklığını sınırlamak, ölçüm ve kötüye kullanımı önlemek için kullanabilir.",
+  adp_3:"Tercihini Ayarlar'dan istediğin an değiştirebilirsin. Premium'da reklam yoktur.",adp_yes:"Kişiselleştirilmiş reklamlara izin ver",adp_no:"Kişiselleştirilmemiş reklam göster",
+  adp_on:"Kişiselleştirilmiş reklamlar açık",adp_off:"Reklamlar kişiselleştirilmeyecek",adp_set_h:"Reklam tercihi",adp_set_s:"Kişiselleştirilmiş reklam yalnızca izin verirsen gösterilir.",adp_y_s:"Kişiselleştirilmiş",adp_n_s:"Kişiselleştirilmemiş",
+  accc_t:"Bulut yedeği için onay",accc_s:"Google ile giriş yaparsan verilerin, telefonun değişse de geri gelsin diye Google'ın Firebase hizmetinde yedeklenir. Bu sunucular yurt dışındadır.",
+  accc_1:"Yedeklenenler: adın, takma adın, avatarın, favorilerin, alışveriş listen, bütçen, ayarların ve kendi tariflerin. Fotoğraflar yedeklenmez.",
+  accc_2:"Google adın ve profil fotoğrafın uygulamada gösterilmez ve yedeğe yazılmaz. Giriş kaydında e-posta adresini Firebase tutar; sana ileti göndermek için kullanılmaz.",
+  accc_3:"Yedeğini Ayarlar › Hesap'tan istediğin an silebilirsin; sildiğinde onayın da geri alınmış olur.",
+  accc_x:"Verilerimin yedeklenmek için yurt dışındaki Google sunucularına aktarılmasına açık rıza veriyorum.",
+  accc_hx:"İsteğe bağlı: kilo, boy, hedef, alerji ve yemek günlüğü gibi sağlık verilerimin de yedeklenmesine açık rıza veriyorum.",
+  accc_hx1:"Kilo, boy, hedef, alerji ve yemek günlüğü gibi sağlık verilerimin yurt dışındaki Google sunucularında yedeklenmesine açık rıza veriyorum.",
+  accc_need:"Devam etmek için ilk kutuyu işaretlemen gerekiyor.",accc_need_h:"Onaylamak için kutuyu işaretle.",accc_go:"Onayla ve Google ile giriş yap",
+  accc_h_t:"Sağlık verilerinin yedeklenmesi",accc_h_s:"Kilo, boy, hedef, alerji ve yemek günlüğün sağlık verisi sayılabilir. İzin verirsen bunlar da yurt dışındaki Google (Firebase) sunucularında yedeklenir. İznini istediğin an geri alabilirsin; geri aldığında buluttaki kopyaları silinir.",accc_h_go:"Onayla",
+  acc_health:"Sağlık verilerim",acc_health_on:"Kilo, boy, alerji ve günlük de yedekleniyor.",acc_health_off:"Kilo, boy, alerji ve günlük yedeklenmiyor; yalnızca bu telefonda.",
+  acc_health_start:"Bunları da yedekle",acc_health_stop:"Yedeklemeyi durdur ve buluttan sil",acc_health_removed:"Sağlık verilerin buluttan silindi",acc_health_added:"Sağlık verilerin de yedekleniyor",acc_health_kept:"Sağlık verilerin, daha önce verdiğin onayla yedeklenmeye devam ediyor. Ayarlar › Hesap'tan durdurabilirsin.",
+  rp_h:"Neden bildiriyorsun?",rp_telif:"Telif ihlali, kopya",rp_uygunsuz:"Uygunsuz içerik",rp_kisisel:"Kişisel bilgi",rp_spam:"Reklam ya da spam",rp_diger:"Başka bir sebep",rp_done:"Bildirildi, teşekkürler. İnceleyeceğiz.",
+  legal_h:"Yasal bilgiler",legal_who:"Satıcı ve veri sorumlusu: {n}",legal_mail:"İletişim:",legal_report:"Telif ve içerik bildirimi",
   q_time:"Yemek yapmaya ne kadar vaktin var?",q_time_s:"Günlük menüde bu süreyi aşan yemekleri değiştiririz.",tm15:"15 dakika",tm15_s:"Hızlı ve pratik",tm30:"30 dakika",tm30_s:"Çoğu akşam yeter",tm60:"1 saate kadar",tm60_s:"Mutfakta vakit geçirmeyi severim",tm0:"Fark etmez",tm0_s:"Güne göre değişir",
   q_block:"Seni en çok ne zorluyor?",q_block_s:"İpuçlarını buna göre hazırlayacağız.",b_ideas:"Ne pişireceğime karar vermek",b_time:"Vakit bulmak",b_snack:"Abur cubur ve atıştırma",b_cons:"Düzenli devam etmek",b_shop:"Market alışverişi",
   q_rem:"Her gün ne zaman hatırlatalım?",q_rem_s:"O günün menüsünü bildirimle gönderelim. Sonra Ayarlar'dan değiştirebilirsin.",r_m:"Sabah",r_n:"Öğlen",r_e:"Akşam",r_none:"Hatırlatma istemiyorum",
@@ -1964,17 +2001,17 @@ var I18N={
   share_win:"Başarını paylaş",share_txt2:"Günün Menüsü ile {d} verdim! 💪",share_title:"Günün Menüsü",
   ms_first:"İlk kaydın tamam! 🎉",
   pw_h_trial:"Premium'u {n} gün ücretsiz dene",pw_h:"Sana hangisi uygun?",pw_h_n:"{n}, sana hangisi uygun?",pw_h1:"Günün Menüsü Premium",pw_pick:"Ödeme şekli",pw_s:"Buzdolabındakilerden tarif çıkar, yemeğinin fotoğrafıyla kalorisini saniyede öğren. Reklamsız.",
-  pw_tl1:"Bugün",pw_tl1_s:"Tüm Premium özellikler açılır.",pw_tl2:"{n}. gün",pw_tl2_s:"Deneme bitmeden sana hatırlatırız.",pw_tl3:"{n}. gün",pw_tl3_s:"Abonelik başlar. Öncesinde iptal edersen ücret alınmaz.",
+  pw_tl1:"Bugün",pw_tl1_s:"Tüm Premium özellikler açılır.",pw_tl2:"{n}. gün",pw_tl2_s:"Bildirimlere izin verirsen deneme bitmeden bir gün önce hatırlatırız.",pw_tl3:"{n}. gün",pw_tl3_s:"Abonelik başlar. Öncesinde iptal edersen ücret alınmaz.",
   per_y:"/ yıl",per_m:"/ ay",per_w:"/ hafta",per_once:"tek ödeme",badge_trial:"{n} GÜN ÜCRETSİZ",badge_disc:"%{p} İNDİRİM",best_v:"En avantajlı",
   opt_life:"Tek seferlik",opt_life_s:"Ömür boyu Premium",opt_life_n:"Reklamsız, bir kez öde, yenileme yok",life_cheaper:"{n} aylık Premium'dan bile ucuz",
   opt_sub_m:"Aylık Premium",opt_sub_y:"Yıllık Premium",opt_sub_w:"Haftalık Premium",opt_plus_m:"Aylık Plus",opt_plus_y:"Yıllık Plus",opt_plus_w:"Haftalık Plus",
   prem_noads:"Reklamsız",plus_ads:"Reklamlar devam eder",plus_feat:"Tüm yapay zekâ özellikleri",plan_plus:"Plus",diff_line_m:"Plus'tan ayda sadece {p} fazlasına hiç reklam görme",
   opt_sub_n_m:"Her ay yenilenir, istediğin an iptal",opt_sub_n_y:"Her yıl yenilenir, istediğin an iptal",opt_sub_n_w:"Her hafta yenilenir, istediğin an iptal",
   pw_ll2:"Yenileme yok",pw_ll2_s:"Abonelik değil; bir daha ödeme alınmaz.",pw_ll3:"Telefon değişse de senin",pw_ll3_s:"Aynı Google hesabıyla \"Satın alımları geri yükle\" demen yeter.",
-  pw_cta_trial:"Ücretsiz denemeyi başlat",pw_cta:"Premium'a geç",pw_cta_plus:"Plus'a geç",pw_cta_up:"Premium'a yükselt",pw_cta_disc:"İndirimli fiyatla başla",pw_cta_life:"Ömür boyu al · {p}",
+  pw_cta_trial:"{n} gün ücretsiz başlat",pw_cta:"Abone ol · {p}{per}",pw_cta_plus:"Plus'a abone ol · {p}{per}",pw_cta_up:"Premium'a yükselt · {p}{per}",pw_cta_disc:"İndirimli abone ol · {i}",pw_cta_life:"Ömür boyu al · {p}",
   pw_fine_life:"{p} tek seferlik ödeme; abonelik değildir, otomatik yenilenmez. Premium, uygulama sunulduğu sürece bu Google hesabında açık kalır.",
   pw_free_go:"Reklamlı ücretsiz devam et",pw_later:"Şimdi değil",pw_disc_no:"Hayır teşekkürler, reklamlı devam et",
-  pw_fine_trial:"{n} gün ücretsiz, sonra {p}{per}. Şimdi ödeme yok. Deneme bitmeden Google Play > Abonelikler'den iptal edersen ücret alınmaz.",pw_fine:"{p}{per}, otomatik yenilenir. İstediğin an Google Play > Abonelikler'den iptal edebilirsin.",pw_fine_intro:"İlk ay {i}, sonra {p}{per}. İstediğin an Google Play > Abonelikler'den iptal edebilirsin.",pw_fair:"Sınırsız tarama, günde {n} taramalık adil kullanım sınırına tabidir.",terms:"Kullanım koşulları",aic_h:"Fotoğrafın nereye gidiyor?",aic_s:"Yapay zekâ taramasında seçtiğin fotoğraf ya da yazdığın metin, analiz için Google'ın Gemini yapay zekâsına, yurt dışındaki sunuculara gönderilir.",aic_1:"Yalnızca o tarama için seçtiğin fotoğraf ya da metin gider; adın, yaşın ve kilon gönderilmez.",aic_2:"Buzdolabı önerilerinde beslenme tercihin (ör. vejetaryen) ve kaçındığın besinler de gönderilir.",aic_3:"Fotoğraflarını biz saklamayız. Sonuçlar tahmindir, tıbbi tavsiye değildir.",aic_ok:"Kabul ediyorum, devam et",aic_no:"Vazgeç",aic_off:"Yapay zekâ onayımı geri al",aic_off_done:"Onay geri alındı. Sonraki taramada yeniden sorulur.",
+  pw_fine_trial:"{n} gün ücretsiz. Deneme bitince {p}{per} otomatik olarak çekilir ve iptal edene kadar her dönem yenilenir. Deneme bitmeden Google Play > Abonelikler'den iptal edersen ücret alınmaz.",pw_fine:"{p}{per}. İptal edene kadar otomatik olarak yenilenir; istediğin an Google Play > Abonelikler'den iptal edebilirsin.",pw_fine_intro:"İlk ay {i}, sonra {p}{per}. İptal edene kadar otomatik olarak yenilenir; istediğin an Google Play > Abonelikler'den iptal edebilirsin.",pw_fair:"Sınırsız tarama, günde {n} taramalık adil kullanım sınırına tabidir.",terms:"Kullanım koşulları",aic_h:"Fotoğrafın nereye gidiyor?",aic_s:"Yapay zekâ taramasında seçtiğin fotoğraf ya da yazdığın metin, analiz için Google'ın Gemini yapay zekâsına, yurt dışındaki sunuculara gönderilir.",aic_1:"Yalnızca o tarama için seçtiğin fotoğraf ya da metin gider; adın, yaşın ve kilon gönderilmez.",aic_2:"Buzdolabı önerilerinde beslenme tercihin (ör. vejetaryen) ve kaçındığın besinler de gönderilir.",aic_3:"Fotoğraflarını biz saklamayız. Sonuçlar tahmindir, tıbbi tavsiye değildir.",aic_ok:"Kabul ediyorum, devam et",aic_no:"Vazgeç",aic_off:"Yapay zekâ onayımı geri al",aic_off_done:"Onay geri alındı. Sonraki taramada yeniden sorulur.",
   pw_trust1:"🔒 Google Play ile güvenli ödeme",pw_trust2:"İstediğin an iptal",pw_trust_life:"Abonelik yok, yenileme yok",pw_restore:"Satın alımları geri yükle",pw_privacy:"Gizlilik",
   pw_cmp:"Özellik",pw_free:"Ücretsiz",pw_pro:"Premium",f_menu:"Günlük menü ve tarifler",f_diary:"Kalori günlüğü ve ilerleme",f_scan:"Fotoğraftan kalori",f_fridge:"Buzdolabından tarif",f_label:"Etiket okuma",f_reroll:"Menü değiştirme",f_ads:"Reklamlar",f_scan_free:"3 deneme + videoyla",unlimited:"Sınırsız",f_reroll_free:"Günde 2 + videoyla",f_ads_free:"Var",f_ads_pro:"Yok",
   pw_loading:"Fiyatlar yükleniyor…",pw_unavail:"Fiyatlar şu an alınamadı. İnternet bağlantını kontrol et.",
@@ -2152,7 +2189,7 @@ function restorePurchases(){if(gmHas("restorePurchases")){toast(tx("restoring"))
 function manageSubs(){if(gmHas("manageSubscription")){try{GMApp.manageSubscription()}catch(e){}}}
 window.onPremium=function(active,state){
  subRead();state=String(state||"");
- if(state==="purchased"){fx("success");if(OB.mode==="pay")obGo("paydone");else celebrate(tx(SUB.lifetime?"pw_done_h_life":SUB.tier==="plus"?"pw_done_h_plus":"pw_done_h"))}
+ if(state==="purchased"){fx("success");if(SUB.trialActive&&gmHas("askNotifications"))setTimeout(function(){try{GMApp.askNotifications()}catch(e){}},1500);if(OB.mode==="pay")obGo("paydone");else celebrate(tx(SUB.lifetime?"pw_done_h_life":SUB.tier==="plus"?"pw_done_h_plus":"pw_done_h"))}
  else if(state==="pending"){toast(tx("pw_pending"));OB.busy=false;if(OB.mode==="pay")obRender()}
  else if(state==="restored"){OB.busy=false;toast(active?tx("restored"):tx("restore_none"));if(OB.mode==="pay"){if(active){OB.bought="";obGo("paydone")}else obRender()}}
  else if(state==="restorefail"){OB.busy=false;toast(tx("restore_fail"));if(OB.mode==="pay")obRender()}
@@ -2203,20 +2240,18 @@ function celebrate(msg){
 /* ---------- AI: Firebase AI Logic (Gemini) over REST, protected by App Check ---------- */
 var AIM=["gemini-4-hydrogen","gemini-3.8-flash","gemini-3.5-flash-lite"];
 var AIH="https://firebasevertexai.googleapis.com/v1beta/projects/"+CLOUD.projectId+"/models/";
+var SELLER={name:"",addr:"",tel:""},CONTACT_MAIL="kavrakstudio@gmail.com";
 var AI_FREE=3,AI_ADS_DAY=3,AI_PRO_DAY=120;
 // Free users can use Premium features by watching VIDS_PER_UNLOCK rewarded videos for each unlock.
-// ---- recipe photos (Unsplash). Only built-in recipes; a user's own recipe never borrows a stock photo.
+// ---- recipe photos: free-licence Unsplash photos bundled with the app as img/u-<photo id>.webp (made by the site's
+// photo workflow), so showing a recipe sends nothing to Unsplash. Only built-in recipes; a user's own recipe never borrows a stock photo.
 var PH_UTM="?utm_source=gunun_menusu&utm_medium=referral";
 function phOf(r){return r&&!r.mine&&!r.cm&&PH[r.n]||null}
-// Sharp on every screen: the WebView picks the smallest width that covers the box at the phone's pixel density.
-var PH_W=[240,360,540,720,1080,1440],PH_HW=[640,960,1280,1600],PH_SIZES="";
-var PH_SZ_LIST="(min-width:720px) 30vw, calc(50vw - 21px)",PH_SZ_FEAT="(min-width:720px) 960px, calc(100vw - 32px)",PH_SZ_ROW="(max-width:719px) 80px, 30vw";
-function phSrc(p,w,h){return"https://images.unsplash.com/photo-"+p[0]+"?w="+w+"&h="+h+"&fit=crop&q=75&auto=format"}
-function phSet(p,ws,ratio){return ws.map(function(w){return phSrc(p,w,Math.round(w*ratio))+" "+w+"w"}).join(", ")}
-function phImg(r){var p=phOf(r);if(!p)return"";var ratio=PH_SIZES===PH_SZ_FEAT?0.625:2/3;
- return'<img class="ph" src="'+phSrc(p,720,Math.round(720*ratio))+'" srcset="'+phSet(p,PH_W,ratio)+'" sizes="'+(PH_SIZES||PH_SZ_LIST)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'}
+var PH_SIZES="",PH_SZ_LIST="list",PH_SZ_FEAT="feat",PH_SZ_ROW="row";
+function phSrc(p){return"img/u-"+p[0]+".webp"}
+function phImg(r){var p=phOf(r);if(!p)return"";return'<img class="ph" src="'+phSrc(p)+'" alt="" loading="lazy" decoding="async">'}
 function phHero(r){var p=phOf(r);if(!p)return"";
- return'<figure class="shph"><span class="emo" aria-hidden="true">'+dishEmoji(r)+'</span><img class="ph" src="'+phSrc(p,960,600)+'" srcset="'+phSet(p,PH_HW,0.625)+'" sizes="(min-width:720px) 600px, 100vw" alt="'+esc(r.n)+'" decoding="async" referrerpolicy="no-referrer">'+
+ return'<figure class="shph"><span class="emo" aria-hidden="true">'+dishEmoji(r)+'</span><img class="ph" src="'+phSrc(p)+'" alt="'+esc(r.n)+'" decoding="async">'+
   '<figcaption>'+tx("ph_by")+' <a href="https://unsplash.com/@'+encodeURIComponent(p[2])+PH_UTM+'" target="_blank" rel="noopener">'+esc(p[1])+'</a> / <a href="https://unsplash.com/'+PH_UTM+'" target="_blank" rel="noopener">Unsplash</a></figcaption></figure>'}
 document.addEventListener("load",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("ph"))t.classList.add("on")},true);
 document.addEventListener("error",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("ph")){var f=t.closest(".shph");if(f)f.classList.add("noimg");t.remove()}},true);
@@ -2471,25 +2506,43 @@ function listTools(){return peopleRow()+budHTML()}
 /* ---------- Google account: nickname, avatar and cloud backup ---------- */
 // The Google name and photo are never read or stored; only a Google ID token is exchanged for a Firebase identity
 // that is linked to the anonymous one. Backup = one private document users/{uid}, only that person can read or write it.
+// Health-related profile fields; backed up only with their own explicit consent (KVKK m.6).
+var ACC_HEALTH=["goal","h","w","sw","tw","pace","act","diet","avoid","kcal","p","c","f","man","done"];
+var acctPend=null;
 var ACC_KEYS={"gl2-prof":1,"gl2-favs":1,"gl2-done":1,"gl2-list":1,"gl2-mine":1,"gl2-set":1,"gl2-log":1,"gl2-wt":1,"gl2-people":1,"gl2-bud":1};
 var acctBusy=false,acctTimer=0,acctDelArm=false,acctRestoreAsk=false;
 function acctOn(){var a=LS.get("gl2-acc",null);return!!(a&&a.on)}
 function acctReady(){try{return!!(cloudOn&&window.GMApp&&GMApp.googleReady&&GMApp.googleSignIn&&GMApp.googleReady())}catch(e){return false}}
 function acctAuthor(){return acctOn()&&PROF.nick?(PROF.av+" "+PROF.nick).slice(0,30):""}
 function acctObj(){
- var lg=lgAll(),log={};
- Object.keys(lg).forEach(function(k){if(Array.isArray(lg[k]))log[k]=lg[k].map(function(e){var c={};for(var x in e)if(x!=="img")c[x]=e[x];return c})});
- return{app:"gunun-menusu",v:2,at:new Date().toISOString(),favs:LS.get("gl2-favs",[]),list:LS.get("gl2-list",[]),done:LS.get("gl2-done",[]),mine:LS.get("gl2-mine",[]).map(function(r){var c={};for(var x in r)if(x!=="img")c[x]=r[x];return c}),set:LS.get("gl2-set",{}),prof:PROF,log:log,wt:wtAll(),ppl:peopleGet(),bud:budGet()}}
+ var A=LS.get("gl2-acc",{})||{},hp=!!A.h,prof={},log={};
+ for(var k in PROF)if(hp||ACC_HEALTH.indexOf(k)<0)prof[k]=PROF[k];
+ if(hp){var lg=lgAll();Object.keys(lg).forEach(function(k){if(Array.isArray(lg[k]))log[k]=lg[k].map(function(e){var c={};for(var x in e)if(x!=="img")c[x]=e[x];return c})})}
+ return{app:"gunun-menusu",v:3,hp:hp,at:new Date().toISOString(),favs:LS.get("gl2-favs",[]),list:LS.get("gl2-list",[]),done:LS.get("gl2-done",[]),mine:LS.get("gl2-mine",[]).map(function(r){var c={};for(var x in r)if(x!=="img")c[x]=r[x];return c}),set:LS.get("gl2-set",{}),prof:prof,log:log,wt:hp?wtAll():[],ppl:peopleGet(),bud:budGet()}}
 function acctBlob(){
  var o=acctObj(),s=JSON.stringify(o);
  if(s.length>650000){var ks=Object.keys(o.log).sort();while(ks.length>30&&s.length>650000){delete o.log[ks.shift()];s=JSON.stringify(o)}}
  return s.length>650000?"":s}
-function acctPush(){
+function acctPush(retried){
  if(!acctOn()||!cloudOn)return Promise.resolve(false);
  var s=acctBlob();if(!s)return Promise.resolve(false);
- return getToken().then(function(a){return fetch(FSB+"/users/"+a.uid+"?updateMask.fieldPaths=blob&updateMask.fieldPaths=at",{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+a.id},body:JSON.stringify({fields:{blob:{stringValue:s},at:{timestampValue:new Date().toISOString()}}})})})
-  .then(function(r){if(!r.ok)throw r.status;var A=LS.get("gl2-acc",{on:1});A.sync=Date.now();LS.set("gl2-acc",A);return true})
+ var A=LS.get("gl2-acc",{})||{};
+ return getToken().then(function(a){return fetch(FSB+"/users/"+a.uid+"?updateMask.fieldPaths=blob&updateMask.fieldPaths=at&updateMask.fieldPaths=hp&updateMask.fieldPaths=ht",{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+a.id},
+   body:JSON.stringify({fields:{blob:{stringValue:s},at:{timestampValue:new Date().toISOString()},hp:{booleanValue:!!A.h},ht:{integerValue:String(+A.ht||0)}}})})})
+  .then(function(r){
+   // 403: another device changed the health consent later than this one; take it over and try once more
+   if(r.status===403&&!retried)return acctConsentSync().then(function(){return acctPush(true)});
+   if(!r.ok)throw r.status;var A2=LS.get("gl2-acc",{on:1});A2.sync=Date.now();LS.set("gl2-acc",A2);return true})
   .catch(function(){return false})}
+// The health-data consent belongs to the account: the newest decision (ht) on any device wins.
+function acctAdopt(f){
+ if(!f)return false;var ht=+(f.ht&&f.ht.integerValue)||0,hp=!!(f.hp&&f.hp.booleanValue),A=LS.get("gl2-acc",null);
+ if(!A||ht<=(+A.ht||0))return false;var was=!!A.h;A.h=hp;A.ht=ht;LS.set("gl2-acc",A);
+ if(hp&&!was)toast(tx("acc_health_kept"));return true}
+function acctConsentSync(){
+ if(!acctOn()||!cloudOn)return Promise.resolve(false);
+ return getToken().then(function(a){return fetch(FSB+"/users/"+a.uid+"?mask.fieldPaths=hp&mask.fieldPaths=ht",{headers:{"Authorization":"Bearer "+a.id}})})
+  .then(function(r){return r.ok?r.json():null}).then(function(j){return acctAdopt(j&&j.fields)}).catch(function(){return false})}
 function pushSoon(){clearTimeout(acctTimer);acctTimer=setTimeout(function(){acctTimer=0;acctPush()},5000)}
 (function(){var raw=LS.set;LS.set=function(k,v){raw(k,v);if(ACC_KEYS[k]&&acctOn())pushSoon()}})();
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&acctTimer){clearTimeout(acctTimer);acctTimer=0;acctPush()}});
@@ -2503,7 +2556,10 @@ function acctApply(o){
  (Array.isArray(o.list)?o.list:[]).forEach(function(g){if(g&&typeof g.n==="string"&&Array.isArray(g.it)&&!l.some(function(x){return x.n===g.n}))l.push({n:g.n.slice(0,80),it:g.it.filter(function(i){return i&&typeof i.t==="string"}).map(function(i){return{t:i.t.slice(0,200),c:i.c?1:0}})})});LS.set("gl2-list",l);
  var m=LS.get("gl2-mine",[]),have={};m.forEach(function(r){have[r.k]=1});
  (Array.isArray(o.mine)?o.mine:[]).forEach(function(r){if(r&&typeof r.n==="string"&&Array.isArray(r.il)&&Array.isArray(r.st)&&TYPES[r.g]&&!have[r.k]){r.k=r.k||Date.now()+Math.random();r.m=Math.max(1,Math.min(600,parseInt(r.m,10)||20));m.push(r)}});LS.set("gl2-mine",m);
- if(o.prof&&typeof o.prof==="object"){var lp=LS.get("gl2-prof",null);if(!lp||!lp.done){if(o.prof.done)LS.set("gl2-prof",o.prof)}else if(!lp.nick&&o.prof.nick){lp.nick=String(o.prof.nick).slice(0,20);lp.av=o.prof.av;LS.set("gl2-prof",lp)}}
+ if(o.prof&&typeof o.prof==="object"){var lp=LS.get("gl2-prof",null)||{};
+  // a full profile (backed up with health consent) fills an unfinished one; otherwise only name, nickname and avatar
+  if(!lp.done&&o.prof.done)LS.set("gl2-prof",o.prof);
+  else{var pc=false;["name","nick","av"].forEach(function(k){if(!lp[k]&&typeof o.prof[k]==="string"&&o.prof[k]){lp[k]=String(o.prof[k]).slice(0,k==="name"?40:20);pc=true}});if(pc)LS.set("gl2-prof",lp)}}
  if(o.set&&typeof o.set==="object"&&localStorage.getItem("gl2-set")===null)LS.set("gl2-set",o.set);
  if(o.log&&typeof o.log==="object"&&!Array.isArray(o.log)){var cl=lgAll();Object.keys(o.log).forEach(function(k){if(/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(o.log[k])&&!(cl[k]&&cl[k].length))cl[k]=o.log[k].filter(function(e){return e&&typeof e.n==="string"})});LS.set("gl2-log",cl)}
  if(Array.isArray(o.wt)){var w=wtAll(),hd={};w.forEach(function(x){hd[x.d]=1});o.wt.forEach(function(x){if(x&&typeof x.d==="string"&&x.w>0&&!hd[x.d])w.push(x)});LS.set("gl2-wt",w)}
@@ -2512,7 +2568,7 @@ function acctApply(o){
  return snap()!==before}
 function acctPull(){
  return getToken().then(function(a){return fetch(FSB+"/users/"+a.uid,{headers:{"Authorization":"Bearer "+a.id}})}).then(function(r){if(r.status===404)return null;if(!r.ok)throw r.status;return r.json()})
-  .then(function(j){var s=j&&j.fields&&j.fields.blob&&j.fields.blob.stringValue,o=null;try{o=s?JSON.parse(s):null}catch(e){}return acctApply(o)})}
+  .then(function(j){acctAdopt(j&&j.fields);var s=j&&j.fields&&j.fields.blob&&j.fields.blob.stringValue,o=null;try{o=s?JSON.parse(s):null}catch(e){}return acctApply(o)})}
 function acctDone(changed,msg){
  acctBusy=false;toast(msg);
  return acctPush().then(function(){if(changed){setTimeout(function(){location.reload()},900)}else refreshSettings()})}
@@ -2525,17 +2581,30 @@ function acctLink(gt){
   .then(function(j){
    if(!j||!j.idToken||!j.localId)throw 0;
    LS.set("gl2-auth",{id:j.idToken,rt:j.refreshToken,uid:j.localId,exp:Date.now()+(+j.expiresIn||3600)*1000});
-   LS.set("gl2-acc",{on:1,at:Date.now()});
+   LS.set("gl2-acc",{on:1,at:Date.now(),c:acctPend&&acctPend.t||Date.now(),h:!!(acctPend&&acctPend.h),ht:acctPend&&acctPend.h?Date.now():0});acctPend=null;
    return acctPull()})
   .then(function(ch){return acctDone(ch,tx("acc_in"))})
   .catch(function(){acctBusy=false;toast(tx("acc_fail"));refreshSettings()})}
 window.gmGoogle=function(ok,v){
  if(!ok){acctBusy=false;if(v!=="cancel")toast(tx(v==="off"?"acc_off":"acc_fail"));refreshSettings();return}
  acctLink(String(v||""))};
-function acctSignIn(){if(acctBusy)return;if(!acctReady()){toast(tx("acc_off"));return}acctBusy=true;refreshSettings();try{GMApp.googleSignIn()}catch(e){acctBusy=false;toast(tx("acc_fail"));refreshSettings()}}
+function acctConsentHTML(healthOnly){
+ return'<p class="desc lead2">'+tx(healthOnly?"accc_h_s":"accc_s")+'</p>'+(healthOnly?'':'<ul class="tips"><li>'+tx("accc_1")+'</li><li>'+tx("accc_2")+'</li><li>'+tx("accc_3")+'</li></ul><label class="cbox"><input type="checkbox" id="accc-x"> <span>'+tx("accc_x")+'</span></label>')+
+  '<label class="cbox"><input type="checkbox" id="accc-h"> <span>'+tx(healthOnly?"accc_hx1":"accc_hx")+'</span></label><p class="err" id="accc-err" role="alert"></p>'+
+  '<div class="row mt"><button class="btn pri k-olive" data-acccgo="'+(healthOnly?"h":"x")+'">'+tx(healthOnly?"accc_h_go":"accc_go")+'</button><button class="btn" data-acctback>'+tx("aic_no")+'</button></div><p class="fine">'+legalLinks()+'</p>'}
+function acctSignIn(){if(acctBusy)return;if(!acctReady()){toast(tx("acc_off"));return}shOpen(tx("acc_h"),tx("accc_t"),acctConsentHTML(false))}
+function acctGo(kind){
+ var x=$("accc-x"),hh=$("accc-h"),er=$("accc-err");
+ if(kind==="h"){if(!hh||!hh.checked){if(er)er.textContent=tx("accc_need_h");return}var A=LS.get("gl2-acc",{})||{};A.h=true;A.ht=Date.now();LS.set("gl2-acc",A);acctPush();toast(tx("acc_health_added"));openSettings();return}
+ if(!x||!x.checked){if(er)er.textContent=tx("accc_need");return}
+ acctPend={t:Date.now(),h:!!(hh&&hh.checked)};acctBusy=true;openSettings();
+ try{GMApp.googleSignIn()}catch(e){acctBusy=false;acctPend=null;toast(tx("acc_fail"));refreshSettings()}}
+function acctHealthOff(){var A=LS.get("gl2-acc",{})||{};A.h=false;A.ht=Date.now();LS.set("gl2-acc",A);acctPush().then(function(ok){toast(tx(ok?"acc_health_removed":"acc_fail"));refreshSettings()})}
 function acctOut(){try{localStorage.removeItem("gl2-acc");localStorage.removeItem("gl2-auth")}catch(e){}acctDelArm=false;toast(tx("acc_out"));setTimeout(function(){location.reload()},700)}
 function acctDelete(){
- getToken().then(function(a){return fetch(FSB+"/users/"+a.uid,{method:"DELETE",headers:{"Authorization":"Bearer "+a.id}})}).then(function(r){if(!r.ok&&r.status!==404)throw r.status;acctDelArm=false;toast(tx("acc_deleted"));refreshSettings()}).catch(function(){toast(tx("acc_fail"))})}
+ // Deleting the backup also withdraws the consent: the account is signed out here so nothing is uploaded again.
+ getToken().then(function(a){return fetch(FSB+"/users/"+a.uid,{method:"DELETE",headers:{"Authorization":"Bearer "+a.id}})}).then(function(r){if(!r.ok&&r.status!==404)throw r.status;
+  acctDelArm=false;clearTimeout(acctTimer);acctTimer=0;try{localStorage.removeItem("gl2-acc");localStorage.removeItem("gl2-auth")}catch(e){}toast(tx("acc_deleted"));setTimeout(function(){location.reload()},900)}).catch(function(){toast(tx("acc_fail"))})}
 function acctNickSave(){
  var el=$("acc-nick"),v=String(el&&el.value||"").trim().replace(/\s+/g," ");
  if(!/^[\p{L}\p{N} ._-]{2,20}$/u.test(v)||/^(https?|www)/i.test(v)){toast(tx("acc_nick_bad"));return}
@@ -2550,9 +2619,32 @@ function acctHTML(){
   '<label for="acc-nick" class="fine">'+tx("acc_nick")+'</label><div class="budrow"><input class="inp" id="acc-nick" maxlength="20" autocomplete="off" value="'+esc(PROF.nick)+'" placeholder="'+esc(tx("acc_nick_ph"))+'"><button class="btn" data-accnick>'+tx("acc_save")+'</button></div>'+
   '<p class="fine">'+tx("acc_nick_s")+'</p></div>'+
   '<div class="srow col"><div class="row"><button class="btn" data-acctsync>'+tx("acc_sync")+'</button>'+(acctRestoreAsk?'<button class="btn pri k-olive" data-acctrestore-yes>'+tx("acc_restore_yes")+'</button>':'<button class="btn" data-acctrestore>'+tx("acc_restore")+'</button>')+'</div></div>'+
+  '<div class="srow col"><div class="sl"><b>'+tx("acc_health")+'</b><small>'+tx(A.h?"acc_health_on":"acc_health_off")+'</small></div><div class="row"><button class="btn" data-acchealth>'+tx(A.h?"acc_health_stop":"acc_health_start")+'</button></div></div>'+
   '<div class="srow col"><div class="row"><button class="btn" data-acctout>'+tx("acc_signout")+'</button>'+(acctDelArm?'<button class="btn pri k-red" data-acctdel-yes>'+tx("acc_del_yes")+'</button>':'<button class="btn" data-acctdel>'+tx("acc_del")+'</button>')+'</div></div></div>';
  return h}
-if(acctOn())pushSoon();
+if(acctOn())acctConsentSync().then(function(){pushSoon()});
+
+/* ---------- ad personalisation (KVKK açık rıza) ---------- */
+// Undecided or "n" = non-personalised ads (npa=1 on every AdMob request); "y" only after the person picked it.
+function adpGet(){var v=LS.get("gl2-adp","");return v==="y"||v==="n"?v:""}
+function adpSync(){try{if(adsHas("setPersonalized"))GMAds.setPersonalized(adpGet()==="y")}catch(e){}}
+function adpAsk(){
+ shOpen(tx("adp_kick"),tx("adp_h"),'<p class="desc lead2">'+tx("adp_s")+'</p><ul class="tips"><li>'+tx("adp_1")+'</li><li>'+tx("adp_2")+'</li><li>'+tx("adp_3")+'</li></ul>'+
+  '<div class="adpbtns"><button class="btn" data-adp="y">'+tx("adp_yes")+'</button><button class="btn" data-adp="n">'+tx("adp_no")+'</button></div><p class="fine">'+legalLinks()+'</p>')}
+function adpMaybeAsk(){if(adpGet()||!adsHas("setPersonalized")||noAds()||LS.get("gl2-adpasked",0))return;LS.set("gl2-adpasked",Date.now());setTimeout(function(){if(!isModalOpen()&&OB.mode==="")adpAsk()},2500)}
+function adpHTML(){if(!adsHas("setPersonalized")||noAds())return"";var v=adpGet()||"n";
+ return'<h4>'+tx("adp_set_h")+'</h4><div class="set"><div class="srow col"><div class="sl"><small>'+tx("adp_set_s")+'</small></div><div class="chips" role="group" aria-label="'+esc(tx("adp_set_h"))+'"><button data-adpset="y" aria-pressed="'+(v==="y")+'">'+tx("adp_y_s")+'</button><button data-adpset="n" aria-pressed="'+(v==="n")+'">'+tx("adp_n_s")+'</button></div></div></div>'}
+function legalHTML(){
+ return'<h4>'+tx("legal_h")+'</h4><div class="set"><div class="srow col"><div class="sl"><small>'+(SELLER.name?esc(tx("legal_who",{n:[SELLER.name,SELLER.addr,SELLER.tel].filter(Boolean).join(", ")}))+'<br>':'')+tx("legal_mail")+' <a class="slink" href="mailto:'+CONTACT_MAIL+'">'+CONTACT_MAIL+'</a></small></div><p class="fine">'+legalLinks()+' · <a class="slink" href="'+TERMS_URL+'#bildirim" target="_blank" rel="noopener">'+tx("legal_report")+'</a></p></div></div>'}
+/* ---------- shared recipes: server-side hiding + report reasons ---------- */
+// Recipes with 3 reports are not served at all (firestore.rules); ordered query needs the (reports, createdAt) index,
+// the plain one works without it.
+function cmQuery(ordered){
+ var q={structuredQuery:{from:[{collectionId:"recipes"}],where:{fieldFilter:{field:{fieldPath:"reports"},op:"LESS_THAN",value:{integerValue:"3"}}},limit:300}};
+ if(ordered)q.structuredQuery.orderBy=[{field:{fieldPath:"reports"},direction:"ASCENDING"},{field:{fieldPath:"createdAt"},direction:"DESCENDING"}];
+ return fetch(FSB+":runQuery",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(q)}).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+var RP_WHY=["telif","uygunsuz","kisisel","spam","diger"];
+function rpReasons(id){return'<div class="rpr" role="group" aria-label="'+esc(tx("rp_h"))+'"><span class="rprh">'+tx("rp_h")+'</span>'+RP_WHY.map(function(k){return'<button class="btn sm" data-rpr="'+k+'|'+id+'">'+tx("rp_"+k)+'</button>'}).join("")+'</div>'}
 
 function prefWarn(r){var c=conflicts(r);return c.length?'<p class="pwarn">⚠️ '+tx("pref_warn")+': '+esc(c.join(", "))+'</p>':''}
 function fitChip(hid){if(!hasPrefs())return"";return'<div class="fitrow"><button class="fitc" data-fit aria-pressed="'+fitOnly+'">✓ '+tx("fit_only")+'</button>'+(hid&&fitOnly?'<small>'+tx("fit_hidden",{n:hid})+'</small>':'')+'</div>'}
@@ -2812,7 +2904,7 @@ function phoneMock(){
 function obWelcome(){
  return'<div class="obbody obin">'+
   '<div class="wl-hero" aria-hidden="true">'+phoneMock()+'</div><h1 class="obq wl-h" id="obt">'+tx("wl_h")+'</h1><p class="obs">'+tx("wl_s")+'</p></div>'+
-  '<div class="obfoot"><button class="obcta" data-obgo="tour">'+tx("wl_cta")+'</button><button class="oblink" data-obskipall>'+tx("wl_skip")+'</button></div>'}
+  '<div class="obfoot"><button class="obcta" data-obgo="tour">'+tx("wl_cta")+'</button><button class="oblink" data-obskipall>'+tx("wl_skip")+'</button><p class="wlpriv">'+tx("wl_priv")+' <a class="slink" href="'+PRIVACY_URL+'" target="_blank" rel="noopener">'+tx("wl_priv_l")+'</a></p></div>'}
 function obTour(){
  var i=OB.i,dots='<div class="dots" aria-hidden="true">'+[0,1,2].map(function(j){return'<i'+(j===i?' class="on"':'')+'></i>'}).join("")+'</div>',body="";
  if(i===0){var pk=menuPicks().slice(0,3);
@@ -2992,12 +3084,15 @@ function pwHTML(){
  h+=perksList(sel,disc);
  if(!S.tolife)h+=cmpTable(!!(plusSold()));
  h+='<div class="trust"><span>'+tx("pw_trust1")+'</span><span>'+tx(sel.life?"pw_trust_life":"pw_trust2")+'</span></div>';
- var fine;
- if(sel.life)fine=tx("pw_fine_life",{p:sel.price});
- else{var pp=sel.price,pr=" "+perTxt(sel.per);fine=sel.trial&&!disc?tx("pw_fine_trial",{n:sel.trial,p:pp,per:pr}):sel.intro?tx("pw_fine_intro",{i:sel.intro.price,p:pp,per:pr}):tx("pw_fine",{p:pp,per:pr})}
- fine+=" "+tx("pw_fair",{n:AI_PRO_DAY});
- var cta=sel.life?tx("pw_cta_life",{p:sel.price}):disc?tx("pw_cta_disc"):sel.trial?tx("pw_cta_trial"):sel.tier==="plus"?tx("pw_cta_plus"):S.upg?tx("pw_cta_up"):tx("pw_cta");
- return pwShell(h,'<button class="obcta" data-pwbuy'+(OB.busy?' disabled':'')+'>'+(OB.busy?'<span class="spin sm" aria-hidden="true"></span>':'')+esc(cta)+'</button><p class="pwfine">'+esc(fine)+' '+legalLinks()+'</p>')}
+ var pp=sel.price,pr=sel.life?"":" "+perTxt(sel.per),fine;
+ if(sel.life)fine=tx("pw_fine_life",{p:pp});
+ else fine=sel.trial&&!disc?tx("pw_fine_trial",{n:sel.trial,p:pp,per:pr}):sel.intro?tx("pw_fine_intro",{i:sel.intro.price,p:pp,per:pr}):tx("pw_fine",{p:pp,per:pr});
+ var cta=sel.life?tx("pw_cta_life",{p:pp}):disc&&sel.intro?tx("pw_cta_disc",{i:sel.intro.price}):sel.trial&&!disc?tx("pw_cta_trial",{n:sel.trial}):sel.tier==="plus"?tx("pw_cta_plus",{p:pp,per:pr}):S.upg?tx("pw_cta_up",{p:pp,per:pr}):tx("pw_cta",{p:pp,per:pr});
+ // Mesafeli Sözleşmeler Yönetmeliği m.6/5 and m.8/1: just before the order, the main terms, the seller, the price,
+ // the withdrawal rule and that confirming means paying.
+ return pwShell(h,'<p class="pwfine">'+esc(fine)+'</p><button class="obcta" data-pwbuy'+(OB.busy?' disabled':'')+'>'+(OB.busy?'<span class="spin sm" aria-hidden="true"></span>':'')+esc(cta)+'</button>'+
+  '<p class="pwlegal">'+esc(tx("pw_oblig"))+' '+esc(tx("pw_cayma"))+' '+esc(tx("pw_fair",{n:AI_PRO_DAY}))+(SELLER.name?' '+esc(tx("pw_seller",{n:SELLER.name})):'')+
+  '<br>'+legalLinks()+' · <a class="slink" href="'+TERMS_URL+'#onbilgi" target="_blank" rel="noopener">'+tx("pw_preinfo")+'</a></p>')}
 function optCard(v,on,o){
  var kind=v.life?"life":v.tier==="plus"?"plus":"sub",disc=o.disc,top="",line="",badge="",good="",bad="",name,note,small,price;
  if(kind==="life"){
@@ -3165,6 +3260,12 @@ document.addEventListener("click",function(e){
  if(t.closest("[data-budadd]")){var sv=budRead("s");if(!sv){toast(tx("bud_bad"));return}var so=budGet();so.s=Math.round((so.s+sv)*100)/100;budSave(so);toast(tx("bud_added"));render();return}
  if(t.closest("[data-budedit]")){budEdit=true;render();return}
  if(t.closest("[data-budnew]")){var no=budGet();no.s=0;budSave(no);toast(tx("bud_reset"));render();return}
+ if((el=t.closest("[data-adp]"))){LS.set("gl2-adp",el.dataset.adp==="y"?"y":"n");adpSync();toast(tx(el.dataset.adp==="y"?"adp_on":"adp_off"));closeRecipe();return}
+ if((el=t.closest("[data-adpset]"))){LS.set("gl2-adp",el.dataset.adpset==="y"?"y":"n");adpSync();refreshSettings();return}
+ if((el=t.closest("[data-acccgo]"))){acctGo(el.dataset.acccgo);return}
+ if(t.closest("[data-acctback]")){acctPend=null;openSettings();return}
+ if(t.closest("[data-acchealth]")){var AH=LS.get("gl2-acc",{})||{};if(AH.h)acctHealthOff();else shOpen(tx("acc_h"),tx("accc_h_t"),acctConsentHTML(true));return}
+ if((el=t.closest("[data-rpr]"))){var rq=el.dataset.rpr.split("|"),rr=D[+rq[1]];if(!rr||RP_WHY.indexOf(rq[0])<0)return;Array.prototype.forEach.call(el.parentNode.querySelectorAll("button"),function(b){b.disabled=true});reportCm(rr,rq[0]).then(function(){toast(tx("rp_done"));setTimeout(function(){location.reload()},900)});return}
  if(t.closest("[data-acctin]")){acctSignIn();return}
  if((el=t.closest("[data-av]"))){if(AVS.indexOf(el.dataset.av)>-1){PROF.av=el.dataset.av;profSave();refreshSettings()}return}
  if(t.closest("[data-accnick]")){acctNickSave();return}
@@ -3228,8 +3329,9 @@ document.addEventListener("input",function(e){var t=e.target;if(t&&t.id==="pg"&&
 
 /* ---------- boot ---------- */
 function gmBoot(){
- ensureFab();subRead();
+ ensureFab();subRead();adpSync();
  if(!LS.get("gl2-onboarded",false)&&!PROF.done){obOpen("welcome",{from:"welcome"});return}
+ adpMaybeAsk();
  if(OB.mode==="")try{if(adsHas("overlay"))GMAds.overlay(false)}catch(e){}}
 
 applyNut();

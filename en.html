@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="gm-build" content="202612171626">
+<meta name="gm-build" content="202612181219">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F9FA">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
@@ -853,6 +853,20 @@ body.trk .hero h1{font-size:24px}
 .cardart,.shph{background:radial-gradient(ellipse 60% 70% at 50% 46%,rgba(255,255,255,.62),rgba(255,255,255,0) 70%),var(--t)}
 :root[data-theme=dark] .cardart,:root[data-theme=dark] .shph{background:radial-gradient(ellipse 60% 70% at 50% 46%,rgba(255,255,255,.08),rgba(255,255,255,0) 70%),var(--t)}
 .slots .feat .cardart .emo,.shph .emo{filter:drop-shadow(0 10px 12px rgba(0,0,0,.18))}
+
+/* shopping: household size + weekly market budget */
+.bud,.pplbox{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 14px 12px;margin:14px 0}
+.budh,.pplh{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.budh b,.pplh b{font:700 15px Inter,sans-serif;color:var(--ink)}
+.budh small,.pplh small{font-size:13px;color:var(--mute);line-height:1.4}
+.budbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.budbar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .3s}
+.bud.over .budbar i{background:var(--red)}.bud.over .budh small{color:var(--red);font-weight:600}
+.budn{font-size:13px;color:var(--mute);margin:8px 0 10px}
+.budrow{display:flex;gap:8px}.budrow .inp{flex:1;min-width:0}
+.budfoot{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:13px}
+.pplbox .chips{margin:0;flex-wrap:wrap;overflow:visible}
+@media (prefers-reduced-motion:reduce){.budbar i{transition:none}}
 </style>
 
 <div class="app">
@@ -1325,11 +1339,11 @@ function viewWeek(){
   var items=fitMenu(menuItems(m),(WEEKBASE+wday)*263+wseed[wday]*7);
   items.forEach(function(x){h+=slot(x.role,x.r)})
  }
- h+='<div class="row mt"><button class="btn pri k-indigo" data-daylist>Bu günü listeme ekle</button><button class="btn" data-weeklist>Tüm haftayı listeme ekle</button></div>';
+ h+=peopleRow();h+='<div class="row mt"><button class="btn pri k-indigo" data-daylist>Bu günü listeme ekle</button><button class="btn" data-weeklist>Tüm haftayı listeme ekle</button></div>';
  return h}
 
 function viewList(){
- var c=catOf("list"),h='<h1 class="ptitle">'+c.t+'</h1><p class="psub">'+c.s+'</p>';
+ var c=catOf("list"),h='<h1 class="ptitle">'+c.t+'</h1><p class="psub">'+c.s+'</p>'+listTools();
  if(!list.length)return h+'<div class="empty">Listen şimdilik boş.<br>Bir tarifi açıp “Listeme ekle” butonuna dokun, malzemeler buraya gelsin.</div>';
  h+='<div class="chips k-olive" role="group" aria-label="Liste görünümü"><button data-lview="cat" aria-pressed="'+(listView!=="recipe")+'">Malzemeye göre</button><button data-lview="recipe" aria-pressed="'+(listView==="recipe")+'">Tarife göre</button></div>';
  if(listView==="recipe"){
@@ -1596,7 +1610,7 @@ function toggleListItem(id){
  render();if(i<0)popEl('[data-qadd="'+id+'"]')}
 function addToList(ids){
  var n=0;
- ids.forEach(function(id){var r=D[id];if(list.some(function(g){return g.n===r.n}))return;list.push({n:r.n,it:r.il.map(function(t){return{t:t,c:0}})});n++});
+ ids.forEach(function(id){var r=D[id];if(list.some(function(g){return g.n===r.n}))return;list.push({n:r.n,it:scaledIL(r).map(function(t){return{t:t,c:0}})});n++});
  saveList();renderNav();toast(n?n+" tarifin malzemeleri listene eklendi":"Bu tarif zaten listende")}
 function clearChecked(){
  list=list.map(function(g){return{n:g.n,it:g.it.filter(function(i){return!i.c})}}).filter(function(g){return g.it.length});
@@ -1888,6 +1902,13 @@ var I18N={
   q_pace:"Ne kadar hızlı ilerleyelim?",q_pace_s:"Haftalık hedef tempon.",per_week:"haftada",p_slow:"🐢 Yavaş ve kolay",p_rec:"🐇 Önerilen",p_fast:"🐆 Hızlı",p_fast_warn:"Hızlı tempo halsizlik yapabilir; sağlık sorunun varsa doktoruna danış.",p_eta:"Tahmini hedef tarihi: {d}",
   q_diet:"Nasıl besleniyorsun?",q_diet_s:"Menülerini buna göre seçeceğiz.",d_all:"Her şey",d_all_s:"Et, tavuk, balık, hepsi",d_veg:"Vejetaryen",d_veg_s:"Et ve balık yok",d_vegan:"Vegan",d_vegan_s:"Hayvansal ürün yok",d_pesc:"Pesketaryen",d_pesc_s:"Balık var, et yok",
   q_avoid:"Uzak durduğun bir şey var mı?",q_avoid_s:"Alerji ya da sevmediklerin. Birden fazla seçebilirsin.",av_gluten:"Gluten",av_dairy:"Süt ürünleri",av_egg:"Yumurta",av_nuts:"Kuruyemiş ve fıstık",av_fish:"Balık ve deniz ürünü",av_spicy:"Acı",av_none:"Hiçbiri",av_note:"Tarifleri malzeme listesine göre ayıklıyoruz. Ciddi alerjin varsa ürün etiketlerini mutlaka kontrol et.",
+  q_kitchen:"Mutfağında hangileri yok?",q_kitchen_s:"Olmayan aleti isteyen tarifleri menünden ayırırız. Hepsi varsa “Hepsi var”a dokun.",
+  na_oven_l:"Fırın",na_micro_l:"Mikrodalga",na_air_l:"Airfryer",na_press_l:"Düdüklü tencere",na_blend_l:"Blender / robot",na_none:"Hepsi var",na_no:"yok",
+  na_oven:"Fırın gerekiyor",na_micro:"Mikrodalga gerekiyor",na_air:"Airfryer gerekiyor",na_press:"Düdüklü tencere gerekiyor",na_blend:"Blender gerekiyor",
+  ppl_h:"Kaç kişilik alışveriş?",ppl_s:"Listeye eklediğin tariflerin miktarları buna göre ayarlanır, yaklaşık hesaplanır. Önceden eklediklerin değişmez.",ppl_asis:"Tarifteki gibi",
+  bud_h:"Haftalık market bütçem",bud_s0:"Bu hafta markete ne kadar ayıracaksın? Fişteki tutarları girdikçe kalanı burada görürsün. Bilgiler yalnızca bu telefonda kalır.",
+  bud_ph:"Bütçen (₺)",bud_set:"Kaydet",bud_add_ph:"Fiş tutarı (₺)",bud_add:"Ekle",bud_edit:"Bütçeyi değiştir",bud_new:"Yeni hafta",
+  bud_left:"Kalan {a}",bud_over:"Bütçeyi {a} aştın",bud_line:"{s} harcandı · bütçe {b}",bud_bad:"Geçerli bir tutar yaz",bud_saved:"Bütçen kaydedildi",bud_added:"Eklendi",bud_reset:"Harcamalar sıfırlandı",
   q_time:"Yemek yapmaya ne kadar vaktin var?",q_time_s:"Günlük menüde bu süreyi aşan yemekleri değiştiririz.",tm15:"15 dakika",tm15_s:"Hızlı ve pratik",tm30:"30 dakika",tm30_s:"Çoğu akşam yeter",tm60:"1 saate kadar",tm60_s:"Mutfakta vakit geçirmeyi severim",tm0:"Fark etmez",tm0_s:"Güne göre değişir",
   q_block:"Seni en çok ne zorluyor?",q_block_s:"İpuçlarını buna göre hazırlayacağız.",b_ideas:"Ne pişireceğime karar vermek",b_time:"Vakit bulmak",b_snack:"Abur cubur ve atıştırma",b_cons:"Düzenli devam etmek",b_shop:"Market alışverişi",
   q_rem:"Her gün ne zaman hatırlatalım?",q_rem_s:"O günün menüsünü bildirimle gönderelim. Sonra Ayarlar'dan değiştirebilirsin.",r_m:"Sabah",r_n:"Öğlen",r_e:"Akşam",r_none:"Hatırlatma istemiyorum",
@@ -1980,6 +2001,8 @@ var PH={"Çoban Salatası":["1656853834420-51980b12a920","Reza Eghtedari","reza_
 /* ---------- small helpers ---------- */
 var LOC=LANG==="en"?"en-US":"tr-TR";
 var AVOIDS=["gluten","dairy","egg","nuts","fish","spicy"];
+// Kitchen appliances the user can say they do not have; recipes that need one are left out of menus.
+var APPS=["oven","micro","air","press","blend"];
 var SRCE={scan:"📷",text:"✍️",label:"🏷️",barcode:"▦",manual:"✏️",recipe:"📖",menu:"🍽️"};
 function nf(n,d){n=+n||0;try{return n.toLocaleString(LOC,{maximumFractionDigits:d||0})}catch(e){return String(Math.round(n))}}
 function clampN(v,a,b){v=+v;if(!isFinite(v))return a;return Math.max(a,Math.min(b,v))}
@@ -1999,13 +2022,13 @@ function str(v,n){return String(v==null?"":v).replace(/\s+/g," ").trim().slice(0
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 
 /* ---------- profile + plan math ---------- */
-var PROF_DEF={done:false,name:"",goal:"",sex:"",by:0,h:0,w:0,sw:0,tw:0,pace:.5,act:1,diet:"all",avoid:[],time:0,block:[],units:LANG==="en"?"imp":"met",kcal:0,p:0,c:0,f:0,man:false,at:0};
+var PROF_DEF={done:false,name:"",goal:"",sex:"",by:0,h:0,w:0,sw:0,tw:0,pace:.5,act:1,diet:"all",avoid:[],time:0,block:[],noapp:[],units:LANG==="en"?"imp":"met",kcal:0,p:0,c:0,f:0,man:false,at:0};
 function profLoad(){
  var s=LS.get("gl2-prof",null),o={};
  for(var k in PROF_DEF){var dv=PROF_DEF[k],v=s?s[k]:undefined;o[k]=(v!==undefined&&v!==null&&typeof v===typeof dv&&Array.isArray(v)===Array.isArray(dv))?v:(Array.isArray(dv)?dv.slice():dv)}
  if(["lose","keep","gain","recipes",""].indexOf(o.goal)<0)o.goal="";
  if(["all","veg","vegan","pesc"].indexOf(o.diet)<0)o.diet="all";
- o.avoid=o.avoid.filter(function(a){return AVOIDS.indexOf(a)>-1});
+ o.avoid=o.avoid.filter(function(a){return AVOIDS.indexOf(a)>-1});o.noapp=o.noapp.filter(function(a){return APPS.indexOf(a)>-1});
  o.block=o.block.filter(function(a){return typeof a==="string"});o.name=String(o.name).slice(0,24);
  o.act=clampN(o.act,0,3)|0;o.pace=clampN(o.pace,.1,1);if(o.units!=="imp")o.units="met";
  if([0,15,30,60].indexOf(o.time)<0)o.time=0;
@@ -2054,15 +2077,29 @@ function rflags(r){
  f.dairy=FL.dairy.test(t.replace(NOTDAIRY," "));f.honey=FL.honey.test(t.replace(NOTHONEY," "));
  f.gluten=FL.gluten.test(t.replace(NOTGLUTEN," "));f.nuts=FL.nuts.test(t);f.spicy=FL.spicy.test(t);
  return r._fl=f}
+// Which appliances a recipe needs, read from its name, ingredients and steps (cached). "stove or oven" style
+// alternatives are not counted, and an oven recipe that also names an airfryer is fine with either.
+var APRE={oven:/\bfirin/,micro:/\bmikrodalga/,air:/\b(airfryer|air fryer|hava fritoz|fritoz)/,press:/\b(duduklu|pressure cooker)/,blend:/\b(blender|rondo|mutfak robotu|food processor)/};
+function rneeds(r){
+ if(r._ap)return r._ap;
+ var t=" "+norm(r.n+" ; "+(r.il||[]).join(" ; ")+" ; "+(r.st||[]).join(" ; "))+" ";
+ t=t.replace(/mikrodalga (firin|kullanilabilir)/g,"mikrodalga")
+  .replace(/(ocak|tava|tencere)\w*,? (veya|ya da) (\w+ ){0,2}firin\w*/g," ").replace(/firin\w*,? (veya|ya da) (\w+ ){0,2}(ocak|tava|tencere)\w*/g," ");
+ var a=[];APPS.forEach(function(k){if(APRE[k].test(t))a.push(k)});
+ return r._ap=a}
 function conflicts(r){
  if(!PROF.done)return[];var f=rflags(r),P=PROF,out=[];
  if((P.diet==="veg"||P.diet==="vegan")&&(f.meat||f.fish))out.push(tx(P.diet==="veg"?"d_veg":"d_vegan"));
  else if(P.diet==="pesc"&&f.meat)out.push(tx("d_pesc"));
  if(P.diet==="vegan"&&(f.egg||f.dairy||f.honey)&&!out.length)out.push(tx("d_vegan"));
  P.avoid.forEach(function(a){if(f[a])out.push(tx("av_"+a))});
+ var na=P.noapp||[];
+ if(na.length){var m=rneeds(r);m.forEach(function(a){if(na.indexOf(a)<0)return;
+  if(a==="oven"&&m.indexOf("air")>-1&&na.indexOf("air")<0)return;if(a==="air"&&m.indexOf("oven")>-1&&na.indexOf("oven")<0)return;
+  out.push(tx("na_"+a))})}
  return out}
 function fits(r){return!PROF.done||!conflicts(r).length}
-function hasPrefs(){return PROF.done&&(PROF.diet!=="all"||PROF.avoid.length>0)}
+function hasPrefs(){return PROF.done&&(PROF.diet!=="all"||PROF.avoid.length>0||PROF.noapp.length>0)}
 function timeOk(r){var lim={15:20,30:35,60:60}[PROF.time]||0;return!PROF.done||!lim||r.g==="İçecekler"||r.m===999||r.m<=lim}
 var fitOnly=true;
 // Swap a menu item that clashes with the user's diet/allergies (or takes too long) for a
@@ -2365,6 +2402,59 @@ function kcalTag(r){return r.kc?'<span class="kc">'+nf(r.kc)+' kcal</span>':''}
 function nutLine(r){
  if(r.kc)return'<div class="nut"><span class="nk">🔥 <b>'+nf(r.kc)+'</b> kcal</span><span class="np">P '+nf(r.pr)+' g</span><span class="nc">'+tx("c_short")+' '+nf(r.cb)+' g</span><span class="nf">'+tx("f_short")+' '+nf(r.ft)+' g</span><small>'+tx("per_serving",{n:r.sv||1})+'</small></div>';
  return aiState()==="ok"?'<div class="nut"><button class="btn sm" data-kcalest="'+r.id+'">'+tx("kcal_est")+'</button></div>':''}
+/* ---------- shopping: how many people, scaled amounts, weekly market budget ---------- */
+// Recipes carry their own serving count (NUT[name][0]); with a household size set, amounts are
+// multiplied when a recipe goes onto the list. Amounts are approximate; lines without a leading number stay as written.
+function peopleGet(){var n=LS.get("gl2-people",0);return n>=1&&n<=8?n|0:0}
+function qtyAt(s){
+ var m;
+ if((m=/^(\d+)?\s*([½¼¾])/.exec(s)))return{v:(+m[1]||0)+{"½":.5,"¼":.25,"¾":.75}[m[2]],n:m[0].length};
+ if((m=/^(\d+)\s+(\d+)\/(\d+)/.exec(s))&&+m[3]>0)return{v:+m[1]+m[2]/m[3],n:m[0].length};
+ if((m=/^(\d+)\/(\d+)/.exec(s))&&+m[2]>0)return{v:m[1]/m[2],n:m[0].length};
+ if((m=/^(\d+(?:[.,]\d+)?)/.exec(s)))return{v:parseFloat(m[1].replace(",",".")),n:m[0].length};
+ return null}
+function qtyOut(v){
+ if(v>=10)return String(Math.round(v));
+ var w=Math.floor(v),f=Math.round((v-w)*4)/4;if(f>=1){w++;f=0}
+ var g={0:"",.25:"¼",.5:"½",.75:"¾"}[f];if(!w&&!g)g="¼";
+ return(w?String(w):"")+g}
+function scaleLine(t,k){
+ if(!(k>0)||Math.abs(k-1)<.01)return t;
+ var a=qtyAt(t);if(!a||!(a.v>0))return t;
+ var rest=t.slice(a.n),out=qtyOut(a.v*k),r2=/^(\s*[-–]\s*)/.exec(rest);
+ if(r2){var b=qtyAt(rest.slice(r2[0].length));if(b&&b.v>0){out+="-"+qtyOut(b.v*k);rest=rest.slice(r2[0].length+b.n)}}
+ return out+rest}
+function scaleFor(r){var p=peopleGet(),n=NUT[r.n],b=n&&n[0];return p&&b>0?p/b:1}
+function scaledIL(r){var k=scaleFor(r);return k===1?r.il:r.il.map(function(l){return scaleLine(l,k)})}
+function peopleRow(){
+ var p=peopleGet(),b='<button data-ppl="0" aria-pressed="'+!p+'">'+tx("ppl_asis")+'</button>';
+ for(var i=1;i<=6;i++)b+='<button data-ppl="'+i+'" aria-pressed="'+(p===i)+'">'+i+'</button>';
+ return'<section class="pplbox"><div class="pplh"><b>'+tx("ppl_h")+'</b><small>'+tx("ppl_s")+'</small></div><div class="chips k-olive" role="group" aria-label="'+esc(tx("ppl_h"))+'">'+b+'</div></section>'}
+var budEdit=false;
+function wkKey(){var d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return m.getFullYear()+"-"+("0"+(m.getMonth()+1)).slice(-2)+"-"+("0"+m.getDate()).slice(-2)}
+function budGet(){
+ var o=LS.get("gl2-bud",null);if(!o||typeof o!=="object")o={b:0,s:0,w:wkKey()};
+ o.b=Math.max(0,+o.b||0);o.s=Math.max(0,+o.s||0);
+ if(o.w!==wkKey()){o.w=wkKey();o.s=0;LS.set("gl2-bud",o)}
+ return o}
+function parseMoney(v){
+ var s=String(v||"").replace(/[^\d.,]/g,"");if(!s)return 0;
+ if(s.indexOf(",")>-1)s=s.replace(/\./g,"").replace(",",".");else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");
+ var n=parseFloat(s);return n>0&&n<1e7?Math.round(n*100)/100:0}
+function tl(n){return"₺"+nf(n,2)}
+function budHTML(){
+ var o=budGet(),inp=function(k,ph,val){return'<input class="inp" data-budin="'+k+'" type="text" inputmode="decimal" autocomplete="off" placeholder="'+esc(ph)+'" aria-label="'+esc(ph)+'" value="'+esc(val||"")+'">'};
+ if(!o.b||budEdit)return'<section class="bud"><div class="budh"><b>🧾 '+tx("bud_h")+'</b><small>'+tx("bud_s0")+'</small></div><div class="budrow">'+inp("b",tx("bud_ph"),o.b?String(o.b).replace(".",","):"")+'<button class="btn pri k-olive" data-budset>'+tx("bud_set")+'</button></div></section>';
+ var left=o.b-o.s,pct=Math.min(100,Math.round(o.s/o.b*100)),over=left<0;
+ return'<section class="bud'+(over?' over':'')+'"><div class="budh"><b>🧾 '+tx("bud_h")+'</b><small>'+tx(over?"bud_over":"bud_left",{a:tl(Math.abs(left))})+'</small></div>'+
+  '<div class="budbar" role="progressbar" aria-valuemin="0" aria-valuemax="'+o.b+'" aria-valuenow="'+Math.min(o.s,o.b)+'"><i style="width:'+pct+'%"></i></div>'+
+  '<p class="budn">'+tx("bud_line",{s:tl(o.s),b:tl(o.b)})+'</p>'+
+  '<div class="budrow">'+inp("s",tx("bud_add_ph"))+'<button class="btn" data-budadd>'+tx("bud_add")+'</button></div>'+
+  '<div class="budfoot"><button class="lnk" data-budedit>'+tx("bud_edit")+'</button><button class="lnk" data-budnew>'+tx("bud_new")+'</button></div></section>'}
+function budSave(o){LS.set("gl2-bud",o)}
+function budRead(k){var e=document.querySelector('[data-budin="'+k+'"]');return parseMoney(e&&e.value)}
+function listTools(){return peopleRow()+budHTML()}
+
 function prefWarn(r){var c=conflicts(r);return c.length?'<p class="pwarn">⚠️ '+tx("pref_warn")+': '+esc(c.join(", "))+'</p>':''}
 function fitChip(hid){if(!hasPrefs())return"";return'<div class="fitrow"><button class="fitc" data-fit aria-pressed="'+fitOnly+'">✓ '+tx("fit_only")+'</button>'+(hid&&fitOnly?'<small>'+tx("fit_hidden",{n:hid})+'</small>':'')+'</div>'}
 function applyNut(){
@@ -2633,7 +2723,7 @@ function obTour(){
  var foot=i<2?'<button class="obcta" data-obtour="'+(i+1)+'" data-autofocus>'+tx("next")+'</button>':(OB.from==="howto"?'<button class="obcta" data-obclose>'+tx("tour_done")+'</button>':'<button class="obcta" data-obquiz>'+tx("t2_cta")+'</button><button class="oblink" data-obskipquiz>'+tx("t2_skip")+'</button>');
  return obTop(i>0||OB.from==="welcome",null,i<2?'data-obtour="2"':(OB.from==="howto"?'data-obclose':''))+'<div class="obbody obin">'+dots+body+'</div><div class="obfoot">'+foot+'</div>'}
 /* questions */
-var QS=["name","goal","sex","age","body","act","target","pace","diet","avoid","time","block","remind"];
+var QS=["name","goal","sex","age","body","act","target","pace","diet","avoid","kitchen","time","block","remind"];
 function qAge(d){return d.by>0?new Date().getFullYear()-d.by:0}
 function qList(d){var trk=d.goal&&d.goal!=="recipes",a=qAge(d),minor=a>0&&a<18;return QS.filter(function(id){if(id==="sex"||id==="age"||id==="body"||id==="act")return trk;if(id==="target"||id==="pace")return trk&&(d.goal==="lose"||d.goal==="gain")&&!minor;return true})}
 function opt(key,val,emo,label,sub,on,multi){return'<button class="opt" '+(multi?'data-obm':'data-obv')+'="'+key+'|'+val+'" aria-pressed="'+!!on+'"><span class="oe" aria-hidden="true">'+emo+'</span><span class="ot">'+label+(sub?'<small>'+sub+'</small>':'')+'</span></button>'}
@@ -2667,6 +2757,7 @@ function obQuiz(){
   b='<div class="pace"><b class="pv2">'+(imp?nf(d.pace*2.20462,1)+" lb":nf(d.pace,1)+" kg")+'</b><span>'+tx("per_week")+'</span><p class="plab">'+lab+'</p><input type="range" data-obin="pace" min="0.1" max="'+mx+'" step="0.1" value="'+Math.min(d.pace,mx)+'" aria-label="'+esc(tx("q_pace"))+'"><div class="pticks"><span>🐢</span><span>🐇</span><span>🐆</span></div></div><div id="qhint">'+qHint(id,d)+'</div>'}
  else if(id==="diet"){q="q_diet";b=opt("diet","all","🍽️",tx("d_all"),tx("d_all_s"),d.diet==="all"&&d._diet)+opt("diet","veg","🥦",tx("d_veg"),tx("d_veg_s"),d.diet==="veg")+opt("diet","vegan","🌱",tx("d_vegan"),tx("d_vegan_s"),d.diet==="vegan")+opt("diet","pesc","🐟",tx("d_pesc"),tx("d_pesc_s"),d.diet==="pesc")}
  else if(id==="avoid"){q="q_avoid";var ae={gluten:"🌾",dairy:"🥛",egg:"🥚",nuts:"🥜",fish:"🦐",spicy:"🌶️"};b='<div class="optg">'+AVOIDS.map(function(a){return opt("avoid",a,ae[a],tx("av_"+a),"",d.avoid.indexOf(a)>-1,true)}).join("")+opt("avoid","none","✅",tx("av_none"),"",!d.avoid.length&&d._avoid,true)+'</div><p class="qh">'+tx("av_note")+'</p>'}
+ else if(id==="kitchen"){q="q_kitchen";var ke={oven:"♨️",micro:"📡",air:"🍟",press:"🥘",blend:"🌀"};b='<div class="optg">'+APPS.map(function(a){return opt("noapp",a,ke[a],tx("na_"+a+"_l"),"",(d.noapp||[]).indexOf(a)>-1,true)}).join("")+opt("noapp","none","✅",tx("na_none"),"",!(d.noapp||[]).length&&d._noapp,true)+'</div>'}
  else if(id==="time"){q="q_time";b=[["⚡",15],["⏱",30],["👩‍🍳",60],["🤷",0]].map(function(t){return opt("time",t[1],t[0],tx("tm"+t[1]),tx("tm"+t[1]+"_s"),d.time===t[1]&&d._time)}).join("")}
  else if(id==="block"){q="q_block";b=[["ideas","🤔"],["time","⏳"],["snack","🍫"],["cons","📆"],["shop","🛒"]].map(function(x){return opt("block",x[0],x[1],tx("b_"+x[0]),"",d.block.indexOf(x[0])>-1,true)}).join("")}
  else if(id==="remind"){q="q_rem";b=[["08:30","☀️","r_m"],["11:30","🕛","r_n"],["17:30","🌙","r_e"],["","🔕","r_none"]].map(function(r){return opt("rem",r[0]||"none",r[1],tx(r[2])+(r[0]?" · "+r[0]:""),"",d.rem===r[0])}).join("")}
@@ -2717,7 +2808,7 @@ document.addEventListener("pointerup",holdCancel);document.addEventListener("poi
 document.addEventListener("keydown",function(e){var b=e.target&&e.target.closest&&e.target.closest("[data-obhold]");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();obFinish()}});
 function obFinish(){
  var d=OB.d,pc=planCalc(d);
- ["name","goal","sex","by","h","w","tw","pace","act","diet","avoid","time","block","units"].forEach(function(k){if(d[k]!==undefined)PROF[k]=d[k]});
+ ["name","goal","sex","by","h","w","tw","pace","act","diet","avoid","noapp","time","block","units"].forEach(function(k){if(d[k]!==undefined)PROF[k]=d[k]});
  if(pc){PROF.kcal=pc.kcal;PROF.p=pc.p;PROF.c=pc.c;PROF.f=pc.f;PROF.man=false}else{PROF.kcal=0;PROF.p=0;PROF.c=0;PROF.f=0}
  PROF.done=true;PROF.at=Date.now();if(PROF.w>0){PROF.sw=PROF.sw||PROF.w;profSave();if(!wtLast()||wtLast().d!==todayK())wtSet(PROF.w)}
  profSave();LS.set("gl2-onboarded",true);LS.set("gl2-planskip",true);
@@ -2889,7 +2980,7 @@ function setTopHTML(){
  else h+='<div class="srow"><div class="sl"><b>'+tx("set_plan_none")+'</b><small>'+tx("set_plan_none_s")+'</small></div><button class="btn sm pri k-green" data-plan>'+tx("plan_cta_b")+'</button></div>';
  h+='<div class="srow col"><div class="sl"><b>'+tx("set_units")+'</b></div><div class="seg" role="group"><button data-units="met" aria-pressed="'+!isImp()+'">'+tx("u_met")+' (kg, cm)</button><button data-units="imp" aria-pressed="'+isImp()+'">'+tx("u_imp")+' (lb, ft)</button></div></div>';
  return h+'</div>'}
-function prefLine(){var a=[];if(PROF.diet!=="all")a.push(tx("d_"+PROF.diet));PROF.avoid.forEach(function(x){a.push(tx("av_"+x))});return a.length?a.join(" · "):tx("set_prefs_none")}
+function prefLine(){var a=[];if(PROF.diet!=="all")a.push(tx("d_"+PROF.diet));PROF.avoid.forEach(function(x){a.push(tx("av_"+x))});PROF.noapp.forEach(function(x){a.push(tx("na_"+x+"_l")+" "+tx("na_no"))});return a.length?a.join(" · "):tx("set_prefs_none")}
 function themeRowHTML(){return'<div class="srow col"><div class="sl"><b>'+tx("theme")+'</b></div><div class="seg" role="group" aria-label="'+esc(tx("theme"))+'"><button data-setv="theme" data-v="system" aria-pressed="'+(SET.theme==="system")+'">'+tx("th_sys")+'</button><button data-setv="theme" data-v="light" aria-pressed="'+(SET.theme==="light")+'">'+tx("th_light")+'</button><button data-setv="theme" data-v="dark" aria-pressed="'+(SET.theme==="dark")+'">'+tx("th_dark")+'</button></div></div>'}
 function setExtraHTML(){
  var h='<div class="row mt"><button class="btn" data-howto>'+tx("set_howto")+'</button><button class="btn" data-resetob>'+tx("set_resetob")+'</button></div>';
@@ -2970,6 +3061,11 @@ document.addEventListener("click",function(e){
  if(t.closest("[data-esave]")){var f1=ENT&&lgFind(ENT.id);if(f1){f1.e.q=ENT.q;f1.e.m=ENT.ml;lgWrite(f1.all);closeRecipe();toast(tx("entry_saved"));render()}return}
  if(t.closest("[data-edel]")){if(!ENT)return;if(!ENT.armed){ENT.armed=true;entryRefresh();return}var f2=lgFind(ENT.id);if(f2){f2.all[f2.k].splice(f2.j,1);if(!f2.all[f2.k].length)delete f2.all[f2.k];lgWrite(f2.all)}closeRecipe();toast(tx("entry_del"));fx("off");render();return}
  if(t.closest("[data-plan]")){OB.d=null;var from=isModalOpen()?"settings":"app";if(isModalOpen())closeRecipe();obOpen("quiz",{from:from});return}
+ if((el=t.closest("[data-ppl]"))){LS.set("gl2-people",+el.dataset.ppl||0);fx("tap");render();return}
+ if(t.closest("[data-budset]")){var bv=budRead("b");if(!bv){toast(tx("bud_bad"));return}var bo=budGet();bo.b=bv;budSave(bo);budEdit=false;toast(tx("bud_saved"));render();return}
+ if(t.closest("[data-budadd]")){var sv=budRead("s");if(!sv){toast(tx("bud_bad"));return}var so=budGet();so.s=Math.round((so.s+sv)*100)/100;budSave(so);toast(tx("bud_added"));render();return}
+ if(t.closest("[data-budedit]")){budEdit=true;render();return}
+ if(t.closest("[data-budnew]")){var no=budGet();no.s=0;budSave(no);toast(tx("bud_reset"));render();return}
  if(t.closest("[data-planskip]")){LS.set("gl2-planskip",true);render();return}
  if((el=t.closest("[data-nax]"))){var nd=LS.get("gl2-na",{});if(!nd||nd.d!==DAY)nd={d:DAY,x:[]};nd.x.push(el.dataset.nax);LS.set("gl2-na",nd);render();return}
  if(t.closest("[data-fit]")){fitOnly=!fitOnly;render();return}
@@ -2997,7 +3093,7 @@ document.addEventListener("click",function(e){
   if(k1==="act"){d.act=+v1;d._act=true}else if(k1==="time"){d.time=+v1;d._time=true}else if(k1==="rem")d.rem=v1==="none"?"":v1;else if(k1==="diet"){d.diet=v1;d._diet=true}else d[k1]=v1;
   if(k1==="goal"&&(v1==="lose"||v1==="gain")&&!(d.pace>0))d.pace=.5;if(k1==="goal"&&v1==="gain"&&d.pace>.5)d.pace=.25;
   fx("tap");obRender();if(k1!=="units"){setTimeout(function(){if(OB.mode==="quiz"&&OB.d===d)obNext()},reducedMotion()?60:260)}return}
- if((el=t.closest("[data-obm]"))){var pm=el.dataset.obm.split("|"),dd=OB.d,arr=dd[pm[0]];if(!dd||!Array.isArray(arr))return;
+ if((el=t.closest("[data-obm]"))){var pm=el.dataset.obm.split("|"),dd=OB.d;if(dd&&pm[0]==="noapp"&&!Array.isArray(dd.noapp))dd.noapp=[];var arr=dd&&dd[pm[0]];if(!dd||!Array.isArray(arr))return;
   if(pm[1]==="none"){dd[pm[0]]=[];dd["_"+pm[0]]=true}else{var ix=arr.indexOf(pm[1]);if(ix>-1)arr.splice(ix,1);else arr.push(pm[1]);dd["_"+pm[0]]=true}
   fx("tap");obRender();return}
  if(t.closest("[data-obnext]")){obNext();return}

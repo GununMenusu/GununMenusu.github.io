@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="gm-build" content="202612181219">
+<meta name="gm-build" content="202612181445">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F9FA">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
@@ -867,6 +867,10 @@ body.trk .hero h1{font-size:24px}
 .budfoot{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:13px}
 .pplbox .chips{margin:0;flex-wrap:wrap;overflow:visible}
 @media (prefers-reduced-motion:reduce){.budbar i{transition:none}}
+
+/* account */
+.avs{margin:8px 0 12px;flex-wrap:wrap;overflow:visible}.avs button{font-size:22px;min-width:46px;min-height:46px;padding:0}
+.srow.col .budrow{width:100%}.srow.col .row{display:flex;gap:8px;flex-wrap:wrap}
 </style>
 
 <div class="app">
@@ -1309,7 +1313,7 @@ function openNewRecipe(){
  '<label for="rf-il">Malzemeler <small>her satıra bir malzeme</small></label><textarea id="rf-il" name="il" rows="5" placeholder="1 su bardağı kırmızı mercimek&#10;1 soğan&#10;1 yemek kaşığı salça"></textarea>'+
  '<label for="rf-st">Yapılışı <small>her satıra bir adım</small></label><textarea id="rf-st" name="st" rows="5" placeholder="Soğanı yağda kavur.&#10;Mercimeği ve suyu ekle, 20 dakika pişir.&#10;Blenderdan geçir."></textarea>'+
  '<label for="rf-p">Püf noktası <small>isteğe bağlı</small></label><input id="rf-p" name="p" maxlength="160">'+
- '<label for="rf-a">Adın <small>isteğe bağlı, tarifte “Ekleyen” olarak görünür</small></label><input id="rf-a" name="a" maxlength="30" placeholder="Örn. Ayşe" autocomplete="off">'+
+ '<label for="rf-a">Adın <small>isteğe bağlı, tarifte “Ekleyen” olarak görünür</small></label><input id="rf-a" name="a" maxlength="30" value="'+esc(acctAuthor())+'" placeholder="Örn. Ayşe" autocomplete="off">'+
  '<p class="rnote">'+(cloudOn?'Tarifin <b>herkese açık</b> paylaşılır, diğer kullanıcılar görebilir. Uygunsuz içerik (hakaret, reklam, yemekle ilgisi olmayan şeyler) yasaktır ve kaldırılır.':'Herkese açık paylaşım yakında. Şimdilik tarifin sadece bu telefonda saklanır.')+'</p>'+
  (cloudOn?'<label class="agree"><input type="checkbox" id="rf-ok" name="ok"'+(LS.get("gl2-ugcok",false)?' checked':'')+'> <span>'+T2("Kuralları kabul ediyorum: yalnızca yemekle ilgili, saygılı içerik paylaşacağım.","I agree to the rules: I’ll only share respectful, food-related content.")+'</span></label>':'')+'<p class="err" id="rf-err" role="alert"></p><button class="btn dark" type="submit">'+(cloudOn?'Tarifi paylaş':'Tarifi kaydet')+'</button></form>';
  sheetOpen();var f=$("rf-n");if(f)f.focus({preventScroll:true})}
@@ -1670,6 +1674,7 @@ function settingsHTML(){
    (hap?'<div class="srow"><div class="sl"><b>'+T2("Titreşim","Haptics")+'</b><small>'+T2("Dokunuşlarda hafif titreşim.","A light tap you can feel.")+'</small></div>'+sw("haptics",SET.haptics,T2("Titreşim","Haptics"))+'</div>':'')+
   '</div>'+
   remRows+
+  acctHTML()+
 
   adFreeHTML()+
   '<h4>Durumun</h4><p class="desc">'+favs.length+' tarif favoride · '+done.length+' tarif yapıldı · '+remaining()+' malzeme listede.</p>'+
@@ -1909,6 +1914,13 @@ var I18N={
   bud_h:"Haftalık market bütçem",bud_s0:"Bu hafta markete ne kadar ayıracaksın? Fişteki tutarları girdikçe kalanı burada görürsün. Bilgiler yalnızca bu telefonda kalır.",
   bud_ph:"Bütçen (₺)",bud_set:"Kaydet",bud_add_ph:"Fiş tutarı (₺)",bud_add:"Ekle",bud_edit:"Bütçeyi değiştir",bud_new:"Yeni hafta",
   bud_left:"Kalan {a}",bud_over:"Bütçeyi {a} aştın",bud_line:"{s} harcandı · bütçe {b}",bud_bad:"Geçerli bir tutar yaz",bud_saved:"Bütçen kaydedildi",bud_added:"Eklendi",bud_reset:"Harcamalar sıfırlandı",
+  acc_h:"Hesap",acc_signin_h:"Google ile giriş yap",acc_signin_s:"Profilin, hedeflerin, favorilerin, alışveriş listen, günlük kayıtların ve kendi tariflerin hesabında yedeklenir. Telefon değiştirince ya da tabletten girince geri gelir.",acc_signin:"Google ile giriş yap",acc_wait:"Bekleyin…",
+  acc_fine:"Google adın ve fotoğrafın uygulamada kullanılmaz. Yalnızca giriş için hesabına bakılır; yedeğini istediğin an silebilirsin.",
+  acc_in:"Giriş yapıldı, yedeğin açıldı",acc_fail:"Olmadı, biraz sonra tekrar dene",acc_off:"Bu sürümde Google girişi henüz açık değil",acc_out:"Çıkış yapıldı. Bu cihazdaki verilerin duruyor.",acc_deleted:"Bulut yedeğin silindi",
+  acc_never:"henüz yok",acc_last:"Son yedek: {t}",acc_nonick:"Takma ad seç",acc_avatar:"Avatar seç",acc_nick:"Takma adın (sosyal tariflerde “Ekleyen” olarak görünür)",acc_nick_ph:"Örn. Ayşe",acc_save:"Kaydet",
+  acc_nick_s:"2–20 karakter. Gerçek adını, e-postanı ya da linkini yazma. Google adın hiçbir yerde gösterilmez.",acc_nick_bad:"Takma ad 2–20 harf, rakam ya da boşluk olsun, link ve e-posta olmasın",acc_nick_ok:"Takma adın kaydedildi",
+  acc_sync:"Şimdi yedekle",acc_synced:"Yedeklendi",acc_restore:"Buluttan geri yükle",acc_restore_yes:"Evet, geri yükle",acc_restored:"Yedek geri yüklendi",acc_nothing:"Yedekte yeni bir şey yok",
+  acc_signout:"Çıkış yap",acc_del:"Bulut yedeğimi sil",acc_del_yes:"Emin misin? Sil",
   q_time:"Yemek yapmaya ne kadar vaktin var?",q_time_s:"Günlük menüde bu süreyi aşan yemekleri değiştiririz.",tm15:"15 dakika",tm15_s:"Hızlı ve pratik",tm30:"30 dakika",tm30_s:"Çoğu akşam yeter",tm60:"1 saate kadar",tm60_s:"Mutfakta vakit geçirmeyi severim",tm0:"Fark etmez",tm0_s:"Güne göre değişir",
   q_block:"Seni en çok ne zorluyor?",q_block_s:"İpuçlarını buna göre hazırlayacağız.",b_ideas:"Ne pişireceğime karar vermek",b_time:"Vakit bulmak",b_snack:"Abur cubur ve atıştırma",b_cons:"Düzenli devam etmek",b_shop:"Market alışverişi",
   q_rem:"Her gün ne zaman hatırlatalım?",q_rem_s:"O günün menüsünü bildirimle gönderelim. Sonra Ayarlar'dan değiştirebilirsin.",r_m:"Sabah",r_n:"Öğlen",r_e:"Akşam",r_none:"Hatırlatma istemiyorum",
@@ -2022,13 +2034,14 @@ function str(v,n){return String(v==null?"":v).replace(/\s+/g," ").trim().slice(0
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 
 /* ---------- profile + plan math ---------- */
-var PROF_DEF={done:false,name:"",goal:"",sex:"",by:0,h:0,w:0,sw:0,tw:0,pace:.5,act:1,diet:"all",avoid:[],time:0,block:[],noapp:[],units:LANG==="en"?"imp":"met",kcal:0,p:0,c:0,f:0,man:false,at:0};
+var AVS=["🍳","🥘","🍕","🥗","🍰","☕","🌶️","🍋"];
+var PROF_DEF={done:false,name:"",nick:"",av:AVS[0],goal:"",sex:"",by:0,h:0,w:0,sw:0,tw:0,pace:.5,act:1,diet:"all",avoid:[],time:0,block:[],noapp:[],units:LANG==="en"?"imp":"met",kcal:0,p:0,c:0,f:0,man:false,at:0};
 function profLoad(){
  var s=LS.get("gl2-prof",null),o={};
  for(var k in PROF_DEF){var dv=PROF_DEF[k],v=s?s[k]:undefined;o[k]=(v!==undefined&&v!==null&&typeof v===typeof dv&&Array.isArray(v)===Array.isArray(dv))?v:(Array.isArray(dv)?dv.slice():dv)}
  if(["lose","keep","gain","recipes",""].indexOf(o.goal)<0)o.goal="";
  if(["all","veg","vegan","pesc"].indexOf(o.diet)<0)o.diet="all";
- o.avoid=o.avoid.filter(function(a){return AVOIDS.indexOf(a)>-1});o.noapp=o.noapp.filter(function(a){return APPS.indexOf(a)>-1});
+ o.avoid=o.avoid.filter(function(a){return AVOIDS.indexOf(a)>-1});o.noapp=o.noapp.filter(function(a){return APPS.indexOf(a)>-1});o.nick=o.nick.slice(0,20);if(AVS.indexOf(o.av)<0)o.av=AVS[0];
  o.block=o.block.filter(function(a){return typeof a==="string"});o.name=String(o.name).slice(0,24);
  o.act=clampN(o.act,0,3)|0;o.pace=clampN(o.pace,.1,1);if(o.units!=="imp")o.units="met";
  if([0,15,30,60].indexOf(o.time)<0)o.time=0;
@@ -2454,6 +2467,92 @@ function budHTML(){
 function budSave(o){LS.set("gl2-bud",o)}
 function budRead(k){var e=document.querySelector('[data-budin="'+k+'"]');return parseMoney(e&&e.value)}
 function listTools(){return peopleRow()+budHTML()}
+
+/* ---------- Google account: nickname, avatar and cloud backup ---------- */
+// The Google name and photo are never read or stored; only a Google ID token is exchanged for a Firebase identity
+// that is linked to the anonymous one. Backup = one private document users/{uid}, only that person can read or write it.
+var ACC_KEYS={"gl2-prof":1,"gl2-favs":1,"gl2-done":1,"gl2-list":1,"gl2-mine":1,"gl2-set":1,"gl2-log":1,"gl2-wt":1,"gl2-people":1,"gl2-bud":1};
+var acctBusy=false,acctTimer=0,acctDelArm=false,acctRestoreAsk=false;
+function acctOn(){var a=LS.get("gl2-acc",null);return!!(a&&a.on)}
+function acctReady(){try{return!!(cloudOn&&window.GMApp&&GMApp.googleReady&&GMApp.googleSignIn&&GMApp.googleReady())}catch(e){return false}}
+function acctAuthor(){return acctOn()&&PROF.nick?(PROF.av+" "+PROF.nick).slice(0,30):""}
+function acctObj(){
+ var lg=lgAll(),log={};
+ Object.keys(lg).forEach(function(k){if(Array.isArray(lg[k]))log[k]=lg[k].map(function(e){var c={};for(var x in e)if(x!=="img")c[x]=e[x];return c})});
+ return{app:"gunun-menusu",v:2,at:new Date().toISOString(),favs:LS.get("gl2-favs",[]),list:LS.get("gl2-list",[]),done:LS.get("gl2-done",[]),mine:LS.get("gl2-mine",[]).map(function(r){var c={};for(var x in r)if(x!=="img")c[x]=r[x];return c}),set:LS.get("gl2-set",{}),prof:PROF,log:log,wt:wtAll(),ppl:peopleGet(),bud:budGet()}}
+function acctBlob(){
+ var o=acctObj(),s=JSON.stringify(o);
+ if(s.length>650000){var ks=Object.keys(o.log).sort();while(ks.length>30&&s.length>650000){delete o.log[ks.shift()];s=JSON.stringify(o)}}
+ return s.length>650000?"":s}
+function acctPush(){
+ if(!acctOn()||!cloudOn)return Promise.resolve(false);
+ var s=acctBlob();if(!s)return Promise.resolve(false);
+ return getToken().then(function(a){return fetch(FSB+"/users/"+a.uid+"?updateMask.fieldPaths=blob&updateMask.fieldPaths=at",{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+a.id},body:JSON.stringify({fields:{blob:{stringValue:s},at:{timestampValue:new Date().toISOString()}}})})})
+  .then(function(r){if(!r.ok)throw r.status;var A=LS.get("gl2-acc",{on:1});A.sync=Date.now();LS.set("gl2-acc",A);return true})
+  .catch(function(){return false})}
+function pushSoon(){clearTimeout(acctTimer);acctTimer=setTimeout(function(){acctTimer=0;acctPush()},5000)}
+(function(){var raw=LS.set;LS.set=function(k,v){raw(k,v);if(ACC_KEYS[k]&&acctOn())pushSoon()}})();
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&acctTimer){clearTimeout(acctTimer);acctTimer=0;acctPush()}});
+// Merge a backup into this phone: nothing local is removed, nothing local is overwritten except an unfinished profile.
+function acctApply(o){
+ if(!o||o.app!=="gunun-menusu")return false;
+ var keys=Object.keys(ACC_KEYS),snap=function(){return keys.map(function(k){return localStorage.getItem(k)}).join("\u0001")},before=snap();
+ function uni(key,arr){var a=LS.get(key,[]);if(!Array.isArray(a))a=[];(Array.isArray(arr)?arr:[]).forEach(function(x){if(typeof x==="string"&&a.indexOf(x)<0)a.push(x)});LS.set(key,a)}
+ uni("gl2-favs",o.favs);uni("gl2-done",o.done);
+ var l=LS.get("gl2-list",[]);if(!Array.isArray(l))l=[];
+ (Array.isArray(o.list)?o.list:[]).forEach(function(g){if(g&&typeof g.n==="string"&&Array.isArray(g.it)&&!l.some(function(x){return x.n===g.n}))l.push({n:g.n.slice(0,80),it:g.it.filter(function(i){return i&&typeof i.t==="string"}).map(function(i){return{t:i.t.slice(0,200),c:i.c?1:0}})})});LS.set("gl2-list",l);
+ var m=LS.get("gl2-mine",[]),have={};m.forEach(function(r){have[r.k]=1});
+ (Array.isArray(o.mine)?o.mine:[]).forEach(function(r){if(r&&typeof r.n==="string"&&Array.isArray(r.il)&&Array.isArray(r.st)&&TYPES[r.g]&&!have[r.k]){r.k=r.k||Date.now()+Math.random();r.m=Math.max(1,Math.min(600,parseInt(r.m,10)||20));m.push(r)}});LS.set("gl2-mine",m);
+ if(o.prof&&typeof o.prof==="object"){var lp=LS.get("gl2-prof",null);if(!lp||!lp.done){if(o.prof.done)LS.set("gl2-prof",o.prof)}else if(!lp.nick&&o.prof.nick){lp.nick=String(o.prof.nick).slice(0,20);lp.av=o.prof.av;LS.set("gl2-prof",lp)}}
+ if(o.set&&typeof o.set==="object"&&localStorage.getItem("gl2-set")===null)LS.set("gl2-set",o.set);
+ if(o.log&&typeof o.log==="object"&&!Array.isArray(o.log)){var cl=lgAll();Object.keys(o.log).forEach(function(k){if(/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(o.log[k])&&!(cl[k]&&cl[k].length))cl[k]=o.log[k].filter(function(e){return e&&typeof e.n==="string"})});LS.set("gl2-log",cl)}
+ if(Array.isArray(o.wt)){var w=wtAll(),hd={};w.forEach(function(x){hd[x.d]=1});o.wt.forEach(function(x){if(x&&typeof x.d==="string"&&x.w>0&&!hd[x.d])w.push(x)});LS.set("gl2-wt",w)}
+ if(o.ppl>=1&&o.ppl<=8&&!peopleGet())LS.set("gl2-people",o.ppl|0);
+ if(o.bud&&o.bud.b>0&&!budGet().b)LS.set("gl2-bud",{b:+o.bud.b,s:0,w:wkKey()});
+ return snap()!==before}
+function acctPull(){
+ return getToken().then(function(a){return fetch(FSB+"/users/"+a.uid,{headers:{"Authorization":"Bearer "+a.id}})}).then(function(r){if(r.status===404)return null;if(!r.ok)throw r.status;return r.json()})
+  .then(function(j){var s=j&&j.fields&&j.fields.blob&&j.fields.blob.stringValue,o=null;try{o=s?JSON.parse(s):null}catch(e){}return acctApply(o)})}
+function acctDone(changed,msg){
+ acctBusy=false;toast(msg);
+ return acctPush().then(function(){if(changed){setTimeout(function(){location.reload()},900)}else refreshSettings()})}
+function acctLink(gt){
+ acctBusy=true;refreshSettings();
+ var url="https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key="+CLOUD.apiKey;
+ function call(anon){var b={postBody:"id_token="+encodeURIComponent(gt)+"&providerId=google.com",requestUri:"http://localhost",returnSecureToken:true,returnIdpCredential:true};if(anon)b.idToken=anon;return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+ var taken=function(j){return!!j&&(j.errorMessage==="FEDERATED_USER_ID_ALREADY_LINKED"||/FEDERATED_USER_ID_ALREADY_LINKED|CREDENTIAL_ALREADY_IN_USE/.test(JSON.stringify(j.error||"")))};
+ return getToken().then(function(a){return call(a.id)}).then(function(j){return taken(j)?call(""):j})
+  .then(function(j){
+   if(!j||!j.idToken||!j.localId)throw 0;
+   LS.set("gl2-auth",{id:j.idToken,rt:j.refreshToken,uid:j.localId,exp:Date.now()+(+j.expiresIn||3600)*1000});
+   LS.set("gl2-acc",{on:1,at:Date.now()});
+   return acctPull()})
+  .then(function(ch){return acctDone(ch,tx("acc_in"))})
+  .catch(function(){acctBusy=false;toast(tx("acc_fail"));refreshSettings()})}
+window.gmGoogle=function(ok,v){
+ if(!ok){acctBusy=false;if(v!=="cancel")toast(tx(v==="off"?"acc_off":"acc_fail"));refreshSettings();return}
+ acctLink(String(v||""))};
+function acctSignIn(){if(acctBusy)return;if(!acctReady()){toast(tx("acc_off"));return}acctBusy=true;refreshSettings();try{GMApp.googleSignIn()}catch(e){acctBusy=false;toast(tx("acc_fail"));refreshSettings()}}
+function acctOut(){try{localStorage.removeItem("gl2-acc");localStorage.removeItem("gl2-auth")}catch(e){}acctDelArm=false;toast(tx("acc_out"));setTimeout(function(){location.reload()},700)}
+function acctDelete(){
+ getToken().then(function(a){return fetch(FSB+"/users/"+a.uid,{method:"DELETE",headers:{"Authorization":"Bearer "+a.id}})}).then(function(r){if(!r.ok&&r.status!==404)throw r.status;acctDelArm=false;toast(tx("acc_deleted"));refreshSettings()}).catch(function(){toast(tx("acc_fail"))})}
+function acctNickSave(){
+ var el=$("acc-nick"),v=String(el&&el.value||"").trim().replace(/\s+/g," ");
+ if(!/^[\p{L}\p{N} ._-]{2,20}$/u.test(v)||/^(https?|www)/i.test(v)){toast(tx("acc_nick_bad"));return}
+ PROF.nick=v;profSave();toast(tx("acc_nick_ok"));refreshSettings()}
+function acctHTML(){
+ var on=acctOn();if(!on&&!acctReady())return"";
+ var h='<h4>'+tx("acc_h")+'</h4><div class="set">';
+ if(!on)return h+'<div class="srow col"><div class="sl"><b>'+tx("acc_signin_h")+'</b><small>'+tx("acc_signin_s")+'</small></div><button class="btn pri k-olive" data-acctin'+(acctBusy?' disabled':'')+'>'+tx(acctBusy?"acc_wait":"acc_signin")+'</button><p class="fine">'+tx("acc_fine")+'</p></div></div>';
+ var A=LS.get("gl2-acc",{}),when=A.sync?new Date(A.sync).toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):tx("acc_never");
+ h+='<div class="srow col"><div class="sl"><b>'+esc(PROF.av+" "+(PROF.nick||tx("acc_nonick")))+'</b><small>'+tx("acc_last",{t:esc(when)})+'</small></div>'+
+  '<div class="chips avs" role="group" aria-label="'+esc(tx("acc_avatar"))+'">'+AVS.map(function(a){return'<button data-av="'+a+'" aria-pressed="'+(PROF.av===a)+'">'+a+'</button>'}).join("")+'</div>'+
+  '<label for="acc-nick" class="fine">'+tx("acc_nick")+'</label><div class="budrow"><input class="inp" id="acc-nick" maxlength="20" autocomplete="off" value="'+esc(PROF.nick)+'" placeholder="'+esc(tx("acc_nick_ph"))+'"><button class="btn" data-accnick>'+tx("acc_save")+'</button></div>'+
+  '<p class="fine">'+tx("acc_nick_s")+'</p></div>'+
+  '<div class="srow col"><div class="row"><button class="btn" data-acctsync>'+tx("acc_sync")+'</button>'+(acctRestoreAsk?'<button class="btn pri k-olive" data-acctrestore-yes>'+tx("acc_restore_yes")+'</button>':'<button class="btn" data-acctrestore>'+tx("acc_restore")+'</button>')+'</div></div>'+
+  '<div class="srow col"><div class="row"><button class="btn" data-acctout>'+tx("acc_signout")+'</button>'+(acctDelArm?'<button class="btn pri k-red" data-acctdel-yes>'+tx("acc_del_yes")+'</button>':'<button class="btn" data-acctdel>'+tx("acc_del")+'</button>')+'</div></div></div>';
+ return h}
+if(acctOn())pushSoon();
 
 function prefWarn(r){var c=conflicts(r);return c.length?'<p class="pwarn">⚠️ '+tx("pref_warn")+': '+esc(c.join(", "))+'</p>':''}
 function fitChip(hid){if(!hasPrefs())return"";return'<div class="fitrow"><button class="fitc" data-fit aria-pressed="'+fitOnly+'">✓ '+tx("fit_only")+'</button>'+(hid&&fitOnly?'<small>'+tx("fit_hidden",{n:hid})+'</small>':'')+'</div>'}
@@ -3066,6 +3165,15 @@ document.addEventListener("click",function(e){
  if(t.closest("[data-budadd]")){var sv=budRead("s");if(!sv){toast(tx("bud_bad"));return}var so=budGet();so.s=Math.round((so.s+sv)*100)/100;budSave(so);toast(tx("bud_added"));render();return}
  if(t.closest("[data-budedit]")){budEdit=true;render();return}
  if(t.closest("[data-budnew]")){var no=budGet();no.s=0;budSave(no);toast(tx("bud_reset"));render();return}
+ if(t.closest("[data-acctin]")){acctSignIn();return}
+ if((el=t.closest("[data-av]"))){if(AVS.indexOf(el.dataset.av)>-1){PROF.av=el.dataset.av;profSave();refreshSettings()}return}
+ if(t.closest("[data-accnick]")){acctNickSave();return}
+ if(t.closest("[data-acctsync]")){acctPush().then(function(ok){toast(tx(ok?"acc_synced":"acc_fail"));refreshSettings()});return}
+ if(t.closest("[data-acctrestore-yes]")){acctRestoreAsk=false;acctPull().then(function(ch){return acctDone(ch,tx(ch?"acc_restored":"acc_nothing"))}).catch(function(){toast(tx("acc_fail"))});return}
+ if(t.closest("[data-acctrestore]")){acctRestoreAsk=true;refreshSettings();return}
+ if(t.closest("[data-acctout]")){acctOut();return}
+ if(t.closest("[data-acctdel-yes]")){acctDelete();return}
+ if(t.closest("[data-acctdel]")){acctDelArm=true;refreshSettings();return}
  if(t.closest("[data-planskip]")){LS.set("gl2-planskip",true);render();return}
  if((el=t.closest("[data-nax]"))){var nd=LS.get("gl2-na",{});if(!nd||nd.d!==DAY)nd={d:DAY,x:[]};nd.x.push(el.dataset.nax);LS.set("gl2-na",nd);render();return}
  if(t.closest("[data-fit]")){fitOnly=!fitOnly;render();return}

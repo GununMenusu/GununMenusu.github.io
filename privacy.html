@@ -147,6 +147,18 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;let
   </section>
 
   <section>
+    <h2>Google hesabı ve bulut yedeği (isteğe bağlı)</h2>
+    <p>İstersen <strong>Ayarlar &rsaquo; Hesap</strong> bölümünden Google ile giriş yapabilirsin. Amaç, telefonunu değiştirdiğinde ya da tabletten girdiğinde verilerinin kaybolmaması. Giriş yapmazsan hiçbir şey değişmez; verilerin yalnızca telefonunda kalır.</p>
+    <ul>
+      <li><strong>Neler yedeklenir:</strong> profilin ve hedeflerin, beslenme tercihlerin, takma adın ve avatarın, favorilerin, alışveriş listen, günlük yemek ve kilo kayıtların, kendi yazdığın tarifler ve ayarların. Fotoğraflar yedeklenmez.</li>
+      <li><strong>Google adın, e-postan ve fotoğrafın</strong> uygulamada gösterilmez ve yedeğe yazılmaz. Giriş, Google'ın bir giriş belgesiyle Firebase Authentication üzerinden yapılır; bu kimlik yalnızca yedeğini sana bağlamak için kullanılır.</li>
+      <li><strong>Sosyal tariflerde</strong> Google adın değil, kendi seçtiğin takma ad ve avatar görünür. Gerçek adını ya da kişisel bilgi yazmamanı rica ederiz.</li>
+      <li>Yedek <strong>Google Firebase (Cloud Firestore)</strong> üzerinde, yalnızca senin hesabının okuyup yazabildiği tek bir kayıtta tutulur. Veriler HTTPS ile iletilir.</li>
+      <li>Ayarlar &rsaquo; Hesap'tan <em>"Bulut yedeğimi sil"</em> ile yedeğini istediğin an silebilirsin. <em>"Çıkış yap"</em> dersen telefonundaki veriler durur.</li>
+    </ul>
+  </section>
+
+  <section>
     <h2>Reklamlar</h2>
     <p>Günün Menüsü, uygulamayı ücretsiz tutabilmek için ücretsiz sürümde ve Plus'ta <strong>Google AdMob</strong> reklam ağını kullanır; Premium üyelere reklam gösterilmez. AdMob, reklam göstermek ve ölçmek için cihazındaki reklam kimliğini (advertising ID) ve yaklaşık teknik bilgileri (cihaz modeli, işletim sistemi sürümü, genel bölge gibi) işleyebilir. Bu veriler bizim tarafımızdan değil, doğrudan Google tarafından, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google'ın kendi gizlilik politikasına</a> tabi olarak işlenir. Profilin, günlüğün ve kilo kayıtların reklam ağına gönderilmez. Reklam kimliğini telefonunun ayarlarından sıfırlayabilir veya kişiselleştirilmiş reklamları kapatabilirsin. Reklamlar yalnızca arada bir, bir tarifi kapattığında tam ekran olarak çıkar; uygulamayı yükledikten sonraki ilk gün hiç çıkmaz. Ödüllü videolar isteğe bağlıdır: iki kısa video izleyerek bir yapay zekâ taraması ya da yeni menü önerileri açabilirsin.</p>
   </section>
@@ -163,6 +175,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;let
       <tr><td>Satın alma ve abonelik bilgisi</td><td>Satın alımı ve aboneliği işlemek ve doğrulamak</td><td>Google Play</td></tr>
       <tr><td>Satın alma kodları (purchase token)</td><td>Tek seferlik Premium'dan sonra süren aboneliği durdurmak</td><td>Google Cloud (Cloud Functions)</td></tr>
       <tr><td>Paylaştığın tarif ve anonim kimlik</td><td>Herkese açık tarif paylaşımı, silme ve bildirme</td><td>Google Firebase</td></tr>
+      <tr><td>Google ile giriş yaparsan: giriş kimliği ve bulut yedeği (profil, tercihler, favoriler, liste, kayıtlar, kendi tariflerin)</td><td>Verilerini yeni cihazda geri getirmek</td><td>Google Firebase (Authentication, Cloud Firestore)</td></tr>
     </table></div>
     <p>Tüm bu bağlantılar şifrelidir (HTTPS).</p>
   </section>
@@ -311,6 +324,18 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;let
     </section>
 
     <section>
+      <h2>Google account and cloud backup (optional)</h2>
+      <p>You can sign in with Google under <strong>Settings &rsaquo; Account</strong> so your data is not lost when you change phone or open the app on a tablet. If you do not sign in, nothing changes and your data stays on your phone.</p>
+      <ul>
+        <li><strong>What is backed up:</strong> your profile and goals, food preferences, nickname and avatar, favourites, shopping list, food and weight diary, your own recipes and settings. Photos are not backed up.</li>
+        <li><strong>Your Google name, e-mail and photo</strong> are not shown in the app and are not written to the backup. Sign-in uses a Google credential through Firebase Authentication, only to tie the backup to you.</li>
+        <li><strong>On shared recipes</strong> the nickname and avatar you chose are shown, not your Google name.</li>
+        <li>The backup is stored on <strong>Google Firebase (Cloud Firestore)</strong> in one record that only your account can read or write, sent over HTTPS.</li>
+        <li>Use <em>"Delete my cloud backup"</em> under Settings &rsaquo; Account any time. If you sign out, the data on your phone stays.</li>
+      </ul>
+    </section>
+
+    <section>
       <h2>Ads</h2>
       <p>To keep the app free, the free version and Plus use the <strong>Google AdMob</strong> ad network; Premium members see no ads. AdMob may process your device’s advertising ID and approximate technical information (device model, OS version, general region) to show and measure ads. This data is processed directly by Google under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a>, not by us. Your profile, diary and weight log are never sent to the ad network. You can reset your advertising ID or turn off personalized ads in your phone’s settings. Ads appear only now and then, full screen, when you close a recipe, and never on your first day after installing. Rewarded videos are optional: two short videos unlock one AI scan or new menu suggestions.</p>
     </section>
@@ -327,6 +352,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;let
         <tr><td>Purchase and subscription info</td><td>Processing and verifying purchases and subscriptions</td><td>Google Play</td></tr>
         <tr><td>Purchase codes (purchase tokens)</td><td>Stopping a running subscription after one-time Premium</td><td>Google Cloud (Cloud Functions)</td></tr>
         <tr><td>Recipes you share and an anonymous ID</td><td>Public recipe sharing, deleting and reporting</td><td>Google Firebase</td></tr>
+        <tr><td>If you sign in with Google: sign-in ID and cloud backup (profile, preferences, favourites, list, diary, your own recipes)</td><td>Restoring your data on a new device</td><td>Google Firebase (Authentication, Cloud Firestore)</td></tr>
       </table></div>
       <p>All of these connections are encrypted (HTTPS).</p>
     </section>
